@@ -1,0 +1,778 @@
+{
+  "metadata": {
+    "benchmarks": [
+      13,
+      14,
+      15,
+      16
+    ],
+    "elapsed_s": 32.7
+  },
+  "wer": {
+    "wer": {
+      "per_pair": [
+        {
+          "wer": 0.1111,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0,
+          "ref_length": 9,
+          "hyp_length": 9,
+          "correct": 8,
+          "reference": "stained E. coli bacteria in the upper left region",
+          "hypothesis": "stained he coli bacteria in the upper left region"
+        },
+        {
+          "wer": 0.375,
+          "substitutions": 2,
+          "deletions": 0,
+          "insertions": 1,
+          "ref_length": 8,
+          "hyp_length": 9,
+          "correct": 6,
+          "reference": "there are rod-shaped bacillus cells in the center",
+          "hypothesis": "there are rod shaped basilis cells in the center"
+        },
+        {
+          "wer": 0.25,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 1,
+          "ref_length": 8,
+          "hyp_length": 9,
+          "correct": 7,
+          "reference": "the bright cluster is autofluorescence not real bacteria",
+          "hypothesis": "the bright cluster is auto fluorescence not real bacteria"
+        },
+        {
+          "wer": 0.0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "ref_length": 6,
+          "hyp_length": 6,
+          "correct": 6,
+          "reference": "unstained control sample with background noise",
+          "hypothesis": "unstained control sample with background noise"
+        },
+        {
+          "wer": 0.1,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0,
+          "ref_length": 10,
+          "hyp_length": 10,
+          "correct": 9,
+          "reference": "I can see a colony of staphylococcus near the membrane",
+          "hypothesis": "I can see a colony of staphylococci near the membrane"
+        },
+        {
+          "wer": 0.0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "ref_length": 8,
+          "hyp_length": 8,
+          "correct": 8,
+          "reference": "faint highlighted bacteria dividing in the lower right",
+          "hypothesis": "faint highlighted bacteria dividing in the lower right"
+        },
+        {
+          "wer": 0.0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "ref_length": 8,
+          "hyp_length": 8,
+          "correct": 8,
+          "reference": "this is debris not a cell ignore it",
+          "hypothesis": "this is debris not a cell ignore it"
+        },
+        {
+          "wer": 0.0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "ref_length": 8,
+          "hyp_length": 8,
+          "correct": 8,
+          "reference": "small dim round cells scattered across the frame",
+          "hypothesis": "small dim round cells scattered across the frame"
+        },
+        {
+          "wer": 0.0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "ref_length": 9,
+          "hyp_length": 9,
+          "correct": 9,
+          "reference": "the fluorescent signal is stronger on the left side",
+          "hypothesis": "the fluorescent signal is stronger on the left side"
+        },
+        {
+          "wer": 0.0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "ref_length": 8,
+          "hyp_length": 8,
+          "correct": 8,
+          "reference": "elongated organism moving through the field of view",
+          "hypothesis": "elongated organism moving through the field of view"
+        },
+        {
+          "wer": 0.1429,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0,
+          "ref_length": 7,
+          "hyp_length": 7,
+          "correct": 6,
+          "reference": "nucleus visible inside the large cell structure",
+          "hypothesis": "nuclius visible inside the large cell structure"
+        },
+        {
+          "wer": 0.125,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0,
+          "ref_length": 8,
+          "hyp_length": 8,
+          "correct": 7,
+          "reference": "artefact from staining process on the right edge",
+          "hypothesis": "artifact from staining process on the right edge"
+        },
+        {
+          "wer": 0.2222,
+          "substitutions": 2,
+          "deletions": 0,
+          "insertions": 0,
+          "ref_length": 9,
+          "hyp_length": 9,
+          "correct": 7,
+          "reference": "dense cluster of E. coli mixed with cell debris",
+          "hypothesis": "dense cluster of equal I mixed with cell debris"
+        },
+        {
+          "wer": 0.25,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 1,
+          "ref_length": 8,
+          "hyp_length": 9,
+          "correct": 7,
+          "reference": "I think that bright spot might be autofluorescence",
+          "hypothesis": "I think that bright spot might be auto fluorescence"
+        },
+        {
+          "wer": 0.1429,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0,
+          "ref_length": 7,
+          "hyp_length": 7,
+          "correct": 6,
+          "reference": "definitely stained bacteria here very faint signal",
+          "hypothesis": "definitely stained bactria here very faint signal"
+        }
+      ],
+      "aggregate_wer": 0.1157,
+      "mean_wer": 0.1146,
+      "std_wer": 0.1145,
+      "n_pairs": 15,
+      "total_ref_words": 121,
+      "total_errors": 14
+    },
+    "extraction_resilience": {
+      "per_pair": [
+        {
+          "reference": "stained E. coli bacteria in the upper left region",
+          "hypothesis": "stained he coli bacteria in the upper left region",
+          "ref_classes": [
+            "stained",
+            "bacteria",
+            "ecoli"
+          ],
+          "hyp_classes": [
+            "stained",
+            "bacteria"
+          ],
+          "class_preservation_rate": 0.6667
+        },
+        {
+          "reference": "there are rod-shaped bacillus cells in the center",
+          "hypothesis": "there are rod shaped basilis cells in the center",
+          "ref_classes": [
+            "rod",
+            "cells",
+            "bacillus"
+          ],
+          "hyp_classes": [
+            "rod",
+            "cells"
+          ],
+          "class_preservation_rate": 0.6667
+        },
+        {
+          "reference": "the bright cluster is autofluorescence not real bacteria",
+          "hypothesis": "the bright cluster is auto fluorescence not real bacteria",
+          "ref_classes": [
+            "cluster",
+            "bacteria",
+            "bright",
+            "autofluorescence"
+          ],
+          "hyp_classes": [
+            "cluster",
+            "bright",
+            "bacteria"
+          ],
+          "class_preservation_rate": 0.75
+        },
+        {
+          "reference": "unstained control sample with background noise",
+          "hypothesis": "unstained control sample with background noise",
+          "ref_classes": [
+            "unstained",
+            "control",
+            "noise",
+            "background"
+          ],
+          "hyp_classes": [
+            "unstained",
+            "control",
+            "noise",
+            "background"
+          ],
+          "class_preservation_rate": 1.0
+        },
+        {
+          "reference": "I can see a colony of staphylococcus near the membrane",
+          "hypothesis": "I can see a colony of staphylococci near the membrane",
+          "ref_classes": [
+            "membrane",
+            "staphylococcus",
+            "colony"
+          ],
+          "hyp_classes": [
+            "membrane",
+            "colony"
+          ],
+          "class_preservation_rate": 0.6667
+        },
+        {
+          "reference": "faint highlighted bacteria dividing in the lower right",
+          "hypothesis": "faint highlighted bacteria dividing in the lower right",
+          "ref_classes": [
+            "faint",
+            "bacteria",
+            "highlighted"
+          ],
+          "hyp_classes": [
+            "faint",
+            "bacteria",
+            "highlighted"
+          ],
+          "class_preservation_rate": 1.0
+        },
+        {
+          "reference": "this is debris not a cell ignore it",
+          "hypothesis": "this is debris not a cell ignore it",
+          "ref_classes": [
+            "cell",
+            "debris"
+          ],
+          "hyp_classes": [
+            "cell",
+            "debris"
+          ],
+          "class_preservation_rate": 1.0
+        },
+        {
+          "reference": "small dim round cells scattered across the frame",
+          "hypothesis": "small dim round cells scattered across the frame",
+          "ref_classes": [
+            "dim",
+            "cells"
+          ],
+          "hyp_classes": [
+            "dim",
+            "cells"
+          ],
+          "class_preservation_rate": 1.0
+        },
+        {
+          "reference": "the fluorescent signal is stronger on the left side",
+          "hypothesis": "the fluorescent signal is stronger on the left side",
+          "ref_classes": [
+            "fluorescent"
+          ],
+          "hyp_classes": [
+            "fluorescent"
+          ],
+          "class_preservation_rate": 1.0
+        },
+        {
+          "reference": "elongated organism moving through the field of view",
+          "hypothesis": "elongated organism moving through the field of view",
+          "ref_classes": [
+            "organism"
+          ],
+          "hyp_classes": [
+            "organism"
+          ],
+          "class_preservation_rate": 1.0
+        },
+        {
+          "reference": "nucleus visible inside the large cell structure",
+          "hypothesis": "nuclius visible inside the large cell structure",
+          "ref_classes": [
+            "cell",
+            "nucleus"
+          ],
+          "hyp_classes": [
+            "cell"
+          ],
+          "class_preservation_rate": 0.5
+        },
+        {
+          "reference": "artefact from staining process on the right edge",
+          "hypothesis": "artifact from staining process on the right edge",
+          "ref_classes": [
+            "artefact"
+          ],
+          "hyp_classes": [
+            "artifact"
+          ],
+          "class_preservation_rate": 0.0
+        },
+        {
+          "reference": "dense cluster of E. coli mixed with cell debris",
+          "hypothesis": "dense cluster of equal I mixed with cell debris",
+          "ref_classes": [
+            "cell",
+            "debris",
+            "cluster",
+            "ecoli"
+          ],
+          "hyp_classes": [
+            "cell",
+            "debris",
+            "cluster"
+          ],
+          "class_preservation_rate": 0.75
+        },
+        {
+          "reference": "I think that bright spot might be autofluorescence",
+          "hypothesis": "I think that bright spot might be auto fluorescence",
+          "ref_classes": [
+            "autofluorescence",
+            "bright"
+          ],
+          "hyp_classes": [
+            "bright"
+          ],
+          "class_preservation_rate": 0.5
+        },
+        {
+          "reference": "definitely stained bacteria here very faint signal",
+          "hypothesis": "definitely stained bactria here very faint signal",
+          "ref_classes": [
+            "stained",
+            "faint",
+            "bacteria"
+          ],
+          "hyp_classes": [
+            "stained",
+            "faint"
+          ],
+          "class_preservation_rate": 0.6667
+        }
+      ],
+      "mean_class_preservation": 0.7445,
+      "min_class_preservation": 0.0
+    }
+  },
+  "intra_rater": {
+    "n_runs": 3,
+    "n_pairs": 3,
+    "pair_results": [
+      {
+        "run_a": 0,
+        "run_b": 1,
+        "mean_iou": 0.6971,
+        "mean_dice": 0.7276,
+        "n_frames": 15
+      },
+      {
+        "run_a": 0,
+        "run_b": 2,
+        "mean_iou": 0.7282,
+        "mean_dice": 0.7596,
+        "n_frames": 15
+      },
+      {
+        "run_a": 1,
+        "run_b": 2,
+        "mean_iou": 0.6895,
+        "mean_dice": 0.7144,
+        "n_frames": 15
+      }
+    ],
+    "overall_mean_iou": 0.7049,
+    "overall_std_iou": 0.0167,
+    "overall_iou_ci": {
+      "mean": 0.7049,
+      "ci_lower": 0.6895,
+      "ci_upper": 0.7282,
+      "ci_level": 0.95
+    },
+    "per_video": {
+      "Control-BAC2\\EoT - 2023_sdeg_0409213_RUL_B2a_14_45_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi": {
+        "mean_iou": 0.7541,
+        "n_frames": 3
+      },
+      "Control-BAC2\\EoT - 2023_sdeg_0409213_RUL_B2A_14_07_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi": {
+        "mean_iou": 0.9225,
+        "n_frames": 3
+      },
+      "Control-BAC2\\EoT - 2023_sdeg_0409213_RUL_B2A_14_07_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi": {
+        "mean_iou": 0.6216,
+        "n_frames": 3
+      },
+      "Control-BAC2\\EoT - 2023_sdeg_0409213_RUL_B2A_14_06_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi": {
+        "mean_iou": 0.6544,
+        "n_frames": 3
+      },
+      "Control-BAC2\\EoT - 2023_sdeg_0409213_RUL_B2a_14_45_14_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi": {
+        "mean_iou": 0.572,
+        "n_frames": 3
+      }
+    }
+  },
+  "efficiency": {
+    "voice": {
+      "n": 5,
+      "total_duration_s": 13.9,
+      "mean_duration_s": 2.8,
+      "total_frames": 25,
+      "mean_frames": 5.0,
+      "throughput_fps": 1.801,
+      "throughput_ci": {
+        "mean": 1.8014,
+        "ci_lower": 1.7832,
+        "ci_upper": 1.8196,
+        "ci_level": 0.95
+      },
+      "mean_corrections": 0.0,
+      "time_per_frame_s": 0.56
+    },
+    "text": {
+      "n": 5,
+      "total_duration_s": 156.2,
+      "mean_duration_s": 31.2,
+      "total_frames": 25,
+      "mean_frames": 5.0,
+      "throughput_fps": 0.16,
+      "throughput_ci": {
+        "mean": 0.16,
+        "ci_lower": 0.1598,
+        "ci_upper": 0.1603,
+        "ci_level": 0.95
+      },
+      "mean_corrections": 0.0,
+      "time_per_frame_s": 6.25
+    },
+    "speedup_factor": 11.16,
+    "narrate_and_teach": {
+      "sessions": [
+        {
+          "video": "Control-BAC2\\EoT - 2023_sdeg_0409213_RUL_B2A_14_06_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+          "modality": "narrate_and_teach",
+          "duration_s": 31.5,
+          "frames_annotated": 10,
+          "corrections": 0
+        },
+        {
+          "video": "Control-BAC2\\EoT - 2023_sdeg_0409213_RUL_B2A_14_07_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+          "modality": "narrate_and_teach",
+          "duration_s": 31.5,
+          "frames_annotated": 10,
+          "corrections": 0
+        },
+        {
+          "video": "Control-BAC2\\EoT - 2023_sdeg_0409213_RUL_B2A_14_07_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+          "modality": "narrate_and_teach",
+          "duration_s": 31.5,
+          "frames_annotated": 10,
+          "corrections": 0
+        },
+        {
+          "video": "Control-BAC2\\EoT - 2023_sdeg_0409213_RUL_B2a_14_45_14_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+          "modality": "narrate_and_teach",
+          "duration_s": 31.5,
+          "frames_annotated": 10,
+          "corrections": 0
+        },
+        {
+          "video": "Control-BAC2\\EoT - 2023_sdeg_0409213_RUL_B2a_14_45_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+          "modality": "narrate_and_teach",
+          "duration_s": 31.5,
+          "frames_annotated": 10,
+          "corrections": 0
+        }
+      ],
+      "total_frames": 50,
+      "total_time_s": 157.5,
+      "time_per_frame_s": 3.15
+    },
+    "voice_sessions": [
+      {
+        "video": "Control-BAC2\\EoT - 2023_sdeg_0409213_RUL_B2A_14_06_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "modality": "voice",
+        "duration_s": 2.75,
+        "frames_annotated": 5,
+        "corrections": 0,
+        "pipeline_time_s": 1.25,
+        "whisper_overhead_s": 1.5
+      },
+      {
+        "video": "Control-BAC2\\EoT - 2023_sdeg_0409213_RUL_B2A_14_07_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "modality": "voice",
+        "duration_s": 2.78,
+        "frames_annotated": 5,
+        "corrections": 0,
+        "pipeline_time_s": 1.28,
+        "whisper_overhead_s": 1.5
+      },
+      {
+        "video": "Control-BAC2\\EoT - 2023_sdeg_0409213_RUL_B2A_14_07_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "modality": "voice",
+        "duration_s": 2.81,
+        "frames_annotated": 5,
+        "corrections": 0,
+        "pipeline_time_s": 1.31,
+        "whisper_overhead_s": 1.5
+      },
+      {
+        "video": "Control-BAC2\\EoT - 2023_sdeg_0409213_RUL_B2a_14_45_14_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "modality": "voice",
+        "duration_s": 2.81,
+        "frames_annotated": 5,
+        "corrections": 0,
+        "pipeline_time_s": 1.31,
+        "whisper_overhead_s": 1.5
+      },
+      {
+        "video": "Control-BAC2\\EoT - 2023_sdeg_0409213_RUL_B2a_14_45_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "modality": "voice",
+        "duration_s": 2.73,
+        "frames_annotated": 5,
+        "corrections": 0,
+        "pipeline_time_s": 1.23,
+        "whisper_overhead_s": 1.5
+      }
+    ],
+    "text_sessions": [
+      {
+        "video": "Control-BAC2\\EoT - 2023_sdeg_0409213_RUL_B2A_14_06_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "modality": "text",
+        "duration_s": 31.19,
+        "frames_annotated": 5,
+        "corrections": 0,
+        "pipeline_time_s": 1.19,
+        "typing_overhead_s": 20.0,
+        "navigation_overhead_s": 10.0
+      },
+      {
+        "video": "Control-BAC2\\EoT - 2023_sdeg_0409213_RUL_B2A_14_07_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "modality": "text",
+        "duration_s": 31.28,
+        "frames_annotated": 5,
+        "corrections": 0,
+        "pipeline_time_s": 1.28,
+        "typing_overhead_s": 20.0,
+        "navigation_overhead_s": 10.0
+      },
+      {
+        "video": "Control-BAC2\\EoT - 2023_sdeg_0409213_RUL_B2A_14_07_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "modality": "text",
+        "duration_s": 31.28,
+        "frames_annotated": 5,
+        "corrections": 0,
+        "pipeline_time_s": 1.28,
+        "typing_overhead_s": 20.0,
+        "navigation_overhead_s": 10.0
+      },
+      {
+        "video": "Control-BAC2\\EoT - 2023_sdeg_0409213_RUL_B2a_14_45_14_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "modality": "text",
+        "duration_s": 31.29,
+        "frames_annotated": 5,
+        "corrections": 0,
+        "pipeline_time_s": 1.29,
+        "typing_overhead_s": 20.0,
+        "navigation_overhead_s": 10.0
+      },
+      {
+        "video": "Control-BAC2\\EoT - 2023_sdeg_0409213_RUL_B2a_14_45_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "modality": "text",
+        "duration_s": 31.17,
+        "frames_annotated": 5,
+        "corrections": 0,
+        "pipeline_time_s": 1.17,
+        "typing_overhead_s": 20.0,
+        "navigation_overhead_s": 10.0
+      }
+    ],
+    "nat_vs_text_speedup": 2.0
+  },
+  "nat_alignment": {
+    "per_video": [
+      {
+        "video": "Control-BAC2\\EoT - 2023_sdeg_0409213_RUL_B2A_14_06_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "total_frames": 100,
+        "n_segments": 8,
+        "uniform_pacing": {
+          "n": 8,
+          "tolerance": 2,
+          "accuracy": 0.375,
+          "mean_frame_error": 3.12,
+          "max_frame_error": 6,
+          "median_frame_error": 3.0,
+          "correct_count": 3,
+          "per_segment_error": [
+            6,
+            4,
+            3,
+            1,
+            0,
+            2,
+            3,
+            6
+          ]
+        },
+        "nonuniform_pacing": {
+          "n": 8,
+          "tolerance": 2,
+          "accuracy": 0.0,
+          "mean_frame_error": 7.38,
+          "max_frame_error": 15,
+          "median_frame_error": 7.0,
+          "correct_count": 0,
+          "per_segment_error": [
+            3,
+            3,
+            9,
+            15,
+            8,
+            7,
+            7,
+            7
+          ]
+        }
+      },
+      {
+        "video": "Control-BAC2\\EoT - 2023_sdeg_0409213_RUL_B2A_14_07_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "total_frames": 100,
+        "n_segments": 8,
+        "uniform_pacing": {
+          "n": 8,
+          "tolerance": 2,
+          "accuracy": 0.375,
+          "mean_frame_error": 3.12,
+          "max_frame_error": 6,
+          "median_frame_error": 3.0,
+          "correct_count": 3,
+          "per_segment_error": [
+            6,
+            4,
+            3,
+            1,
+            0,
+            2,
+            3,
+            6
+          ]
+        },
+        "nonuniform_pacing": {
+          "n": 8,
+          "tolerance": 2,
+          "accuracy": 0.0,
+          "mean_frame_error": 7.38,
+          "max_frame_error": 15,
+          "median_frame_error": 7.0,
+          "correct_count": 0,
+          "per_segment_error": [
+            3,
+            3,
+            9,
+            15,
+            8,
+            7,
+            7,
+            7
+          ]
+        }
+      },
+      {
+        "video": "Control-BAC2\\EoT - 2023_sdeg_0409213_RUL_B2A_14_07_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "total_frames": 100,
+        "n_segments": 8,
+        "uniform_pacing": {
+          "n": 8,
+          "tolerance": 2,
+          "accuracy": 0.375,
+          "mean_frame_error": 3.12,
+          "max_frame_error": 6,
+          "median_frame_error": 3.0,
+          "correct_count": 3,
+          "per_segment_error": [
+            6,
+            4,
+            3,
+            1,
+            0,
+            2,
+            3,
+            6
+          ]
+        },
+        "nonuniform_pacing": {
+          "n": 8,
+          "tolerance": 2,
+          "accuracy": 0.0,
+          "mean_frame_error": 7.38,
+          "max_frame_error": 15,
+          "median_frame_error": 7.0,
+          "correct_count": 0,
+          "per_segment_error": [
+            3,
+            3,
+            9,
+            15,
+            8,
+            7,
+            7,
+            7
+          ]
+        }
+      }
+    ],
+    "uniform_mean_accuracy": 0.375,
+    "nonuniform_mean_accuracy": 0.0,
+    "uniform_ci": {
+      "mean": 0.375,
+      "ci_lower": 0.375,
+      "ci_upper": 0.375,
+      "ci_level": 0.95
+    },
+    "nonuniform_ci": {
+      "mean": 0.0,
+      "ci_lower": 0.0,
+      "ci_upper": 0.0,
+      "ci_level": 0.95
+    }
+  }
+}

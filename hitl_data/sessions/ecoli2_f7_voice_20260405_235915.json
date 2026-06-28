@@ -1,0 +1,12 @@
+{
+  "video_name": "ecoli2",
+  "frame_idx": 7,
+  "mode": "voice",
+  "clicks": [],
+  "transcription": "One E. coli bacteria in the center.",
+  "extracted_prompts": [
+    "ecoli",
+    "bacteria"
+  ],
+  "timestamp": 1775429955.2000859
+}

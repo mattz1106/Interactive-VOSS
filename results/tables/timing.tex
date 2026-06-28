@@ -1,0 +1,14 @@
+\begin{table}[htbp]
+  \centering
+  \caption{Per-component latency across all videos (mean $\pm$ std in seconds). Prompt extraction is averaged over 100 calls.}
+  \label{tab:timing}
+  \begin{tabular}{l r}
+    \toprule
+    Component & Latency (s) \\
+    \midrule
+    MicroSAM auto-segment & 0.144$\pm$0.000 \\
+    MicroSAM point-prompted & 0.111$\pm$0.000 \\
+    Prompt extraction (CPU) & 0.000200$\pm$0.000000 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

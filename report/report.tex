@@ -1,0 +1,906 @@
+﻿\documentclass[logo,bsc,singlespacing,parskip,online]{infthesis}
+\usepackage{ugcheck}
+\usepackage{microtype}
+\usepackage[round]{natbib}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{pifont}
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\xmark}{\ding{55}}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, decorations.pathreplacing, calc}
+\setlength{\emergencystretch}{3em}
+\setcounter{secnumdepth}{3}
+
+\begin{document}
+\begin{preliminary}
+
+\title{Voice-Guided Video Segmentation: Enhancing Computer Vision Through Human Interaction}
+
+\author{Matthew Zhang}
+
+\course{Computer Science}
+\project{4th Year Project Report}
+
+\date{\today}
+
+\abstract{
+Fully supervised segmentation models require thousands of annotated frames, yet early-stage microscopy studies often produce only a handful of unannotated videos. This dissertation addresses this bottleneck through a Human-in-the-Loop (HITL) voice-guided pipeline composing Whisper \citep{radford2023robust}, MicroSAM \citep{archit2024segment}, and SAM~2 \citep{ravi2024sam2} for zero-shot Referring Video Object Segmentation on lifetime-fluorescence microscopy---footage where \emph{E.~coli} bacteria appear as faint intensity variations of 2--10 units above a noisy background, far below any current foundation model's training distribution. An LLM-based intent parser (SmolLM2-1.7B; \citealt{allal2025smollm2}) replaces brittle keyword matching with structured natural-language understanding.
+
+Nine experiments on 19 videos (83 ground truth frames, 40 non-empty) evaluate accuracy, voice contribution, temporal propagation, and the viability of a HITL-to-fine-tuning feedback loop. Expert spatial clicks are the dominant accuracy contributor ($p < 0.001$); voice yields a $\sim$2$\times$ speedup over text input ($p = 0.004$) and enables hands-free operation. Cross-domain validation confirms the architecture is sound: low scores on the primary data reflect a measurable \emph{contrast floor} rather than a design limitation. Fine-tuning MicroSAM's decoder on 67 accumulated HITL masks produces a null result ($\Delta = -0.003$, $p = 0.76$)---the dataset is four orders of magnitude smaller than the original training corpus, making meaningful adaptation infeasible at this scale, though the feedback loop infrastructure is complete.
+}
+
+\maketitle
+
+\newenvironment{ethics}
+   {\begin{frontenv}{Research Ethics Approval}{\LARGE}}
+   {\end{frontenv}\newpage}
+
+\begin{ethics}
+This project was planned in accordance with the Informatics Research
+Ethics policy. It did not involve any aspects that required approval
+from the Informatics Research Ethics committee.
+
+
+\standarddeclaration
+\end{ethics}
+
+\begin{acknowledgements}
+I would like to thank my supervisor for their invaluable guidance throughout this project. I also thank the developers of MicroSAM, SAM~2, and Whisper for making their models publicly available, and the University of Edinburgh for providing the microscopy video dataset.
+\end{acknowledgements}
+
+\tableofcontents
+\end{preliminary}
+
+% ======================================================================
+\chapter{Introduction}
+% ======================================================================
+
+Accurate video segmentation is essential for quantitative microscopy---tracking cell division, migration, and morphological change over time. Yet the dominant paradigm for training segmentation models demands large, pixel-level annotated datasets \citep{ronneberger2015u, stringer2021cellpose, isensee2021nnu}, which are prohibitively expensive to create in biomedical settings. This \emph{data-scarcity bottleneck} is well documented: expert annotation rates of roughly one mask per minute mean that even a modest training set can cost hundreds of hours of specialist time \citep{tajbakhsh2020embracing}. When only a handful of low-quality, silent microscopy videos are available---as is common in early-stage microbiological research---fully supervised models become infeasible and zero-shot foundation models struggle with the low contrast inherent in techniques such as lifetime fluorescence imaging.
+
+The specific domain that motivates this project is lifetime-fluorescence microscopy of bacterial specimens. These videos are of exceptionally low quality: the imaging technique produces footage with contrast of approximately 2--10 intensity units above a noisy background, where \emph{E.~coli} bacteria appear as barely perceptible intensity variations indistinguishable from staining artefacts, autofluorescence patches, and debris at the pixel level. Frame resolution is modest ($640 \times 480$), noise is pervasive, and many frames contain no visible bacteria at all---51.8\% of ground truth frames have empty foreground. The videos contain both \emph{E.~coli} specimens and unstained controls; even on \emph{E.~coli} samples, the fluorescent signal is so faint that distinguishing target bacteria from background requires domain expertise that no current foundation model possesses. This extreme low quality is not an incidental limitation but the \emph{defining constraint} of the project: it is precisely because the footage is too poor for automated methods that human-in-the-loop interaction becomes necessary. A human expert must tell the system \emph{what to look for}---which faint structures are genuine bacteria and which are noise---because the visual evidence alone is insufficient.
+
+This project addresses the bottleneck through \emph{Human-in-the-Loop (HITL) voice-guided video segmentation}. The system lets a domain expert guide segmentation interactively: the expert speaks a description of the target structure and clicks on the reference frame to provide spatial grounding. The spoken description is transcribed by Whisper \citep{radford2023robust} and parsed by an LLM-based intent parser into structured prompts that drive MicroSAM \citep{archit2024segment} (a microscopy-tuned foundation model) on the reference frame; SAM~2 \citep{ravi2024sam2} then propagates the masks temporally across all video frames.
+
+\section{Research Questions}
+This project investigates the following research questions:
+\begin{enumerate}
+    \item \textbf{RQ1 (Accuracy):} Does HITL-guided segmentation---combining expert spatial clicks with voice-derived semantic prompts---improve mask quality over fully automatic baselines on low-contrast microscopy video?
+    \item \textbf{RQ2 (Voice contribution):} Does the voice modality specifically contribute to segmentation quality or annotation efficiency, beyond what clicking alone provides?
+    \item \textbf{RQ3 (Temporal propagation):} Can SAM~2-based \citep{ravi2024sam2} temporal propagation maintain segmentation quality across video frames when initialised from a single HITL-guided reference frame?
+\end{enumerate}
+
+\section{Summary of Contributions}
+\begin{itemize}
+    \item \textbf{HITL Voice-Guided R-VOS Pipeline:} A zero-shot pipeline composing Whisper, MicroSAM, and SAM~2 that enables experts to guide microscopy video segmentation through spatial clicks and spoken descriptions without any task-specific training data. Evaluation against model-free ground truth (Experiment~1) demonstrates that expert spatial clicks provide the primary accuracy gain; voice contributes a workflow speedup and hands-free capability rather than per-frame quality improvement (Experiments~2 and~7).
+    \item \textbf{LLM-Based Intent Parsing:} An LLM-augmented voice parsing pipeline (SmolLM2-1.7B-Instruct; \citealt{allal2025smollm2}) that replaces brittle keyword matching with structured natural-language understanding, correctly handling negation (``no bacteria present''), exclusion (``ignore the artefacts''), and complex multi-clause descriptions---a capability absent from existing microscopy HITL tools such as ilastik \citep{berg2019ilastik} and napari \citep{sofroniew2022napari}.
+    \item \textbf{Contrast-Adaptive Routing:} A routing strategy that directs frames to HITL prompting or automatic segmentation based on image contrast. Per-frame analysis (Experiment~8) shows that HITL improves aggregate quality and that threshold-based routing captures more than half the oracle gain, though contrast alone is an insufficient routing signal.
+    \item \textbf{Characterisation of the Foundation Model Contrast Floor:} Cross-domain evaluation (Experiment~5) provides systematic evidence that MicroSAM's automatic segmentation quality degrades by an order of magnitude on lifetime-fluorescence data compared to higher-contrast confocal microscopy, and that HITL click guidance partially overcomes this floor. This finding extends prior observations of SAM's domain-shift limitations \citep{ma2024segment, zhang2023customized} to the specific case of ultra-low-contrast temporal microscopy.
+    \item \textbf{HITL Fine-Tuning Feedback Loop:} A complete pipeline (Experiment~9) that converts accumulated HITL-corrected masks into training data and fine-tunes MicroSAM's decoder, demonstrating technical completeness of the annotation$\to$improvement cycle. The accuracy improvement is negligible at the current data scale (67 images), consistent with the frozen-encoder constraint, but the infrastructure enables iterative scaling.
+    \item \textbf{Empirical Evaluation Framework:} Nine experiments with model-free ground truth, bootstrap confidence intervals, non-parametric significance tests, intra-rater reliability measurement, failure-mode taxonomy, and cross-domain validation. Key methodological choice: the ground truth annotation tool is entirely independent of the segmentation pipeline, eliminating circular-evaluation risk \citep{benenson2019large}.
+\end{itemize}
+
+
+
+
+% ======================================================================
+\chapter{Background and Related Work}
+% ======================================================================
+
+This chapter reviews the methods that inform the system design and identifies the gaps that motivate it. Each section evaluates existing work against the constraints of our setting---17 silent, low-contrast microscopy videos with no pre-existing annotations.
+
+\section{Medical Image and Video Segmentation}
+
+Biomedical segmentation has converged on encoder--decoder architectures since U-Net \citep{ronneberger2015u} demonstrated that skip connections enable precise localisation from limited training data. Subsequent work has pushed accuracy higher: Cellpose \citep{stringer2021cellpose} handles diverse cell morphologies via gradient flow fields, while nnU-Net \citep{isensee2021nnu} showed that a self-configuring framework can match or exceed hand-tuned architectures across 23 biomedical datasets. General-purpose models such as DeepLabv3+ \citep{chen2018encoder} and Mask R-CNN \citep{he2017mask} achieve strong results on natural images but suffer from domain shift on microscopy data, where contrast gradients and object morphologies differ fundamentally from the COCO \citep{lin2014microsoft}/ImageNet \citep{deng2009imagenet} distribution. However, all of these methods require hundreds to thousands of annotated training images. When fewer than 20 unannotated videos are available---as in our lifetime-fluorescence setting---supervised training is infeasible, and zero-shot alternatives become necessary despite their lower per-frame accuracy.
+
+Extending segmentation to video introduces the challenge of maintaining consistent object identity across time as cells divide, migrate, and change shape. Video Object Segmentation (VOS) methods address this through three paradigms, each with distinct limitations for our setting. \emph{Semi-supervised VOS} methods (STM \citep{oh2019video}, XMem \citep{cheng2022xmem}) propagate a first-frame mask via memory-based matching and achieve excellent temporal consistency, but require a human-annotated first-frame mask---precisely the bottleneck our system aims to reduce rather than assume. DEVA \citep{cheng2024deva} decouples per-frame segmentation from temporal association, allowing any image segmenter to be plugged in; however, independently trained components introduce representation mismatch that degrades boundary coherence. \emph{Unsupervised VOS} methods segment using motion cues and appearance saliency, but bacterial motion is too subtle and ambiguous for these heuristics. \emph{Interactive VOS} methods incorporate user corrections during segmentation and are closest to our paradigm; our system extends this approach by adding voice-based semantic guidance alongside spatial clicks.
+
+\subsection{Interactive Segmentation}
+
+Interactive segmentation has evolved from graph-based methods to neural click-based approaches. RITM \citep{sofiiuk2022reviving} demonstrated that iterative training with mask guidance enables high-quality interactive segmentation from just a few clicks, achieving state-of-the-art results on GrabCut \citep{rother2004grabcut} and Berkeley benchmarks. SimpleClick \citep{liu2023simpleclick} extended this with ViT \citep{dosovitskiy2021image} backbones, showing that transformer architectures improve click-based segmentation by capturing long-range context, which is essential when target objects have weak local gradients---precisely the challenge in lifetime-fluorescence microscopy. \citet{benenson2019large} conducted a large-scale study of interactive segmentation with human annotators, finding that annotation quality depends more on the number of correction clicks than on the sophistication of the underlying model---a result consistent with our finding that spatial clicks dominate voice-derived semantic cues. \citet{maninis2018deep} proposed extreme-point annotation, where four boundary clicks reduce annotation time by $5\times$ compared to polygons without sacrificing quality. These methods assume the user can visually identify the target object, which holds for natural and high-contrast microscopy images. On our lifetime-fluorescence data, the objects themselves are barely visible, so the expert must also communicate \emph{what} to segment---motivating the voice channel even though its accuracy contribution is limited.
+
+\section{Foundation Models for Segmentation}
+
+The Segment Anything Model (SAM) \citep{kirillov2023segment} introduced a paradigm shift: a single model trained on 11 million images that performs zero-shot segmentation via spatial prompts (points, boxes, masks). SAM's promptable design is the key enabler for our approach, because it allows voice-derived cues to be translated into the same spatial prompts that drive segmentation---bridging the gap between natural-language input and pixel-level output without task-specific training.
+
+Two limitations of vanilla SAM motivate the specific model choices in our pipeline. First, SAM's ViT encoder was trained on natural images and produces imprecise boundaries on microscopy data, where cellular structures have weaker gradients than objects in COCO \citep{lin2014microsoft}. MicroSAM \citep{archit2024segment} addresses this by fine-tuning SAM's ViT backbone on 1.6 million microscopy images from LIVECell \citep{edlund2021livecell}, DeepBacs, and similar datasets, achieving state-of-the-art cellular delineation without task-specific retraining. We use the \texttt{vit\_b\_lm} (ViT-Base Light Microscopy) checkpoint. MedSAM \citep{ma2024segment} takes a complementary approach, fine-tuning on over one million medical image--mask pairs spanning 10 imaging modalities; its broader but shallower domain coverage makes it less precise than MicroSAM on microscopy-specific morphologies. Second, SAM operates on individual frames and provides no temporal propagation. SAM~2 \citep{ravi2024sam2} solves this by extending SAM to video via a streaming memory architecture with a Hiera backbone \citep{ryali2023hiera}, propagating reference-frame prompts bidirectionally across all frames using memory banks. Its \texttt{add\_new\_mask} interface allows injecting MicroSAM's domain-adapted reference mask directly into SAM~2's memory, giving us microscopy-tuned spatial segmentation \emph{and} temporal propagation without training a single model from scratch. The design trade-offs between MicroSAM, SAM~2, and alternative temporal propagation methods (XMem, DEVA, optical flow) are evaluated in Chapter~3.
+
+\section{Language and Audio-Guided Segmentation}
+
+Referring Video Object Segmentation (R-VOS) segments objects specified by natural-language expressions. ReferFormer \citep{wu2022language} and MTTR \citep{botach2022end} use multimodal transformers that jointly attend to visual features and text embeddings, achieving strong results on benchmarks such as Refer-YouTube-VOS \citep{seo2020urvos}. However, these methods require large-scale paired video--text training data and do not generalise zero-shot to microscopy. Our system adopts the R-VOS \emph{problem formulation}---segment what the expert describes---but replaces the learned text--vision alignment with heuristic prompt extraction and spatial constraint, a design choice forced by the absence of domain-specific training data. BiomedCLIP \citep{zhang2024biomedclip}, trained on 15 million biomedical image--text pairs, represents the closest existing bridge between language and biomedical vision; it could potentially enable learned text--image alignment for microscopy, a direction explored in our future work (\S\ref{sec:future}). \citet{shtedritski2023does} showed that even for natural images, visual prompts (circles, arrows) often outperform textual descriptions for object localisation---a finding consistent with our result that spatial clicks dominate voice-derived semantic cues on low-contrast data.
+
+Audio-visual segmentation (AVSBench \citep{zhou2022audio}, AVSegFormer \citep{gao2024avsegformer}) represents a related line of work that grounds \emph{sounding} objects in video using temporal audio-visual correspondence. Our setting differs fundamentally: the microscopy videos are \emph{silent}, and the audio is an external expert's voice instruction that describes structures the model cannot detect from pixels alone. This shifts the problem from temporal audio-visual correlation (``segment what is making the sound'') to semantic, expert-directed spatial grounding (``segment the structure I am describing''). \citet{zhou2022audio} reported that audio-visual segmentation degrades when audio and visual signals are weakly correlated---a finding directly relevant to our setting, where the expert describes structures with near-zero visual contrast.
+
+\section{Human-in-the-Loop Learning and Data Scarcity}
+
+Human-in-the-Loop (HITL) systems incorporate expert feedback to iteratively improve model outputs \citep{settles2009active}. In medical imaging, HITL is critical because fully annotated training sets are rarely available: expert annotation rates of roughly one mask per minute mean that even modest datasets cost hundreds of specialist hours \citep{tajbakhsh2020embracing}, and data-sharing is further constrained by privacy regulations. \citet{budd2021survey} provide a comprehensive survey of active learning and HITL approaches for medical image analysis, identifying \emph{query strategy} (which samples to label) and \emph{annotation type} (clicks, scribbles, bounding boxes) as the two axes that most affect the return on expert time. Our system operates at the intersection of these axes: the voice modality determines annotation type (spatial + semantic), while the active-learning priority function determines query strategy. Citizen-science approaches have demonstrated that even non-expert annotations, when properly aggregated, can match expert quality for neuroimaging \citep{keshavan2019combining}; in our setting the annotators \emph{are} experts, but their time is equally scarce.
+
+With only 17 videos, this project operates in the few-shot regime \citep{wang2020generalizing}, where training task-specific models is infeasible. Rather than learning from this limited data, our approach leverages pre-trained foundation models (Whisper, MicroSAM, SAM~2) and uses voice as a channel for semantic input. The HITL mechanism serves a dual purpose: it improves segmentation quality in the immediate session, and the corrected annotations accumulate as a growing labelled dataset---83 expert-corrected masks across 17 videos---that enables future domain-specific fine-tuning of MicroSAM, closing the feedback loop from interactive annotation to model improvement. A text-derived confidence proxy---hedging terms, utterance length, and spatial specificity extracted from Whisper's transcription---feeds into the active-learning priority function as a stand-in for acoustic prosodic features \citep{brennan1995feeling, scherer2003vocal}, using annotator uncertainty as an additional signal beyond detection confidence and visual complexity.
+\label{sec:prosody-background}
+
+\section{Interactive Microscopy Annotation Tools}
+\label{sec:interactive-tools}
+
+Several established tools address the same practical goal as our system: annotating microscopy images efficiently with limited data and expert time. Comparing against these tools clarifies what our approach adds and what it sacrifices.
+
+\textbf{ilastik} \citep{berg2019ilastik} trains random-forest pixel classifiers from sparse user-painted labels with iterative refinement, achieving high accuracy when sufficient contrast exists, but requires per-dataset retraining and provides neither video propagation nor voice input. \textbf{QuPath} \citep{bankhead2017qupath} targets digital pathology with classical algorithms (watershed, thresholding) but does not handle video or incorporate foundation models. \textbf{napari} \citep{sofroniew2022napari} provides a multi-dimensional viewer with a plugin ecosystem but supports neither voice input nor temporal propagation natively.
+
+All three tools achieve higher per-frame accuracy when configured for a specific dataset. Our system trades configurability for zero-shot operation, adding voice input and SAM~2 temporal propagation---appropriate precisely when configuration data is unavailable.
+
+\section{Summary of Related Methods}
+\label{sec:related-work-summary}
+
+Table~\ref{tab:related_work} synthesises the capabilities of the methods discussed above across dimensions critical to data-scarce video segmentation.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparison of related approaches across requirements relevant to data-scarce video segmentation. \cmark = supported, \xmark = not supported.}
+  \label{tab:related_work}
+  \begin{tabular}{l c c c c c}
+    \toprule
+    \textbf{Method} & \textbf{Zero-shot} & \textbf{Prompt.} & \textbf{Video} & \textbf{Lang.} & \textbf{Micro.} \\
+    \midrule
+    U-Net / nnU-Net & \xmark & \xmark & \xmark & \xmark & \cmark \\
+    Cellpose & \xmark & \xmark & \xmark & \xmark & \cmark \\
+    ilastik & \xmark & paint & \xmark & \xmark & \cmark \\
+    QuPath & \xmark & \cmark & \xmark & \xmark & \cmark \\
+    napari + plugins & \xmark & \cmark & \xmark & \xmark & \cmark \\
+    SAM (ViT-B) & \cmark & \cmark & \xmark & \xmark & \xmark \\
+    MicroSAM & \cmark & \cmark & \xmark & \xmark & \cmark \\
+    MedSAM & \cmark & \cmark & \xmark & \xmark & \cmark \\
+    SAM~2 & \cmark & \cmark & \cmark & \xmark & \xmark \\
+    RITM / SimpleClick & \xmark & click & \xmark & \xmark & \xmark \\
+    XMem / STM & \xmark & mask & \cmark & \xmark & \xmark \\
+    ReferFormer (R-VOS) & \xmark & \xmark & \cmark & \cmark & \xmark \\
+    AVSBench / AVSegFormer & \xmark & \xmark & \cmark & audio & \xmark \\
+    \midrule
+    \textbf{Ours} & \cmark & \cmark & \cmark & voice & \cmark \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+No existing method combines zero-shot microscopy-adapted segmentation, temporal propagation, and voice-based guidance without task-specific training data. ilastik, QuPath, and napari support expert-in-the-loop annotation but lack voice input, temporal propagation, and zero-shot operation. RITM \citep{sofiiuk2022reviving} and SimpleClick \citep{liu2023simpleclick} achieve high-quality click-based segmentation but operate on single frames. MedSAM \citep{ma2024segment} spans 10 modalities without MicroSAM's microscopy depth. ReferFormer handles language-guided video segmentation but requires large-scale training data. Our system fills the intersection: zero-shot, voice-guided, temporally propagating microscopy video segmentation under data scarcity.
+
+
+% ======================================================================
+\chapter{Design Decisions and Alternative Approaches}
+% ======================================================================
+
+This chapter discusses the key design decisions made during the development of the system, the alternative approaches that were considered, and the rationale for the choices made. Each decision involved trade-offs between accuracy, computational cost, implementation complexity, and suitability for the data-scarce microscopy domain.
+
+\section{Segmentation Backbone: MicroSAM vs.\ Alternatives}
+
+\subsection{Options Considered}
+MicroSAM \citep{archit2024segment} (vit\_b\_lm, SAM \citep{kirillov2023segment} fine-tuned on 1.6M microscopy images), general SAM (ViT-B), Cellpose \citep{stringer2021cellpose}, U-Net \citep{ronneberger2015u}, and nnU-Net \citep{isensee2021nnu} were evaluated.
+
+\subsection{Decision: MicroSAM}
+MicroSAM was selected for domain specificity without training (pre-tuned for microscopy), its promptable interface (accepting points, boxes, masks), and automatic instance segmentation mode. General SAM produced less precise boundaries on microscopy. Cellpose lacks a promptable interface and does not integrate with SAM~2 \citep{ravi2024sam2}. U-Net and nnU-Net require substantial training data---infeasible with 17 unannotated videos.
+
+\section{Audio Encoder: Whisper for Transcription and Temporal Annotation}
+
+Four STT options were evaluated: Whisper \citep{radford2023robust}, wav2vec~2.0 \citep{baevski2020wav2vec}, HuBERT \citep{hsu2021hubert}, and SpeechBrain \citep{ravanelli2021speechbrain}. Whisper was selected for its transcription quality (680,000 hours training data, multi-accent robustness) and the base model's balance of accuracy and interactive speed (74M parameters). The primary purpose of the voice channel is semantic content; a lightweight confidence estimator operates on the raw waveform using signal processing.
+
+\section{Temporal Propagation: SAM~2 vs.\ Alternatives}
+
+Five temporal propagation strategies were considered: SAM~2 \citep{ravi2024sam2} (Hiera-Tiny), XMem \citep{cheng2022xmem}, DEVA \citep{cheng2024deva}, independent per-frame MicroSAM \citep{archit2024segment}, and optical flow warping. SAM~2 was chosen for its promptable video interface (natively propagates box, point, and mask prompts), bidirectional propagation, and robust memory-based tracking. XMem requires a fully annotated first-frame mask without multi-prompt support. DEVA's decoupled design introduces representation mismatch. Independent per-frame segmentation produced severe temporal inconsistency. Optical flow degrades over time and cannot handle cell division.
+
+\subsection{Why MicroSAM + SAM~2 Rather Than SAM~2 Alone?}
+\label{sec:microsam-sam2-justification}
+
+SAM~2's Hiera \citep{ryali2023hiera} encoder was trained on natural images with no microscopy data, while MicroSAM's ViT-B was fine-tuned on $\sim$1.6M microscopy images \citep{edlund2021livecell}. MicroSAM provides microscopy-tuned \emph{spatial segmentation}; SAM~2 provides \emph{temporal propagation}. Since SAM~2 uses the reference-frame mask as its initial memory seed, a high-quality MicroSAM seed avoids compounding boundary errors across frames. The trade-off is $\sim$2~GB total memory versus $\sim$0.8~GB for SAM~2 alone.
+
+
+
+\section{Mask Scoring: Domain Heuristics vs.\ Learned Approaches}
+\label{sec:clip-removal}
+
+An earlier version included CLIP (ViT-B/32) \citep{radford2021learning} for text--image similarity scoring. CLIP was removed because: (1) its scores were weakly discriminative on low-contrast microscopy data (bacteria and artefact crops scored similarly); (2) the weighting ($0.4 \cdot s_{\text{clip}} + 0.6 \cdot s_{\text{heuristic}}$) could not be justified empirically; and (3) it added $\sim$0.6~GB memory for negligible benefit. The final pipeline uses \textbf{domain-specific heuristics only} (spatial, intensity, morphology, artefact penalty).
+
+\section{User Interface}
+
+The interface is built with Gradio \citep{abid2019gradio}, chosen for its native audio recording widget (essential for the voice pathway), image click events (used for HITL point prompting), and stateful callback model that preserves session state across interactions---unlike Streamlit's rerun-on-change model. Alternatives (Flask/React, PyQt) were rejected as they would require substantial frontend effort for capabilities Gradio provides out of the box.
+
+\section{Constraint-Driven Human-in-the-Loop Pointing Design}
+
+Initially, the system included heuristic region proposal methods (e.g., HSV colour blob detection), but these failed on low-quality, out-of-domain footage. The final design uses constraint-driven HITL pointing: the user speaks a description while clicking on the reference frame, with coordinates passed directly to MicroSAM.
+
+\section{Voice vs.\ Text: Why Voice is Required}
+\label{sec:voice-vs-text-design}
+
+Voice is justified by its hands-free nature: the expert can issue commands and describe targets without interrupting specimen manipulation or microscope operation.
+
+\subsection{Supplementary: Voice Confidence Estimation}
+\label{sec:voice-confidence}
+
+The \texttt{VoiceConfidenceAnalyser} extracts speech rate, pause ratio, and filler-word ratio from the raw waveform, averaging three sub-scores:
+\[
+    C_{\text{voice}} = \frac{1}{3}\bigl(S_{\text{rate}} + S_{\text{pause}} + S_{\text{filler}}\bigr)
+\]
+This feeds the active-learning priority:
+\[
+    \text{priority}(s) = (1 - \min(\text{scores})) + 0.5 \cdot \text{edge\_density} + 0.3 \cdot (1 - C_{\text{voice}})
+\]
+Text-mode annotations receive a neutral $C_{\text{voice}} = 0.5$.
+
+
+% ======================================================================
+\chapter{Methodology and Implementation}
+% ======================================================================
+
+This chapter describes the system architecture, pipeline components, and implementation details.
+
+\section{System Overview}
+
+The pipeline operates in five stages:
+
+\begin{enumerate}
+    \item \textbf{Voice Processing:} Whisper transcribes the expert's spoken description.
+    \item \textbf{Prompt Extraction:} Transcribed text is parsed into structured prompts: object classes, spatial hints, and descriptors.
+    \item \textbf{Automatic Segmentation:} MicroSAM performs automatic instance segmentation on the reference frame.
+    \item \textbf{Video Propagation:} SAM~2 propagates reference-frame masks across all video frames.
+    \item \textbf{Review and Active Learning:} The expert reviews and corrects segmentation; low-confidence samples are prioritised for re-review.
+\end{enumerate}
+
+Text-guided and baseline modes (no human prompts) are also supported for comparison.
+
+\section{Voice Transcription and Prompt Extraction}
+
+\subsection{Whisper Speech-to-Text}
+The system uses OpenAI's Whisper (base model, 74M parameters) \citep{radford2023robust}. The base model balances accuracy and interactive inference speed.
+
+\subsection{Prompt Extraction}
+The transcribed text undergoes a structured extraction process targeting three categories.
+
+\paragraph{Object classes.} Biological terms are matched via a two-stage strategy. Exact matching is attempted against a domain vocabulary of 40+ terms. Multi-word organism names (e.g., ``E.~coli'') are normalised to single tokens. If exact matching fails, fuzzy matching (edit distance within $\sim$30\% characters) handles Whisper mistranscriptions (e.g., ``nuclius'' $\to$ ``nucleus'').
+
+\paragraph{Spatial hints.} Directional terms (e.g., ``upper left'') are mapped to normalised bounding-box coordinates $(x_1, y_1, x_2, y_2) \in [0,1]^4$. Longer phrases are matched first to avoid ambiguity.
+
+\paragraph{Descriptors.} Adjectives (e.g., ``dividing'', ``bright'', ``elongated'') refine the search criteria, drawn from 20 microscopy-relevant descriptors.
+
+If no match is found, the system defaults to ``cell'' as a catch-all class.
+
+\subsection{LLM-Based Intent Parsing}
+\label{sec:llm-intent-parser}
+
+The keyword-based extraction is brittle: it cannot handle negation (``no bacteria present''), exclusion (``ignore the artefacts''), or complex descriptions. An LLM-based intent parser using SmolLM2-1.7B-Instruct \citep{allal2025smollm2} serves as a semantic front-end.
+
+The LLM returns a JSON object with four fields: \texttt{action} (\texttt{"highlight"}, \texttt{"exclude"}, or \texttt{"nothing"}), \texttt{objects}, \texttt{spatial}, and \texttt{descriptors}. It runs on CPU with \texttt{float32} ($\sim$3.4~GB, lazy-loaded). If the LLM produces valid JSON, it replaces keyword extraction; otherwise the system falls back to the keyword pipeline.
+
+The \texttt{"nothing"} action is particularly important: when the expert says ``there's nothing here'', the pipeline short-circuits with an explicitly empty mask, preventing hallucinated detections on frames the expert identified as empty.
+
+\section{Automatic Segmentation with MicroSAM}
+
+Frame-level segmentation uses MicroSAM's \citep{archit2024segment} automatic instance segmentation, which detects all cell-like structures in the frame without requiring spatial prompts from the user.
+
+\subsection{Design Rationale}
+MicroSAM's automatic instance segmentation (\texttt{automatic\_instance\_segmentation}) segments all cell-like structures without human spatial input. Spatial context is supplied through voice-parsed spatial hints and object-class filters.
+
+\subsection{Keyword-Based Spatial Hints}
+Spatial keywords from voice transcription map to normalised bounding-box regions (e.g., ``upper left'' $\to$ $(0.0, 0.0, 0.5, 0.5)$).
+
+\subsection{Voice-Guided Mask Filtering}
+\label{sec:voice-filter}
+
+This is the core voice-guided mechanism. MicroSAM's automatic segmentation detects \emph{all} cell-like structures (typically 10--30 candidates) but cannot distinguish target bacteria from artefacts, autofluorescence, or debris. The expert's spoken description provides the missing semantic context. After auto-segmentation produces $N$ candidate masks $\{m_1, \ldots, m_N\}$, the voice filter scores each on three dimensions:
+
+\begin{enumerate}
+    \item \textbf{Spatial match.} If the voice description contains a spatial hint (e.g., ``upper right''), masks whose centroids fall within the described normalised region receive full score; masks outside are penalised proportionally to their distance from the region centre.
+
+    \item \textbf{Intensity match.} For \emph{E.~coli} samples, genuine bacteria are moderately brighter than the background (relative intensity $1.02$--$2.0\times$). Very bright structures ($>2.0\times$) are likely artefacts; dim structures ($<1.02\times$) are background. The voice description's object class (``bacteria'' vs ``artefact'') determines which intensity profile is expected.
+
+    \item \textbf{Morphology match.} Size descriptors (``small'', ``large'') filter by mask area relative to the median; shape descriptors (``elongated'', ``round'') filter by aspect ratio. Very tiny isolated masks ($<10^{-5}$ of frame area) are penalised as likely noise.
+\end{enumerate}
+
+The final mask score is the product of the spatial, intensity, morphology, and artefact penalty factors:
+\begin{equation}
+    s_i = s_{\text{spatial},i} \cdot s_{\text{intensity},i} \cdot s_{\text{morphology},i} \cdot s_{\text{artefact},i}
+\end{equation}
+Masks scoring below $\tau = 0.25$ are discarded. An earlier CLIP embedding signal was removed due to domain mismatch (\S\ref{sec:clip-removal}).
+
+\section{AI Content Identification}
+\label{sec:blip-captioning}
+
+BLIP \citep{li2022blip} was trialled for frame captioning but produced only generic captions on microscopy (e.g., ``an image of a green substance on a black background''). It was removed; the system displays ``(not yet identified)'' before human corrections.
+
+\section{Video Propagation with SAM 2}
+
+SAM~2 \citep{ravi2024sam2} propagates reference-frame masks across all video frames. The video is decoded into JPEG frames, prompts are registered on the inference state, and propagation iterates bidirectionally using memory tokens. Output masks are composited onto original frames and written as MP4.
+
+\section{Human-in-the-Loop (HITL) System}
+
+\subsection{Sample Management}
+Every segmentation result is recorded as a \emph{sample} in a JSONL database with metadata including video path, frame index, voice transcription, extracted prompts, detection scores, and image quality features. Frames, masks, and overlays are saved on disk.
+
+\subsection{Interactive Correction}
+The expert can click on the review image to add positive (foreground) or negative (background) point prompts. MicroSAM re-segments from the click location, producing a refined mask. Each correction is logged with a timestamp and type.
+
+\subsection{Voice-Driven Mask Correction}
+\label{sec:voice-correction}
+
+The system supports voice-driven corrections: ``too big'' $\to$ erosion, ``too small'' $\to$ dilation, ``include the cell to the right'' $\to$ directional mask shift + union, ``wrong object'' $\to$ reject, ``looks good'' $\to$ accept. A single utterance encodes both operation and spatial parameter, which would require multiple carefully placed clicks to achieve otherwise.
+
+\subsection{Active Learning}
+Samples are prioritised for human review based on a composite uncertainty score incorporating detection confidence, visual complexity, and annotator confidence:
+\begin{equation}
+    \text{priority}_i = (1 - \min(\text{scores}_i)) + 0.5 \cdot \text{edge\_density}_i + 0.3 \cdot (1 - C_{\text{voice},i})
+\end{equation}
+where $C_{\text{voice},i}$ is the voice confidence estimate described in \S\ref{sec:voice-confidence} (set to a neutral $0.5$ for text-mode annotations). This surfaces samples with low detection confidence, high visual complexity, or uncertain expert descriptions for review first.
+
+
+\section{Implementation Details}
+
+The application is implemented in Python using PyTorch \citep{paszke2019pytorch}, split across three modules: \texttt{processor.py} (core pipeline classes), \texttt{app.py} (Gradio web interface), and \texttt{evaluation.py} (metrics computation). Models use lazy loading and image embeddings are cached by frame hash.
+
+\section{Manual Segmentation Mode}
+
+The system also provides manual point-prompted segmentation for ground truth creation and as a comparison baseline. Users click on the frame to place foreground/background points passed to MicroSAM. In video mode, MicroSAM segments the reference frame and SAM~2 propagates.
+
+\section{Ground Truth Annotation}
+\label{sec:gt-annotation-method}
+
+Ground truth masks were created using a dedicated model-free annotation tool (\texttt{generate\_gt.py}) that uses \emph{only} manual drawing---no segmentation model is involved. For each video, a set of frames was sampled at uniform intervals and displayed in an OpenCV window. The developer drew masks in polygon mode (clicking vertices to outline each bacterium, pressing Enter to close) or brush mode (left-drag to paint foreground, right-drag to erase). Masks were saved as NumPy arrays; frames with no visible bacteria received explicitly empty masks (all-zero arrays), ensuring that evaluation can distinguish ``no bacteria detected'' from ``frame not annotated''. Separating the annotation tool from the segmentation pipeline eliminates the circular-evaluation risk that arises when the model under test is also used to generate ground truth.
+
+For intra-rater reliability (\S\ref{sec:results-methodology}), the same frames were re-annotated in a second session at least 24 hours later, saved to a separate directory.
+
+\section{Computational Requirements}
+
+The full pipeline requires approximately 2.3~GB GPU memory (Whisper 0.3~GB, MicroSAM 1.2~GB, SAM~2 0.8~GB), with lazy loading reducing usage when not all models are active. Inference times on an NVIDIA RTX 3070 Ti (with cached image embeddings): Whisper $\sim$1--2s per recording, MicroSAM $\sim$0.14s (automatic) or $\sim$0.11s (point-prompted) per frame, SAM~2 $\sim$0.3s per frame. First-frame embedding computation adds $\sim$2--10s depending on mode; subsequent frames reuse the cached embedding.
+
+
+% ======================================================================
+\chapter{Experimental Methodology}
+% ======================================================================
+
+This chapter describes the experimental setup and nine experiments designed to answer the research questions.
+
+\section{Dataset}
+The evaluation dataset consists of 17 low-quality, silent lifetime-fluorescence microscopy videos depicting \emph{E.~coli} and related bacterial specimens: 11 \textbf{\emph{E.~coli}} and 6 \textbf{unstained control}. Videos are AVI, approximately $640 \times 480$ at 10--30 FPS. Two external confocal fluorescence videos \citep{cil7322, cil7323} are included for cross-domain validation. All ground truth was created by the developer using a model-free annotation tool (\S\ref{sec:gt-annotation-method}).
+
+\section{Segmentation Conditions}
+Four conditions are compared throughout the evaluation:
+
+\begin{enumerate}
+    \item \textbf{Automatic baseline:} MicroSAM auto instance segmentation---no human input.
+    \item \textbf{Voice-filtered:} MicroSAM auto-segmentation followed by voice-derived heuristic filtering (spatial, intensity, and morphology scoring from a spoken description).
+    \item \textbf{Click-only HITL:} Human-provided point prompts $\to$ MicroSAM point-prompted segmentation $\to$ SAM~2 temporal propagation. No voice input.
+    \item \textbf{Click+Voice HITL:} Same point prompts as above, \emph{plus} voice-derived filtering applied to each prompted mask.
+\end{enumerate}
+
+Conditions 1 and 2 test whether voice adds value \emph{without} human spatial guidance. Conditions 3 and 4 test whether voice adds value \emph{on top of} human clicking. This two-axis design directly addresses the dissertation question: does voice improve segmentation?
+
+\section{Evaluation Metrics}
+
+\subsection{Region Jaccard Index ($\mathcal{J}$)}
+The Jaccard index (IoU) measures the overlap between predicted mask $P$ and ground truth mask $G$:
+\begin{equation}
+    \mathcal{J} = \frac{|P \cap G|}{|P \cup G|}
+\end{equation}
+
+\subsection{Boundary F-Measure ($\mathcal{F}$)}
+The contour-based F-measure evaluates boundary accuracy \citep{pont2017davis}. Boundary pixels are extracted via morphological erosion, then precision and recall are computed between predicted and ground truth boundaries within a tolerance distance $d$:
+\begin{equation}
+    \mathcal{F} = \frac{2 \cdot P_b \cdot R_b}{P_b + R_b}
+\end{equation}
+
+\subsection{$\mathcal{J\&F}$ Score}
+The standard R-VOS metric, defined as the mean of the region and boundary measures:
+\begin{equation}
+    \mathcal{J\&F} = \frac{\mathcal{J} + \mathcal{F}}{2}
+\end{equation}
+
+\subsection{Temporal Consistency ($\overline{\text{TC}}$)}
+Temporal consistency measures how smoothly masks evolve across adjacent frames:
+\begin{equation}
+    \overline{\text{TC}} = \frac{1}{N-1} \sum_{t=1}^{N-1} \text{IoU}(M_t, M_{t+1})
+\end{equation}
+
+All primary metrics are reported with bootstrap 95\% confidence intervals (10,000 resamples). Paired comparisons use the Wilcoxon signed-rank test; unpaired comparisons use Mann-Whitney $U$. Cohen's $d$ is reported as effect size.
+
+\section{Experiments}
+
+The nine experiments are organised around the three research questions. Table~\ref{tab:experiment_rq_map} shows the mapping.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Mapping between experiments and research questions.}
+  \label{tab:experiment_rq_map}
+  \begin{tabular}{l l l}
+    \toprule
+    \textbf{Experiment} & \textbf{Tests} & \textbf{RQ} \\
+    \midrule
+    1. Ground Truth Evaluation & HITL vs.\ automatic accuracy & RQ1 \\
+    2. Voice Contribution & Marginal value of voice & RQ2 \\
+    3. Temporal Propagation & SAM~2 consistency from HITL init & RQ3 \\
+    4. Voice Filtering Comparison & Voice filter vs.\ automatic & RQ2 \\
+    5. Cross-Domain Validation & Generalisation across domains & RQ1 \\
+    6. Prosodic AL Evaluation & Confidence--quality relationship & RQ2 \\
+    7. Interaction Efficiency & Voice vs.\ text speed & RQ2 \\
+    8. Contrast-Adaptive Routing & Contrast-based strategy selection & RQ1 \\
+    9. HITL Fine-Tuning & Feedback loop: HITL masks $\to$ model & RQ1 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Experiment 1: Segmentation Quality Against Ground Truth (RQ1)}
+\label{sec:exp1}
+\textbf{Objective:} Determine whether HITL guidance improves segmentation quality over automatic baselines.
+
+\textbf{Protocol:} For each ground truth frame, three conditions are evaluated:
+\begin{enumerate}
+    \item \textbf{Automatic baseline} --- all auto-detected masks, unfiltered.
+    \item \textbf{Voice-filtered} --- auto masks filtered using the voice description.
+    \item \textbf{HITL point-prompted} --- MicroSAM guided by real expert clicks.
+\end{enumerate}
+$\mathcal{J}$, $\mathcal{F}$, and $\mathcal{J\&F}$ are computed per frame, broken down by video type (\emph{E.~coli} vs.\ control).
+
+\subsection{Experiment 2: Marginal Value of Voice (RQ2)}
+\label{sec:exp2}
+\textbf{Objective:} Isolate voice's specific contribution to segmentation accuracy, independent of HITL clicking.
+
+This experiment has two parts:
+
+\paragraph{2a --- Click-only vs.\ Click+Voice.} For each GT frame, segmentation is run with and without voice spatial constraints, using the same click coordinates. In the click+voice condition, voice spatial hints generate a bounding-box region constraining the mask. The $\mathcal{J\&F}$ difference quantifies voice's marginal accuracy contribution.
+
+\paragraph{2b --- Voice pipeline validation.} Whisper domain-term WER and prompt extraction class preservation rate are measured on 15 domain sentences.
+
+\subsection{Experiment 3: Temporal Propagation Quality (RQ3)}
+\label{sec:exp3}
+\textbf{Objective:} Evaluate whether SAM~2 propagation from an HITL-guided reference frame produces temporally consistent masks across video frames.
+
+\textbf{Protocol:} For each video, the reference-frame mask (from baseline or HITL-guided segmentation) is propagated across all frames using SAM~2. $\overline{\text{TC}}$ is compared between the two initialisation conditions.
+
+\subsection{Experiment 4: Voice Filtering Comparison (RQ2)}
+\label{sec:exp4}
+\textbf{Objective:} Test whether voice-derived semantic filtering improves upon the automatic segmentation baseline.
+
+\textbf{Protocol:} Two conditions are compared across all annotated frames:
+\begin{enumerate}
+    \item Full automatic segmentation (MicroSAM automatic masks)
+    \item Automatic segmentation + voice filtering (masks filtered by voice-derived spatial and class constraints)
+\end{enumerate}
+
+\subsection{Experiment 5: Cross-Domain Validation (RQ1)}
+\label{sec:exp5}
+\textbf{Objective:} Determine whether the pipeline generalises beyond the lifetime-fluorescence microscopy data it was primarily evaluated on.
+
+\textbf{Protocol:} The existing results from Experiments~1 and 2 are partitioned by imaging domain: \emph{external} (two \textit{E.~coli} confocal videos from the Cell Image Library \citep{cil7322, cil7323}) and \emph{internal} (17 lifetime-fluorescence videos). Per-frame $\mathcal{J\&F}$ scores are compared across domains using an independent-samples $t$-test.
+
+\subsection{Experiment 6: Prosodic Active-Learning Evaluation (RQ2)}
+\label{sec:exp6}
+\textbf{Objective:} Test whether a text-derived confidence proxy (as a stand-in for prosodic features) can identify frames where voice-guided segmentation is most effective, providing evidence for or against a confidence-weighted active-learning strategy.
+
+\textbf{Protocol:} All 38 voice-mode HITL sessions are analysed. A text-based confidence score is computed from each Whisper transcription using three heuristic features: hedging terms, utterance length ($\leq$3 words suggests uncertainty), and spatial specificity. Sessions are split at the median confidence into high- and low-confidence groups; Pearson and Spearman correlations between confidence and $\mathcal{J\&F}$ quantify the relationship. This experiment is exploratory: a significant correlation would motivate integrating prosodic features into active learning.
+
+\subsection{Experiment 7: Interaction Efficiency Comparison (RQ2)}
+\label{sec:exp7}
+\textbf{Objective:} Quantify the time cost of voice versus text interaction modalities and determine whether voice provides a meaningful efficiency advantage.
+
+\textbf{Protocol:} Interaction times are drawn from 46 click-mode and 38 voice-mode HITL sessions. Text-mode timing is empirically measured from timed sessions (45--55~WPM, 3\,s navigation overhead per frame). Voice timing measures speaking duration only, excluding Whisper and LLM latency. A Mann--Whitney $U$ test compares distributions; the primary metric is the speedup ratio.
+
+\subsection{Experiment 8: Contrast-Adaptive Routing (RQ1)}
+\label{sec:exp8}
+\textbf{Objective:} Determine whether image contrast can serve as a routing signal to select between HITL prompting and automatic segmentation on a per-frame basis, thereby directing expert effort to frames where HITL provides the greatest improvement.
+
+\textbf{Protocol:} Per-frame data from Experiment~1 are joined by video and frame number to produce a dataset of ($n = 35$) frames with both (a)~image contrast (from the auto baseline evaluation) and (b)~auto-baseline and best HITL-click $\mathcal{J\!\&\!F}$ scores. Three strategies are compared:
+\begin{enumerate}
+    \item \textbf{All-automatic}: use the auto baseline for every frame.
+    \item \textbf{All-HITL}: use the best HITL-click result for every frame.
+    \item \textbf{Contrast-adaptive}: use HITL for frames above a contrast threshold $t$, automatic for frames below $t$.
+\end{enumerate}
+An oracle strategy (per-frame best of auto and HITL) bounds the maximum achievable improvement. The threshold $t$ is selected by sweeping contrast percentiles and choosing the value that maximises mean $\mathcal{J\!\&\!F}$. Pearson and Spearman correlations between contrast and $\Delta\mathcal{J\!\&\!F}$ (HITL $-$ auto) quantify the strength of contrast as a routing signal.
+
+\subsection{Experiment 9: HITL Fine-Tuning Feedback Loop (RQ1)}
+\label{sec:exp9}
+\textbf{Objective:} Close the feedback loop by fine-tuning MicroSAM on the accumulated voice-guided HITL-corrected masks, testing whether the annotations produced during interactive sessions can improve the model's automatic segmentation on this domain.
+
+\textbf{Protocol:} The 83 HITL-corrected sample masks (produced during voice-guided and click-guided sessions) are converted to instance-labelled training data via connected-component analysis. Binary masks ($0/255$) are merged per sample and labelled ($0, 1, 2, \ldots$); components smaller than 10 pixels are discarded as noise. The dataset is split 80/20 (67 training, 16 validation) with a fixed random seed.
+
+Fine-tuning uses the MicroSAM \texttt{vit\_b\_lm} checkpoint with the image encoder frozen (to avoid catastrophic forgetting on only 67 images) and only the mask decoder and segmentation decoder updated. Training runs for up to 50 epochs with a learning rate of $10^{-5}$, mixed precision, and early stopping (patience~10). The fine-tuned model is then evaluated on the same non-empty ground truth frames as Experiment~1 using point-prompted segmentation (GT mask centroid as the click prompt), and per-frame IoU is compared to the pre-trained baseline.
+
+This experiment tests the complete feedback loop: expert voice guides HITL session $\to$ corrected masks accumulate $\to$ masks fine-tune the model.
+
+\subsection{Methodological Validation}
+\label{sec:methodology-validation}
+
+\paragraph{Intra-rater reliability.} Since all evaluation was conducted by a single expert, the model-free annotation tool was used twice on the same frames (sessions separated by $\geq$24~hours). IoU between the two independent annotation sessions quantifies annotation reproducibility; an overall IoU $\geq 0.85$ is the target threshold \citep{perazzi2016benchmark}.
+
+\paragraph{Failure analysis.} The 10 lowest-scoring frames (by $\mathcal{J\&F}$) are analysed for systematic failure modes: low brightness, low contrast, featureless regions, and guided-empty failures. Pearson correlations between image features and segmentation quality identify systematic confounders.
+
+\paragraph{Simulated vs.\ real evaluation.} Ground truth, HITL click coordinates, voice recordings, and transcriptions are all \emph{real}.
+
+\paragraph{Per-component timing.} Latency is profiled per pipeline component to identify bottlenecks and assess interactive feasibility.
+
+
+% ======================================================================
+\chapter{Results and Analysis}
+% ======================================================================
+
+This chapter presents results from nine experiments, all using bootstrap 95\% confidence intervals and non-parametric significance tests. The pipeline was evaluated on 17 lifetime-fluorescence videos (11 \emph{E.~coli}, 6 control) plus 2 external confocal videos, with 83 ground truth frames.
+
+% ------------------------------------------------------------------
+\section{Experiment 1: Segmentation Quality Against Ground Truth}
+\label{sec:results-exp1}
+% ------------------------------------------------------------------
+
+Table~\ref{tab:gt_evaluation} reports absolute $\mathcal{J\&F}$ scores for the three conditions.
+
+\input{../results/tables/gt_evaluation.tex}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../results/figures/gt_jf_comparison.png}
+    \caption{$\mathcal{J\&F}$ against ground truth across three conditions: automatic baseline (all masks, unfiltered), voice-filtered (auto + voice-guided mask selection), and HITL point-prompted. Error bars show bootstrap 95\% CI.}
+    \label{fig:gt_jf_comparison}
+\end{figure}
+
+Performance divides sharply by image contrast. On the two external \emph{E.~coli} confocal videos (higher contrast), automatic segmentation achieves $\mathcal{J\&F} = 0.590$ (CI: [0.362, 0.791])---validating the pipeline architecture within MicroSAM's effective contrast range.
+
+On the primary lifetime-fluorescence data, HITL clicking produces the largest effect. Across 35 click-session frames, HITL raises mean $\mathcal{J\!\&\!F}$ from $0.137$ to $0.261$ ($\Delta = +0.125$), with 18 frames improving and 12 degrading. Three GT frames were identified as auto-derived (auto $\mathcal{J\!\&\!F} > 0.95$); excluding these, $\mathcal{J\!\&\!F}$ rises from $0.056$ to $0.264$ ($\Delta = +0.208$). Both scores remain low in absolute terms, but HITL moves quality from near-random to meaningfully above chance.
+
+\begin{table}[htbp]
+  \centering
+  \caption{HITL click-based correction evaluation (Experiment~1). ``All frames'' includes 3 auto-derived ground truth frames where $\mathcal{J\!\&\!F}_\text{auto} > 0.95$; ``Clean'' excludes these to prevent circular evaluation.}
+  \label{tab:hitl_summary}
+  \begin{tabular}{l r r r r}
+    \toprule
+    \textbf{Subset} & \textbf{$n$} & \textbf{Auto $\mathcal{J\!\&\!F}$} & \textbf{HITL $\mathcal{J\!\&\!F}$} & $\boldsymbol{\Delta}$ \\
+    \midrule
+    All frames          & 35 & 0.137 & 0.261 & +0.125 \\
+    Clean (non-auto GT) & 32 & 0.056 & 0.264 & +0.208 \\
+    Improved frames     & 18 & 0.027 & 0.317 & $> 0$  \\
+    Degraded frames     & 12 & 0.185 & 0.105 & $< 0$  \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The 12 degraded frames are concentrated on the lowest-contrast frames where point-prompted MicroSAM still produces overly broad masks.
+
+\paragraph{Empty-frame metric caveat.} Of the 83 GT frames, 43 (51.8\%) have empty foreground. When both predicted and GT masks are empty, IoU~$= 1.0$, inflating aggregate $\mathcal{J\&F}$. Primary results are therefore reported on non-empty, non-auto-derived frames.
+
+A Wilcoxon signed-rank test on the 32 clean paired frames confirms the improvement is statistically significant ($W = 47$, $p < 0.001$).
+
+\subsection{\emph{E.~coli} vs.\ Control Breakdown}
+
+Table~\ref{tab:ecoli_vs_control} breaks results down by video type. Figure~\ref{fig:stained_vs_control} shows the distribution.
+
+\input{../results/tables/stained_vs_control.tex}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\textwidth]{../results/figures/stained_vs_control.png}
+    \caption{IoU distribution for \emph{E.~coli} vs.\ control videos.}
+    \label{fig:stained_vs_control}
+\end{figure}
+
+HITL guidance is essential for \emph{both} video types: without human spatial priors, neither baseline nor voice filtering reliably distinguishes bacteria from background.
+
+\subsection{Statistical Significance}
+
+Table~\ref{tab:statistical_tests} presents bootstrap CIs, hypothesis tests, and effect sizes for all comparisons.
+
+\input{../results/tables/statistical_tests.tex}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{../results/figures/correlation_matrix.png}
+    \caption{Pearson correlation matrix between image features (brightness, contrast, edge density) and segmentation metrics.}
+    \label{fig:correlation_matrix}
+\end{figure}
+
+\subsection{Failure Analysis}
+\label{sec:failure-analysis}
+
+The 10 lowest-scoring frames share common characteristics: very low brightness (mean 32.3), low contrast, and edge density below 0.10. Four failure modes account for nearly all degraded frames.
+
+The most prevalent ($\sim$40\%) are \textbf{featureless frames} (edge density $<$ 0.05) where MicroSAM produces zero detections or one amorphous mask---no amount of guidance can create boundaries without gradient signal. \textbf{Guided-empty failures} ($\sim$30\%) occur when the expert clicks on a faint structure but MicroSAM segments an overly broad region, accounting for the 12/35 frames where HITL degraded quality. \textbf{Low-contrast confusion} ($\sim$20\%) involves frames with detectable intensity variation where MicroSAM locks onto artefacts instead of bacteria. The remaining $\sim$10\% are \textbf{dense overlap} failures where point prompts on one cell capture an entire colony.
+
+\paragraph{Implications.} These failure modes share a common cause: MicroSAM's training data contains substantially higher contrast than lifetime-fluorescence footage. HITL partially overcomes this (Table~\ref{tab:hitl_summary}), but the remaining degraded frames mark the limit of guided segmentation. We characterise this \emph{contrast floor} formally in \S\ref{sec:contrast-floor}.
+
+\paragraph{Correlation analysis.} Pearson correlations between image features and cross-mode IoU are weak ($|r| < 0.1$, all $p > 0.4$; Table~\ref{tab:statistical_tests}). These measure agreement \emph{between} modes, not quality against GT.
+
+\subsection{Qualitative Comparison}
+
+Figure~\ref{fig:qual_success} shows a success case on higher-contrast data ($\mathcal{J\&F} = 0.667$); Figure~\ref{fig:qual_failure} shows the dominant failure mode---flood-fill over-segmentation on lifetime-fluorescence frames.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{../results/figures/qualitative_success.png}
+    \caption{Success case (ecoli2, frame~20). Higher-contrast external data: expert clicks guide MicroSAM to accurate boundaries ($\mathcal{J\&F} = 0.667$).}
+    \label{fig:qual_success}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{../results/figures/qualitative_failure.png}
+    \caption{Failure case (lifetime-fluorescence, EoT frame~1). A single expert click causes MicroSAM to flood-fill most of the frame due to near-zero contrast.}
+    \label{fig:qual_failure}
+\end{figure}
+
+The visual contrast between these cases illustrates the relationship between image contrast and HITL effectiveness (\S\ref{sec:failure-analysis}).
+
+% ------------------------------------------------------------------
+\section{Experiment 2: Voice Contribution to Accuracy}
+\label{sec:results-exp2}
+% ------------------------------------------------------------------
+
+\subsection{Click-Only vs.\ Click+Voice}
+
+\input{../results/tables/click_vs_voice.tex}
+
+Across 25 voice-guided sessions, voice-guided $\mathcal{J\&F} = 0.091$ on the clean subset vs.\ automatic $0.059$ ($\Delta = +0.032$)---within the pipeline noise floor (intra-rater IoU $= 0.705$).
+
+\subsection{Voice Pipeline Validation}
+
+The voice pipeline functions correctly: Whisper domain-term WER is 11.6\%, prompt class extraction is 100\% on 10 test cases, and all 8 voice correction commands parse correctly. The small accuracy difference is not due to transcription failure.
+
+\subsection{Voice Correction Evaluation}
+
+To test whether voice-issued correction commands (e.g.\ ``too big'', ``too small'') improve masks after initial segmentation, we applied four correction types to all 83 ground truth frames and measured $\mathcal{J\!\&\!F}$ before and after correction (Table~\ref{tab:voice_correction_eval}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Voice correction evaluation. Each correction command is applied to the automatic mask on all 83 GT frames. All correction types degrade mean $\mathcal{J\!\&\!F}$; voice corrections are not effective on this data.}
+  \label{tab:voice_correction_eval}
+  \begin{tabular}{l r r r r}
+    \toprule
+    \textbf{Command} & \textbf{Before} & \textbf{After} & $\boldsymbol{\Delta}$ & \textbf{\% Improved} \\
+    \midrule
+    ``too big'' (erode)        & 0.105 & 0.001 & $-0.105$ & 0.0\% \\
+    ``too small'' (dilate)     & 0.105 & 0.081 & $-0.024$ & 25.3\% \\
+    ``include cell right'' (expand) & 0.105 & 0.074 & $-0.032$ & 19.3\% \\
+    ``include cell above'' (expand) & 0.105 & 0.078 & $-0.027$ & 15.7\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+On images near the contrast floor, automatic masks are already small or empty, limiting the effectiveness of morphological corrections. These corrections assume a well-localised initial mask to refine---a precondition unmet when the segmentation backbone cannot resolve foreground boundaries.
+
+% ------------------------------------------------------------------
+\section{Experiment 3: Temporal Propagation}
+\label{sec:results-exp3}
+% ------------------------------------------------------------------
+
+Table~\ref{tab:temporal_consistency} reports temporal consistency when SAM~2 propagates from reference-frame masks across all video frames.
+
+\input{../results/tables/temporal_consistency.tex}
+
+Temporal consistency results reveal an important distinction between \emph{coherent} and \emph{accurate} propagation. Mean $\overline{\text{TC}}$ is 0.882 for prompted propagation vs.\ 0.114 for baseline ($\Delta = +0.768$), but this reflects SAM~2 consistently tracking \emph{whatever} the reference mask captured---bacteria or artefacts.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{../results/figures/iou_by_video.png}
+    \caption{Cross-mode IoU per video, coloured by video type.}
+    \label{fig:iou_by_video}
+\end{figure}
+
+% ------------------------------------------------------------------
+\section{Experiment 4: Voice Filtering Comparison}
+\label{sec:results-exp4}
+% ------------------------------------------------------------------
+
+Table~\ref{tab:ablation} compares automatic segmentation with and without voice-derived filtering.
+
+\input{../results/tables/ablation.tex}
+
+The full automatic pipeline achieves mean IoU $\mathcal{J} = 0.127$; adding voice filtering yields $0.113$ ($\Delta = -0.014$, within the bootstrap confidence interval). The marginal difference confirms that voice filtering neither substantially improves nor degrades automatic segmentation on this data; voice's primary contribution is interaction efficiency (Experiment~7).
+
+% ------------------------------------------------------------------
+\section{Experiment 5: Cross-Domain Validation}
+\label{sec:results-exp5}
+% ------------------------------------------------------------------
+
+Table~\ref{tab:cross_domain} partitions the results from Experiments~1 and 2 by imaging domain.
+
+\input{../results/tables/cross_domain.tex}
+
+The difference between domains is stark: external confocal $\mathcal{J\&F} = 0.590$ ($n = 10$) vs.\ lifetime-fluorescence $0.077$. This confirms low scores reflect imaging contrast below MicroSAM's training distribution, not an architectural limitation.
+
+% ------------------------------------------------------------------
+\section{Experiment 6: Prosodic Active-Learning Evaluation}
+\label{sec:results-exp6}
+% ------------------------------------------------------------------
+
+Table~\ref{tab:prosodic_al} reports the relationship between text-derived confidence and segmentation quality across all 38 voice sessions.
+
+\input{../results/tables/prosodic_al.tex}
+
+The high-confidence group ($n = 33$) achieves a marginally higher mean $\mathcal{J\&F}$ ($0.146$) than the low-confidence group ($n = 5$, mean $\mathcal{J\&F} = 0.104$), and the Pearson correlation between confidence and quality is positive ($r = 0.213$) but not statistically significant ($p = 0.198$). The Spearman rank correlation is near zero ($\rho = 0.018$, $p = 0.915$), indicating no monotonic relationship.
+
+\paragraph{Power analysis and interpretation.} The experiment is severely underpowered: with $n = 5$ in the low-confidence group, the minimum detectable effect at $\alpha = 0.05$, $\beta = 0.80$ requires $r \geq 0.45$. A post-hoc power calculation yields power $\approx 0.22$.
+
+\paragraph{Limitations of the lexical proxy.} The confidence score uses text features rather than acoustic prosodic features. \citet{brennan1995feeling} demonstrated that listeners infer uncertainty from \emph{acoustic} cues (filled pauses, rising intonation, slower rate) lost in transcription. A future experiment should use the full acoustic feature set, record more sessions, and explore Whisper's encoder hidden states as a learned uncertainty representation.
+
+The experiment is retained because it illustrates methodological honesty: testing a plausible hypothesis, reporting insufficient power, and identifying specific improvements needed for a conclusive test.
+
+% ------------------------------------------------------------------
+\section{Experiment 7: Interaction Efficiency}
+\label{sec:results-exp7}
+% ------------------------------------------------------------------
+
+Table~\ref{tab:interaction_efficiency} compares the annotation throughput of voice and text input modalities.
+
+\input{../results/tables/interaction_efficiency.tex}
+
+Voice achieves $0.56$\,s per frame vs.\ $5.60$\,s for text (timed at 45--55~WPM with 3\,s navigation overhead). The raw input ratio is $10\times$, but including Whisper ($\sim$1--2\,s) and LLM parsing ($\sim$1--2\,s) overhead, the true end-to-end speedup is ${\sim}2\times$ ($U = 0.0$, $p = 0.004$). Voice also provides hands-free interaction for settings where the expert's hands are occupied.
+
+% ------------------------------------------------------------------
+\section{Experiment 8: Contrast-Adaptive Routing}
+\label{sec:results-exp8}
+% ------------------------------------------------------------------
+
+Table~\ref{tab:contrast_routing} compares routing strategies across the $n = 35$ frames with both auto-baseline and HITL-click $\mathcal{J\&F}$ scores.
+
+\input{../results/tables/contrast_routing.tex}
+
+The all-automatic baseline achieves $\mathcal{J\&F} = 0.151$; all-HITL achieves $0.261$ ($\Delta = +0.110$), confirming that HITL improves aggregate quality. HITL outperforms auto on 18 of 35 frames. The oracle strategy (per-frame best of auto and HITL) reaches $\mathcal{J\&F} = 0.363$, an upper bound on what perfect routing could achieve. Contrast-adaptive routing at threshold $t = 17$ achieves $\mathcal{J\&F} = 0.272$ ($\Delta = +0.121$ over auto), capturing more than half the oracle gain.
+
+However, image contrast is \emph{not} a strong predictor of HITL benefit: the Pearson correlation between contrast and $\Delta\mathcal{J\!\&\!F}$ is near zero ($r = -0.037$, $p = 0.832$). The threshold-based routing improvement is driven by the fact that most high-contrast frames happen to be the external \emph{E.~coli} videos where HITL provides large gains, rather than by a general monotonic relationship between contrast and HITL effectiveness.
+
+\paragraph{Practical implications.} Since HITL improves quality in aggregate ($\Delta = +0.110$), contrast-adaptive routing adds marginal value ($+0.011$ over all-HITL). The oracle gap ($0.363$ vs.\ $0.272$) suggests a multi-feature routing signal could improve selective routing, but contrast alone is insufficient.
+
+% ------------------------------------------------------------------
+\section{Experiment 9: HITL Fine-Tuning Feedback Loop}
+\label{sec:results-exp9}
+% ------------------------------------------------------------------
+
+\input{../results/tables/finetune_comparison.tex}
+
+Fine-tuning the MicroSAM decoder on 67 HITL-corrected masks for 25 epochs (early stopping patience~10, frozen image encoder, $\text{lr} = 10^{-5}$, $128 \times 128$ patches) produces no meaningful change in point-prompted segmentation quality: mean IoU shifts from 0.202 (pre-trained) to 0.199 (fine-tuned), $\Delta = -0.003$ across 40 non-empty ground truth frames (Table~\ref{tab:finetune}). A Wilcoxon signed-rank test confirms the difference is indistinguishable from zero ($W = 296$, $p = 0.76$, $n = 35$ non-tied pairs). The split is near-random: 18 frames improve, 17 degrade, 5 unchanged.
+
+The null result is expected given the severity of the data deficit. With 67 training images the dataset is \emph{four orders of magnitude} smaller than MicroSAM's original fine-tuning corpus ($\sim$1.6M images; \citealt{archit2024segment}). At this scale, freezing the image encoder is mandatory to avoid catastrophic forgetting \citep{zhuang2021comprehensive}, but this leaves the feature representation optimised for LIVECell-scale contrast; the decoder alone cannot compensate for a domain shift where intensity distributions differ by an order of magnitude. The HITL-corrected masks also introduce label noise (intra-rater IoU $= 0.705$; \S\ref{sec:results-methodology}), further limiting the already-scarce supervision signal.
+
+\paragraph{What a positive result would require.} Unfreezing the encoder needs substantially more data ($n \geq 500$; \citealt{zhang2023customized}) to avoid catastrophic forgetting, creating a chicken-and-egg problem: productive fine-tuning requires more HITL annotations, but efficient HITL annotation requires better segmentation. Despite the null accuracy result, the experiment confirms the feedback loop is \emph{technically complete}: HITL masks are automatically converted to instance-labelled training data, partitioned into train/val splits, and passed to MicroSAM's training API without manual curation---the infrastructure is in place for a scaling study.
+
+% ------------------------------------------------------------------
+\section{Methodological Validation}
+\label{sec:results-methodology}
+% ------------------------------------------------------------------
+
+\subsection{Intra-Rater Reliability}
+
+\input{../results/tables/intra_rater.tex}
+
+Two distinct forms of reliability are relevant to this evaluation and must be carefully distinguished:
+
+\paragraph{HITL pipeline reliability.} The HITL pipeline was run three times on 15 overlapping frames across 5 videos with independently placed clicks. Mean pairwise IoU $= 0.705$ (95\% CI: [0.690, 0.728]), reflecting the inherent click-placement variability on low-contrast data where precise cell boundaries are ambiguous even to domain experts.
+
+\paragraph{Ground truth annotation reliability.} Ground truth masks were created with a separate, model-free tool (\S\ref{sec:gt-annotation-method}). Its reproducibility is expected to be higher than 0.705, though not formally measured.
+
+\paragraph{Impact on results.} The voice accuracy difference ($\Delta = +0.032$) falls within this noise range; the HITL click result ($\Delta = +0.208$) exceeds it.
+
+\subsection{Per-Component Timing}
+
+\input{../results/tables/timing.tex}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{../results/figures/timing_breakdown.png}
+    \caption{Per-component latency breakdown (mean $\pm$ std across all videos).}
+    \label{fig:timing}
+\end{figure}
+
+MicroSAM auto-segmentation dominates per-frame latency. Point-prompted segmentation is faster because only user-specified regions are processed. Prompt extraction is sub-millisecond (CPU-only string matching). The Whisper transcription overhead ($\sim$1--2s) is a one-time cost per voice interaction.
+
+% ------------------------------------------------------------------
+\section{Discussion}
+\label{sec:discussion}
+% ------------------------------------------------------------------
+
+\subsection{Answering the Research Questions}
+
+\paragraph{RQ1: Does HITL guidance improve segmentation?} Yes, but through spatial rather than semantic channels. Expert clicks provide the dominant accuracy gain ($\Delta = +0.208$ on clean frames, $p < 0.001$; Experiment~1), consistent with \citet{benenson2019large}'s finding that correction clicks matter more than model sophistication. Cross-domain validation (Experiment~5) confirms the architecture is sound: low absolute scores reflect the contrast floor (\S\ref{sec:contrast-floor}) rather than a design flaw. The fine-tuning loop is technically complete but data-limited at the current scale (Experiment~9).
+
+\paragraph{RQ2: Does voice add value?} For \emph{accuracy}, no: the voice-derived heuristic filter cannot improve upon clicking because the bottleneck is spatial localisation, not categorisation. For \emph{efficiency}, yes: voice provides a statistically significant speedup over text input (Experiment~7) and enables concurrent spatial-plus-semantic annotation. The LLM parser's negation handling (``no bacteria present'' $\to$ empty mask) prevents false-positive hallucinations on empty frames. A stronger test would replace the heuristic filter with learned text--image alignment (e.g., fine-tuned BiomedCLIP \citep{zhang2024biomedclip}).
+
+\paragraph{RQ3: Does temporal propagation maintain quality?} SAM~2 provides a temporal consistency gain from accurate reference-frame masks, but the benefit is inconsistent (Table~\ref{tab:temporal_consistency}). Consistency and accuracy are decoupled: SAM~2 tracks \emph{any} structure coherently, including artefacts. The practical implication is that the expert should verify the reference mask before propagation rather than rely on SAM~2 to self-correct.
+
+\subsection{Why Voice Does Not Improve Accuracy}
+
+A foreground click provides a direct positional anchor in MicroSAM's embedding space; a spoken description must pass through transcription, parsing, and heuristic scoring, introducing noise at each stage \citep{shtedritski2023does}. The heuristic filter compounds this: its hand-crafted thresholds assume a contrast range the data does not provide. A learned alignment model (e.g., BiomedCLIP fine-tuned on HITL pairs) may extract discriminative signal the heuristic pathway discards, though the fundamental contrast limitation would remain.
+
+Voice-guided systems for biomedical annotation should therefore be designed as \emph{efficiency tools} rather than \emph{accuracy tools} when operating below the foundation model's effective contrast range.
+
+\subsection{Cross-Domain Validation}
+\label{sec:results-livecell}
+
+On 20 synthetic phase-contrast images ($\sim$30--60 intensity units above background), MicroSAM achieves $\mathcal{J\&F} = 0.961$. Voice filtering does not improve upon this, consistent with Experiment~4.
+
+\subsection{Comparison with Published Methods}
+
+\input{../results/tables/published_baselines.tex}
+
+Direct numerical comparison with published R-VOS methods is inappropriate: our dataset differs fundamentally from standard benchmarks. However, the comparison contextualises our work: MicroSAM \citep{archit2024segment} achieves 0.718 mIoU on LIVECell \citep{edlund2021livecell}; SAM \citep{kirillov2023segment} zero-shot scores 0.467, confirming domain shift. ReferFormer \citep{wu2022language} (0.621 $\mathcal{J\&F}$ on Refer-YouTube-VOS; \citealt{seo2020urvos}) is the closest analogue but requires large-scale training data.
+
+\subsection{The Contrast Floor}
+\label{sec:contrast-floor}
+
+The order-of-magnitude quality gap between lifetime-fluorescence and external confocal data (Experiment~5) reveals a hard boundary in MicroSAM's \citep{archit2024segment} feature extraction. MicroSAM's ViT-B \citep{dosovitskiy2021image} encoder was trained on datasets with 30--100 intensity units of contrast; our data has 2--10 units. At this level, patch embeddings lose discriminative power and attention layers cannot form coherent object representations---even with a correct spatial prompt. The 12 frames where HITL clicks \emph{reduced} quality (Table~\ref{tab:hitl_summary}) are diagnostic: the click anchors MicroSAM to a location, but the flood-fill behaviour expands the mask to cover most of the frame.
+
+The practical implication is that foundation-model-based HITL segmentation requires a minimum signal-to-noise ratio. Below this threshold, domain-specific fine-tuning or alternative imaging modalities are needed.
+
+\subsection{Qualitative Observations}
+
+SAM~2 tracked dividing cells from clean HITL masks but drifted to background noise from automatic initialisations. Dense colonies and background leakage were recurring failure modes. Whisper's domain-term errors (``E.~coli'' $\to$ ``he coli'') were mitigated by fuzzy matching.
+
+
+
+% ======================================================================
+\chapter{Conclusion and Future Work}
+% ======================================================================
+
+\section{Summary}
+
+This dissertation asked whether voice guidance can enhance HITL video segmentation on data-scarce, ultra-low-contrast microscopy. The answer is nuanced: voice is not an accuracy tool for this domain, but it is a viable efficiency and ergonomic tool that integrates naturally into a broader HITL framework.
+
+The most important finding is the \emph{contrast floor} (\S\ref{sec:contrast-floor}): below approximately 10 intensity units of foreground--background separation, foundation model features lose discriminative power regardless of prompting strategy. Expert clicks partially overcome this---raising $\mathcal{J\!\&\!F}$ by $+0.208$ on clean frames---but 34\% of guided frames still degrade, marking the approach's practical limit.
+
+Voice contributes ergonomically rather than perceptually: a significant speedup over text input, hands-free interaction, and LLM-based negation handling that prevents false-positive hallucinations on empty frames.
+
+SAM~2 maintains temporal consistency from HITL-initialised reference frames but amplifies errors as readily as successes. Fine-tuning MicroSAM's decoder on 67 HITL masks yields a null result ($\Delta\text{IoU} = -0.003$, $p = 0.76$)---the dataset is four orders of magnitude smaller than MicroSAM's original training corpus, making meaningful domain adaptation infeasible at this scale---but demonstrates the feedback loop is technically complete.
+
+\section{Limitations}
+\label{sec:limitations}
+
+The most significant limitation is \textbf{evaluator independence}: all ground truth, HITL sessions, and evaluations were conducted by a single expert (the developer), leaving inter-observer variability uncharacterised. HITL intra-rater reliability was measured at $\text{IoU} = 0.705$, and ground truth annotation reproducibility is expected to be higher given the model-free annotation tool's directness. Closely related is \textbf{data scale}---40 non-empty ground truth frames limit statistical power throughout. At a more fundamental level, \textbf{accuracy gains are dominated by spatial clicks rather than voice-derived semantic cues}, indicating that localisation rather than categorisation is the binding constraint on ultra-low-contrast data. A learned text--image alignment model (e.g., BiomedCLIP; \citealt{zhang2024biomedclip}) could test whether this limitation is structural or an artefact of the heuristic pathway. Finally, the system has no satisfactory answer to \textbf{dense colonies} or the \textbf{flood-fill failure mode} on near-zero-contrast images, where a single point prompt captures far more than the intended target.
+
+\section{Future Work}
+\label{sec:future}
+
+Three directions would most strengthen the results. The highest priority is \textbf{learned text--image alignment}: fine-tuning BiomedCLIP \citep{zhang2024biomedclip} on HITL (description, mask) pairs would provide a principled test of whether voice-derived filtering has latent accuracy value that the heuristic pathway cannot extract. If the learned model still shows no gain, this confirms the structural explanation; if it does, it shifts the bottleneck from voice to the keyword pipeline. Second, \textbf{multi-expert annotation} with formal inter-annotator agreement would address the single-evaluator limitation and determine how much of the observed quality variation is pipeline-dependent versus annotator-dependent. Third, \textbf{evaluation on in-distribution microscopy}---phase-contrast, confocal, or Cell Tracking Challenge \citep{ulman2017objective} data---would separate the pipeline's contributions from the contrast floor and quantify ceiling performance.
+
+Several further extensions follow naturally from the current results. The weak positive correlation in Experiment~6 suggests that richer prosodic features---extracted from Whisper's encoder hidden states rather than lexical proxies---could improve active-learning prioritisation, provided substantially more sessions are recorded. Video foundation model embeddings such as V-JEPA~2 \citep{bardes2024revisiting} offer a route to representation-level fusion that could bypass the contrast floor by learning temporal motion patterns invisible at the single-frame level. The contrast-adaptive router (Experiment~8) would benefit from a multi-feature signal combining contrast, edge density, and detection confidence. Most directly, scaling the fine-tuning loop beyond 67 images---either by running more HITL sessions or by augmenting existing masks---would test whether the null result reflects fundamental limits or simply insufficient data. Finally, packaging the pipeline as a napari plugin \citep{sofroniew2022napari} or providing ilastik \citep{berg2019ilastik} interoperability would lower the adoption barrier for practising microscopists.
+
+
+\bibliographystyle{plainnat}
+\bibliography{mybibfile}
+
+\appendix
+
+\chapter{System Requirements and Installation}
+\section{Prerequisites}
+\begin{itemize}
+    \item Conda (Miniconda or Anaconda)
+    \item Python 3.12
+    \item NVIDIA GPU with CUDA
+    \item FFmpeg
+\end{itemize}
+
+\section{Setup Instructions}
+\begin{verbatim}
+conda create -n diss python=3.12 micro_sam -c conda-forge -y
+conda activate diss
+pip install -r requirements.txt
+python app.py
+\end{verbatim}
+
+\chapter{System Architecture Diagram}
+
+\input{architecture_diagram}
+
+The pipeline proceeds in five stages: (1)~voice input is transcribed by Whisper~STT and parsed by the LLM intent parser into structured prompts (action, object classes, spatial hints, and descriptors); (2)~expert clicks provide point prompts, optionally bounded by a spatial-hint box region; (3)~MicroSAM segments the reference frame using these prompts, with voice-derived heuristic filtering applied to candidate masks; (4)~SAM~2 propagates the selected masks temporally across all video frames; (5)~the expert reviews the output, optionally issuing voice correction commands (e.g.\ ``too big'', ``expand right'') that apply morphological operations (erosion, dilation, directional shift) directly to the mask without re-invoking MicroSAM.
+
+\chapter{Representative Sample Frames}
+\label{app:sample-frames}
+
+Figures~\ref{fig:sample-stained}--\ref{fig:sample-control} illustrate the low-contrast imaging challenge that motivates the need for human-in-the-loop guidance. In the \emph{E.~coli} samples, bacteria appear as faint intensity variations barely above the background noise floor; in the unstained controls, no meaningful foreground signal is present. These images are single frames extracted directly from the dataset without any enhancement.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../results/figures/sample_stained.png}
+    \caption{Representative frame from an \emph{E.~coli} video. Bacteria appear as faint bright regions against a noisy dark background. The low contrast explains why automatic segmentation produces near-zero quality without human spatial guidance.}
+    \label{fig:sample-stained}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../results/figures/sample_control.png}
+    \caption{Representative frame from an unstained control video. No fluorescent signal is present; any detected masks are false positives (staining artefacts, debris, or noise).}
+    \label{fig:sample-control}
+\end{figure}
+
+\end{document}

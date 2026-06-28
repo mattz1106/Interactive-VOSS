@@ -1,0 +1,122 @@
+\contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Research Questions}{2}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Summary of Contributions}{2}{section.1.2}%
+\contentsline {chapter}{\numberline {2}Background and Related Work}{4}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Medical Image and Video Segmentation}{4}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Interactive Segmentation}{5}{subsection.2.1.1}%
+\contentsline {section}{\numberline {2.2}Foundation Models for Segmentation}{5}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Language and Audio-Guided Segmentation}{6}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Human-in-the-Loop Learning and Data Scarcity}{6}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Interactive Microscopy Annotation Tools}{7}{section.2.5}%
+\contentsline {section}{\numberline {2.6}Summary of Related Methods}{7}{section.2.6}%
+\contentsline {chapter}{\numberline {3}Design Decisions and Alternative Approaches}{9}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Segmentation Backbone: MicroSAM vs.\ Alternatives}{9}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Options Considered}{9}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Decision: MicroSAM}{9}{subsection.3.1.2}%
+\contentsline {section}{\numberline {3.2}Audio Encoder: Whisper for Transcription and Temporal Annotation}{9}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Temporal Propagation: SAM~2 vs.\ Alternatives}{10}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Why MicroSAM + SAM~2 Rather Than SAM~2 Alone?}{10}{subsection.3.3.1}%
+\contentsline {section}{\numberline {3.4}Mask Scoring: Domain Heuristics vs.\ Learned Approaches}{10}{section.3.4}%
+\contentsline {section}{\numberline {3.5}User Interface}{10}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Constraint-Driven Human-in-the-Loop Pointing Design}{11}{section.3.6}%
+\contentsline {section}{\numberline {3.7}Voice vs.\ Text: Why Voice is Required}{11}{section.3.7}%
+\contentsline {subsection}{\numberline {3.7.1}Supplementary: Voice Confidence Estimation}{11}{subsection.3.7.1}%
+\contentsline {chapter}{\numberline {4}Methodology and Implementation}{12}{chapter.4}%
+\contentsline {section}{\numberline {4.1}System Overview}{12}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Voice Transcription and Prompt Extraction}{12}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Whisper Speech-to-Text}{12}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Prompt Extraction}{12}{subsection.4.2.2}%
+\contentsline {paragraph}{Object classes.}{13}{section*.3}%
+\contentsline {paragraph}{Spatial hints.}{13}{section*.4}%
+\contentsline {paragraph}{Descriptors.}{13}{section*.5}%
+\contentsline {subsection}{\numberline {4.2.3}LLM-Based Intent Parsing}{13}{subsection.4.2.3}%
+\contentsline {section}{\numberline {4.3}Automatic Segmentation with MicroSAM}{13}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Design Rationale}{13}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Keyword-Based Spatial Hints}{13}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.3}Voice-Guided Mask Filtering}{14}{subsection.4.3.3}%
+\contentsline {section}{\numberline {4.4}AI Content Identification}{14}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Video Propagation with SAM 2}{14}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Human-in-the-Loop (HITL) System}{15}{section.4.6}%
+\contentsline {subsection}{\numberline {4.6.1}Sample Management}{15}{subsection.4.6.1}%
+\contentsline {subsection}{\numberline {4.6.2}Interactive Correction}{15}{subsection.4.6.2}%
+\contentsline {subsection}{\numberline {4.6.3}Voice-Driven Mask Correction}{15}{subsection.4.6.3}%
+\contentsline {subsection}{\numberline {4.6.4}Active Learning}{15}{subsection.4.6.4}%
+\contentsline {section}{\numberline {4.7}Implementation Details}{15}{section.4.7}%
+\contentsline {section}{\numberline {4.8}Manual Segmentation Mode}{15}{section.4.8}%
+\contentsline {section}{\numberline {4.9}Ground Truth Annotation}{16}{section.4.9}%
+\contentsline {section}{\numberline {4.10}Computational Requirements}{16}{section.4.10}%
+\contentsline {chapter}{\numberline {5}Experimental Methodology}{17}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Dataset}{17}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Segmentation Conditions}{17}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Evaluation Metrics}{18}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Region Jaccard Index ($\mathcal {J}$)}{18}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Boundary F-Measure ($\mathcal {F}$)}{18}{subsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.3.3}$\mathcal {J\&F}$ Score}{18}{subsection.5.3.3}%
+\contentsline {subsection}{\numberline {5.3.4}Temporal Consistency ($\overline {\text {TC}}$)}{18}{subsection.5.3.4}%
+\contentsline {section}{\numberline {5.4}Experiments}{18}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Experiment 1: Segmentation Quality Against Ground Truth (RQ1)}{18}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Experiment 2: Marginal Value of Voice (RQ2)}{19}{subsection.5.4.2}%
+\contentsline {paragraph}{2a --- Click-only vs.\ Click+Voice.}{19}{section*.7}%
+\contentsline {paragraph}{2b --- Voice pipeline validation.}{19}{section*.8}%
+\contentsline {subsection}{\numberline {5.4.3}Experiment 3: Temporal Propagation Quality (RQ3)}{19}{subsection.5.4.3}%
+\contentsline {subsection}{\numberline {5.4.4}Experiment 4: Voice Filtering Comparison (RQ2)}{20}{subsection.5.4.4}%
+\contentsline {subsection}{\numberline {5.4.5}Experiment 5: Cross-Domain Validation (RQ1)}{20}{subsection.5.4.5}%
+\contentsline {subsection}{\numberline {5.4.6}Experiment 6: Prosodic Active-Learning Evaluation (RQ2)}{20}{subsection.5.4.6}%
+\contentsline {subsection}{\numberline {5.4.7}Experiment 7: Interaction Efficiency Comparison (RQ2)}{20}{subsection.5.4.7}%
+\contentsline {subsection}{\numberline {5.4.8}Experiment 8: Contrast-Adaptive Routing (RQ1)}{21}{subsection.5.4.8}%
+\contentsline {subsection}{\numberline {5.4.9}Experiment 9: HITL Fine-Tuning Feedback Loop (RQ1)}{21}{subsection.5.4.9}%
+\contentsline {subsection}{\numberline {5.4.10}Methodological Validation}{21}{subsection.5.4.10}%
+\contentsline {paragraph}{Intra-rater reliability.}{21}{section*.9}%
+\contentsline {paragraph}{Failure analysis.}{22}{section*.10}%
+\contentsline {paragraph}{Simulated vs.\ real evaluation.}{22}{section*.11}%
+\contentsline {paragraph}{Per-component timing.}{22}{section*.12}%
+\contentsline {chapter}{\numberline {6}Results and Analysis}{23}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Experiment 1: Segmentation Quality Against Ground Truth}{23}{section.6.1}%
+\contentsline {paragraph}{Empty-frame metric caveat.}{25}{section*.16}%
+\contentsline {subsection}{\numberline {6.1.1}\emph {E.~coli} vs.\ Control Breakdown}{25}{subsection.6.1.1}%
+\contentsline {subsection}{\numberline {6.1.2}Statistical Significance}{25}{subsection.6.1.2}%
+\contentsline {subsection}{\numberline {6.1.3}Failure Analysis}{25}{subsection.6.1.3}%
+\contentsline {paragraph}{Implications.}{27}{section*.21}%
+\contentsline {paragraph}{Correlation analysis.}{27}{section*.22}%
+\contentsline {subsection}{\numberline {6.1.4}Qualitative Comparison}{27}{subsection.6.1.4}%
+\contentsline {section}{\numberline {6.2}Experiment 2: Voice Contribution to Accuracy}{27}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}Click-Only vs.\ Click+Voice}{27}{subsection.6.2.1}%
+\contentsline {subsection}{\numberline {6.2.2}Voice Pipeline Validation}{29}{subsection.6.2.2}%
+\contentsline {subsection}{\numberline {6.2.3}Voice Correction Evaluation}{29}{subsection.6.2.3}%
+\contentsline {section}{\numberline {6.3}Experiment 3: Temporal Propagation}{29}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Experiment 4: Voice Filtering Comparison}{29}{section.6.4}%
+\contentsline {section}{\numberline {6.5}Experiment 5: Cross-Domain Validation}{31}{section.6.5}%
+\contentsline {section}{\numberline {6.6}Experiment 6: Prosodic Active-Learning Evaluation}{31}{section.6.6}%
+\contentsline {paragraph}{Power analysis and interpretation.}{32}{section*.32}%
+\contentsline {paragraph}{Limitations of the lexical proxy.}{32}{section*.33}%
+\contentsline {section}{\numberline {6.7}Experiment 7: Interaction Efficiency}{32}{section.6.7}%
+\contentsline {section}{\numberline {6.8}Experiment 8: Contrast-Adaptive Routing}{33}{section.6.8}%
+\contentsline {paragraph}{Practical implications.}{33}{section*.36}%
+\contentsline {section}{\numberline {6.9}Experiment 9: HITL Fine-Tuning Feedback Loop}{33}{section.6.9}%
+\contentsline {paragraph}{What a positive result would require.}{34}{section*.38}%
+\contentsline {section}{\numberline {6.10}Methodological Validation}{34}{section.6.10}%
+\contentsline {subsection}{\numberline {6.10.1}Intra-Rater Reliability}{34}{subsection.6.10.1}%
+\contentsline {paragraph}{HITL pipeline reliability.}{34}{section*.40}%
+\contentsline {paragraph}{Ground truth annotation reliability.}{34}{section*.41}%
+\contentsline {paragraph}{Impact on results.}{35}{section*.42}%
+\contentsline {subsection}{\numberline {6.10.2}Per-Component Timing}{35}{subsection.6.10.2}%
+\contentsline {section}{\numberline {6.11}Discussion}{35}{section.6.11}%
+\contentsline {subsection}{\numberline {6.11.1}Answering the Research Questions}{35}{subsection.6.11.1}%
+\contentsline {paragraph}{RQ1: Does HITL guidance improve segmentation?}{35}{section*.45}%
+\contentsline {paragraph}{RQ2: Does voice add value?}{36}{section*.46}%
+\contentsline {paragraph}{RQ3: Does temporal propagation maintain quality?}{36}{section*.47}%
+\contentsline {subsection}{\numberline {6.11.2}Why Voice Does Not Improve Accuracy}{36}{subsection.6.11.2}%
+\contentsline {subsection}{\numberline {6.11.3}Cross-Domain Validation}{36}{subsection.6.11.3}%
+\contentsline {subsection}{\numberline {6.11.4}Comparison with Published Methods}{37}{subsection.6.11.4}%
+\contentsline {subsection}{\numberline {6.11.5}The Contrast Floor}{37}{subsection.6.11.5}%
+\contentsline {subsection}{\numberline {6.11.6}Qualitative Observations}{38}{subsection.6.11.6}%
+\contentsline {chapter}{\numberline {7}Conclusion and Future Work}{39}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Summary}{39}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Limitations}{39}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Future Work}{40}{section.7.3}%
+\contentsline {chapter}{Bibliography}{41}{chapter*.49}%
+\contentsline {chapter}{\numberline {A}System Requirements and Installation}{46}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Prerequisites}{46}{section.A.1}%
+\contentsline {section}{\numberline {A.2}Setup Instructions}{46}{section.A.2}%
+\contentsline {chapter}{\numberline {B}System Architecture Diagram}{47}{appendix.B}%
+\contentsline {chapter}{\numberline {C}Representative Sample Frames}{49}{appendix.C}%

@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+  \centering
+  \caption{Whisper domain-term transcription accuracy. WER is computed on 15 domain sentences reflecting observed Whisper errors on biomedical terminology. Class preservation measures how often the prompt extraction pipeline recovers the correct object class despite transcription errors.}
+  \label{tab:wer_analysis}
+  \begin{tabular}{l r}
+    \toprule
+    Metric & Value \\
+    \midrule
+    Test Sentences & 15 \\
+    Aggregate WER & 11.6\% \\
+    Mean Per-Sentence WER & 0.115$\pm$0.115 \\
+    Total Reference Words & 121 \\
+    Total Errors (S+D+I) & 14 \\
+    \midrule
+    Class Preservation Rate & 74.5\% \\
+    Min Class Preservation & 0.0\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}

@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+  \centering
+  \caption{Voice correction command parsing accuracy. Each test maps a natural-language voice command to an internal segmentation action.}
+  \label{tab:voice_correction}
+  \begin{tabular}{l l l c}
+    \toprule
+    Voice Command & Expected & Parsed & Correct \\
+    \midrule
+    too big & erode & erode & \checkmark \\
+    too small & dilate & dilate & \checkmark \\
+    expand right & dilate & dilate & \checkmark \\
+    include the cell to the right & expand & expand & \checkmark \\
+    wrong object & reject & reject & \checkmark \\
+    that looks good & accept & accept & \checkmark \\
+    make it smaller & erode & erode & \checkmark \\
+    also add the one above & expand & expand & \checkmark \\
+    \midrule
+    \multicolumn{3}{l}{Overall Accuracy} & 100.0\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}

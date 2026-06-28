@@ -1,0 +1,5 @@
+{"video_name": "ecoli2.mp4", "frame_idx": 20, "mask_path": "hitl_data\\ground_truth\\ecoli2.mp4\\gt_frame_00020.png", "timestamp": 1775387568}
+{"video_name": "ecoli2.mp4", "frame_idx": 77, "mask_path": "hitl_data\\ground_truth\\ecoli2.mp4\\gt_frame_00077.png", "timestamp": 1775387575}
+{"video_name": "ecoli2.mp4", "frame_idx": 123, "mask_path": "hitl_data\\ground_truth\\ecoli2.mp4\\gt_frame_00123.png", "timestamp": 1775387587}
+{"video_name": "ecoli2.mp4", "frame_idx": 187, "mask_path": "hitl_data\\ground_truth\\ecoli2.mp4\\gt_frame_00187.png", "timestamp": 1775387593}
+{"video_name": "ecoli2.mp4", "frame_idx": 261, "mask_path": "hitl_data\\ground_truth\\ecoli2.mp4\\gt_frame_00261.png", "timestamp": 1775387606}

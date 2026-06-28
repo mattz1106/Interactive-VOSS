@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+  \centering
+  \caption{Statistical analysis: bootstrap 95\% confidence intervals and hypothesis tests ($\alpha=0.05$).}
+  \label{tab:statistical_tests}
+  \begin{tabular}{l r r r}
+    \toprule
+    Metric & Mean & 95\% CI & $n$ \\
+    \midrule
+    Cross-mode IoU & 0.047 & [0.028, 0.076] & 67 \\
+    Cross-mode Dice & 0.077 & [0.052, 0.111] & 67 \\
+    $\mathcal{J\&F}$ & 0.068 & [0.039, 0.106] & 67 \\
+    E.\ coli $\mathcal{J\&F}$ & 0.066 & [0.029, 0.114] & 52 \\
+    Control $\mathcal{J\&F}$ & 0.075 & [0.050, 0.106] & 15 \\
+    \midrule
+    \multicolumn{4}{l}{\textit{Hypothesis Tests}} \\
+    \midrule
+    E.\ coli vs.\ Control (Mann-Whitney U) & $p=0.0758$ & $d=N/A$ & No \\
+    TC Baseline vs.\ Prompted (Wilcoxon) & $p=0.0004$ & $d=N/A$ & Yes \\
+    \midrule
+    \multicolumn{4}{l}{\textit{Pearson Correlations with IoU}} \\
+    \midrule
+    Brightness & $r=-0.087$ & $p=0.4856$ & 67 \\
+    Contrast & $r=-0.040$ & $p=0.7463$ & 67 \\
+    Edge Density & $r=0.011$ & $p=0.9291$ & 67 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

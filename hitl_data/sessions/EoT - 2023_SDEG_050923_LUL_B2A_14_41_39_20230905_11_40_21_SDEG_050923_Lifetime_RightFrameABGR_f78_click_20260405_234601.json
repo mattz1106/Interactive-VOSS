@@ -1,0 +1,28 @@
+{
+  "video_name": "EoT - 2023_SDEG_050923_LUL_B2A_14_41_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+  "frame_idx": 78,
+  "mode": "click",
+  "clicks": [
+    {
+      "x": 77,
+      "y": 40,
+      "label": 1,
+      "t": 1775429155.7423394
+    },
+    {
+      "x": 95,
+      "y": 30,
+      "label": 1,
+      "t": 1775429156.3020988
+    },
+    {
+      "x": 116,
+      "y": 47,
+      "label": 1,
+      "t": 1775429157.0710223
+    }
+  ],
+  "transcription": "",
+  "extracted_prompts": [],
+  "timestamp": 1775429161.3651755
+}

@@ -1,0 +1,4281 @@
+{
+  "metadata": {
+    "benchmarks": [
+      15,
+      16,
+      17,
+      18
+    ],
+    "timestamp": 1775453642,
+    "elapsed_s": 0.7
+  },
+  "E3_temporal": {
+    "n_videos": 17,
+    "baseline_tc_mean": 0.1141,
+    "prompted_tc_mean": 0.882,
+    "per_video": [
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_06_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "type": "control",
+        "n_frames": 20,
+        "baseline_tc_mean": 0.1453,
+        "baseline_tc_std": 0.2969,
+        "prompted_tc_mean": 0.982
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "type": "control",
+        "n_frames": 20,
+        "baseline_tc_mean": 0.0718,
+        "baseline_tc_std": 0.2221,
+        "prompted_tc_mean": 0.9449
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "type": "control",
+        "n_frames": 20,
+        "baseline_tc_mean": 0.024,
+        "baseline_tc_std": 0.0393,
+        "prompted_tc_mean": 0.5883
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_45_14_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "type": "control",
+        "n_frames": 20,
+        "baseline_tc_mean": 0.0373,
+        "baseline_tc_std": 0.0695,
+        "prompted_tc_mean": 0.9697
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_45_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "type": "control",
+        "n_frames": 20,
+        "baseline_tc_mean": 0.1287,
+        "baseline_tc_std": 0.3018,
+        "prompted_tc_mean": 0.9028
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_46_31_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "type": "control",
+        "n_frames": 20,
+        "baseline_tc_mean": 0.1637,
+        "baseline_tc_std": 0.3627,
+        "prompted_tc_mean": 0.9899
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_39_59_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "type": "ecoli",
+        "n_frames": 20,
+        "baseline_tc_mean": 0.035,
+        "baseline_tc_std": 0.0373,
+        "prompted_tc_mean": 0.9408
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_40_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "type": "ecoli",
+        "n_frames": 20,
+        "baseline_tc_mean": 0.0507,
+        "baseline_tc_std": 0.056,
+        "prompted_tc_mean": 0.6355
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_41_17_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "type": "ecoli",
+        "n_frames": 20,
+        "baseline_tc_mean": 0.0479,
+        "baseline_tc_std": 0.047,
+        "prompted_tc_mean": 0.7903
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_41_43_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "type": "ecoli",
+        "n_frames": 15,
+        "baseline_tc_mean": 0.0168,
+        "baseline_tc_std": 0.025,
+        "prompted_tc_mean": 0.9303
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_40_58_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "type": "ecoli",
+        "n_frames": 20,
+        "baseline_tc_mean": 0.1035,
+        "baseline_tc_std": 0.2258,
+        "prompted_tc_mean": 0.9736
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_41_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "type": "ecoli",
+        "n_frames": 20,
+        "baseline_tc_mean": 0.0915,
+        "baseline_tc_std": 0.2252,
+        "prompted_tc_mean": 0.9868
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_42_25_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "type": "ecoli",
+        "n_frames": 20,
+        "baseline_tc_mean": 0.1401,
+        "baseline_tc_std": 0.1695,
+        "prompted_tc_mean": 0.8405
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_20_20_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "type": "ecoli",
+        "n_frames": 20,
+        "baseline_tc_mean": 0.1564,
+        "baseline_tc_std": 0.2262,
+        "prompted_tc_mean": 0.8157
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_21_01_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "type": "ecoli",
+        "n_frames": 20,
+        "baseline_tc_mean": 0.2406,
+        "baseline_tc_std": 0.3793,
+        "prompted_tc_mean": 0.9299
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_21_37_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "type": "ecoli",
+        "n_frames": 20,
+        "baseline_tc_mean": 0.2505,
+        "baseline_tc_std": 0.3927,
+        "prompted_tc_mean": 0.9697
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_22_16_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "type": "ecoli",
+        "n_frames": 20,
+        "baseline_tc_mean": 0.2351,
+        "baseline_tc_std": 0.2966,
+        "prompted_tc_mean": 0.8025
+      }
+    ]
+  },
+  "E5_timing": {
+    "microsam_auto": {
+      "mean_ms": 143.6,
+      "std_ms": 1.8
+    },
+    "microsam_point": {
+      "mean_ms": 110.8,
+      "std_ms": 15.7
+    },
+    "prompt_extraction": {
+      "mean_ms": 0.2,
+      "std_ms": 0.0
+    }
+  },
+  "E7_prompt_extraction": {
+    "accuracy": 1.0,
+    "n_tests": 10,
+    "n_correct": 10,
+    "details": [
+      {
+        "input": "stained E. coli bacteria in the upper left region",
+        "extracted": {
+          "object_classes": [
+            "stained",
+            "ecoli",
+            "bacteria"
+          ],
+          "spatial_region": [
+            0.0,
+            0.0,
+            0.5,
+            0.5
+          ],
+          "descriptors": [],
+          "full_text": "stained E. coli bacteria in the upper left region",
+          "match_method": "exact",
+          "action": "highlight"
+        },
+        "expected_classes": [
+          "ecoli",
+          "bacteria"
+        ],
+        "class_recall": 1.0
+      },
+      {
+        "input": "there are rod-shaped bacillus cells in the centre",
+        "extracted": {
+          "object_classes": [
+            "rod",
+            "bacillus",
+            "cells"
+          ],
+          "spatial_region": null,
+          "descriptors": [],
+          "full_text": "there are rod-shaped bacillus cells in the centre",
+          "match_method": "exact",
+          "action": "highlight"
+        },
+        "expected_classes": [
+          "bacillus"
+        ],
+        "class_recall": 1.0
+      },
+      {
+        "input": "the bright cluster is autofluorescence not real bacteria",
+        "extracted": {
+          "object_classes": [
+            "bright",
+            "cluster",
+            "autofluorescence",
+            "bacteria"
+          ],
+          "spatial_region": [
+            0.5,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "descriptors": [
+            "bright"
+          ],
+          "full_text": "the bright cluster is autofluorescence not real bacteria",
+          "match_method": "exact",
+          "action": "highlight"
+        },
+        "expected_classes": [
+          "autofluorescence",
+          "bacteria"
+        ],
+        "class_recall": 1.0
+      },
+      {
+        "input": "unstained control sample with background noise",
+        "extracted": {
+          "object_classes": [
+            "unstained",
+            "control",
+            "background",
+            "noise"
+          ],
+          "spatial_region": null,
+          "descriptors": [],
+          "full_text": "unstained control sample with background noise",
+          "match_method": "exact",
+          "action": "highlight"
+        },
+        "expected_classes": [
+          "unstained"
+        ],
+        "class_recall": 1.0
+      },
+      {
+        "input": "faint highlighted bacteria dividing in the lower right",
+        "extracted": {
+          "object_classes": [
+            "faint",
+            "highlighted",
+            "bacteria"
+          ],
+          "spatial_region": [
+            0.5,
+            0.5,
+            1.0,
+            1.0
+          ],
+          "descriptors": [
+            "dividing"
+          ],
+          "full_text": "faint highlighted bacteria dividing in the lower right",
+          "match_method": "exact",
+          "action": "highlight"
+        },
+        "expected_classes": [
+          "bacteria"
+        ],
+        "class_recall": 1.0
+      },
+      {
+        "input": "remove the debris mask on the left",
+        "extracted": {
+          "object_classes": [
+            "debris"
+          ],
+          "spatial_region": [
+            0.0,
+            0.0,
+            0.5,
+            1.0
+          ],
+          "descriptors": [],
+          "full_text": "remove the debris mask on the left",
+          "match_method": "exact",
+          "action": "highlight"
+        },
+        "expected_classes": [
+          "debris"
+        ],
+        "class_recall": 1.0
+      },
+      {
+        "input": "small dim round cells scattered across the frame",
+        "extracted": {
+          "object_classes": [
+            "dim",
+            "cells"
+          ],
+          "spatial_region": null,
+          "descriptors": [
+            "small",
+            "dim",
+            "round"
+          ],
+          "full_text": "small dim round cells scattered across the frame",
+          "match_method": "exact",
+          "action": "highlight"
+        },
+        "expected_classes": [
+          "cells"
+        ],
+        "class_recall": 1.0
+      },
+      {
+        "input": "I can see a colony of staphylococcus near the membrane",
+        "extracted": {
+          "object_classes": [
+            "colony",
+            "staphylococcus",
+            "membrane"
+          ],
+          "spatial_region": null,
+          "descriptors": [],
+          "full_text": "I can see a colony of staphylococcus near the membrane",
+          "match_method": "exact",
+          "action": "highlight"
+        },
+        "expected_classes": [
+          "staphylococcus",
+          "membrane"
+        ],
+        "class_recall": 1.0
+      },
+      {
+        "input": "dense cluster of E. coli mixed with cell debris",
+        "extracted": {
+          "object_classes": [
+            "cluster",
+            "ecoli",
+            "cell",
+            "debris"
+          ],
+          "spatial_region": null,
+          "descriptors": [
+            "dense"
+          ],
+          "full_text": "dense cluster of E. coli mixed with cell debris",
+          "match_method": "exact",
+          "action": "highlight"
+        },
+        "expected_classes": [
+          "ecoli",
+          "debris"
+        ],
+        "class_recall": 1.0
+      },
+      {
+        "input": "definitely stained bacteria here very faint signal",
+        "extracted": {
+          "object_classes": [
+            "stained",
+            "bacteria",
+            "faint"
+          ],
+          "spatial_region": null,
+          "descriptors": [],
+          "full_text": "definitely stained bacteria here very faint signal",
+          "match_method": "exact",
+          "action": "highlight"
+        },
+        "expected_classes": [
+          "bacteria"
+        ],
+        "class_recall": 1.0
+      }
+    ]
+  },
+  "E8_correction_parsing": {
+    "accuracy": 1.0,
+    "n_tests": 8,
+    "n_correct": 8,
+    "details": [
+      {
+        "input": "too big",
+        "expected_action": "erode",
+        "parsed_action": "erode",
+        "match": true
+      },
+      {
+        "input": "too small",
+        "expected_action": "dilate",
+        "parsed_action": "dilate",
+        "match": true
+      },
+      {
+        "input": "expand right",
+        "expected_action": "dilate",
+        "parsed_action": "dilate",
+        "match": true
+      },
+      {
+        "input": "include the cell to the right",
+        "expected_action": "expand",
+        "parsed_action": "expand",
+        "match": true
+      },
+      {
+        "input": "wrong object",
+        "expected_action": "reject",
+        "parsed_action": "reject",
+        "match": true
+      },
+      {
+        "input": "that looks good",
+        "expected_action": "accept",
+        "parsed_action": "accept",
+        "match": true
+      },
+      {
+        "input": "make it smaller",
+        "expected_action": "erode",
+        "parsed_action": "erode",
+        "match": true
+      },
+      {
+        "input": "also add the one above",
+        "expected_action": "expand",
+        "parsed_action": "expand",
+        "match": true
+      }
+    ]
+  },
+  "E9_failure_analysis": {
+    "n_frames": 83,
+    "worst_10": [
+      {
+        "video": "ecoli1.mp4",
+        "frame": 69,
+        "J&F": 0.0,
+        "brightness": 38.85741379310345,
+        "contrast": 5.006221667135746,
+        "edge_density": 0.01163793103448276,
+        "gt_area_frac": 0.04224137931034483,
+        "auto_area_frac": 0.0,
+        "n_auto_masks": 0,
+        "failure_modes": [
+          "low_brightness",
+          "low_contrast",
+          "featureless",
+          "no_detections"
+        ]
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_06_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "frame": 3,
+        "J&F": 0.0,
+        "brightness": 20.40838623046875,
+        "contrast": 19.748718201167065,
+        "edge_density": 0.03814697265625,
+        "gt_area_frac": 0.0,
+        "auto_area_frac": 0.0247802734375,
+        "n_auto_masks": 6,
+        "failure_modes": [
+          "low_brightness",
+          "featureless"
+        ]
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_06_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "frame": 66,
+        "J&F": 0.0,
+        "brightness": 35.10601806640625,
+        "contrast": 36.8544259065321,
+        "edge_density": 0.0770263671875,
+        "gt_area_frac": 0.0,
+        "auto_area_frac": 0.00604248046875,
+        "n_auto_masks": 3,
+        "failure_modes": [
+          "low_brightness"
+        ]
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_06_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "frame": 99,
+        "J&F": 0.0,
+        "brightness": 35.572998046875,
+        "contrast": 32.33635435367931,
+        "edge_density": 0.09228515625,
+        "gt_area_frac": 0.0,
+        "auto_area_frac": 0.029541015625,
+        "n_auto_masks": 6,
+        "failure_modes": [
+          "low_brightness"
+        ]
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "frame": 33,
+        "J&F": 0.0,
+        "brightness": 34.4130859375,
+        "contrast": 27.367469884148996,
+        "edge_density": 0.1102294921875,
+        "gt_area_frac": 0.0,
+        "auto_area_frac": 0.0205078125,
+        "n_auto_masks": 8,
+        "failure_modes": [
+          "low_brightness"
+        ]
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "frame": 66,
+        "J&F": 0.0,
+        "brightness": 35.9658203125,
+        "contrast": 27.14069118283053,
+        "edge_density": 0.12164306640625,
+        "gt_area_frac": 0.0,
+        "auto_area_frac": 0.002685546875,
+        "n_auto_masks": 2,
+        "failure_modes": [
+          "low_brightness"
+        ]
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "frame": 33,
+        "J&F": 0.0,
+        "brightness": 27.693115234375,
+        "contrast": 23.314540721303405,
+        "edge_density": 0.0633544921875,
+        "gt_area_frac": 0.0,
+        "auto_area_frac": 0.10430908203125,
+        "n_auto_masks": 17,
+        "failure_modes": [
+          "low_brightness"
+        ]
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "frame": 66,
+        "J&F": 0.0,
+        "brightness": 18.78662109375,
+        "contrast": 18.772993757993955,
+        "edge_density": 0.01495361328125,
+        "gt_area_frac": 0.0,
+        "auto_area_frac": 0.03338623046875,
+        "n_auto_masks": 4,
+        "failure_modes": [
+          "low_brightness",
+          "featureless"
+        ]
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_45_14_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "frame": 33,
+        "J&F": 0.0,
+        "brightness": 40.7755126953125,
+        "contrast": 31.39543923045944,
+        "edge_density": 0.0904541015625,
+        "gt_area_frac": 0.0,
+        "auto_area_frac": 0.04437255859375,
+        "n_auto_masks": 12,
+        "failure_modes": [
+          "low_brightness"
+        ]
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_45_14_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "frame": 66,
+        "J&F": 0.0,
+        "brightness": 35.41705322265625,
+        "contrast": 30.885117106776782,
+        "edge_density": 0.06072998046875,
+        "gt_area_frac": 0.0,
+        "auto_area_frac": 0.008056640625,
+        "n_auto_masks": 5,
+        "failure_modes": [
+          "low_brightness"
+        ]
+      }
+    ],
+    "correlations": {
+      "brightness": 0.08,
+      "contrast": -0.383,
+      "edge_density": -0.104
+    }
+  },
+  "E10_livecell_validation": {
+    "n_images": 20,
+    "auto_mean_JF": 0.9609,
+    "voice_means": {
+      "cells": 0.9609,
+      "dark round cells in the center": 0.4185,
+      "elongated bacteria scattered across the frame": 0.697
+    },
+    "best_voice_prompt": "cells",
+    "significance_test": {
+      "test": "wilcoxon",
+      "n_a": 20,
+      "n_b": 20,
+      "mean_a": 0.9609,
+      "mean_b": 0.9609,
+      "alpha": 0.05,
+      "statistic": 0.0,
+      "p_value": 1.0,
+      "significant": false
+    },
+    "per_image": [
+      {
+        "image": "synth_0000.tif",
+        "n_auto_masks": 9,
+        "auto_JF": 0.9551,
+        "voice_cells_JF": 0.9551,
+        "voice_cells_kept": 9,
+        "voice_dark round cells in _JF": 0.2736,
+        "voice_dark round cells in _kept": 2,
+        "voice_elongated bacteria s_JF": 0.6432,
+        "voice_elongated bacteria s_kept": 6
+      },
+      {
+        "image": "synth_0001.tif",
+        "n_auto_masks": 7,
+        "auto_JF": 0.9703,
+        "voice_cells_JF": 0.9703,
+        "voice_cells_kept": 7,
+        "voice_dark round cells in _JF": 0.7189,
+        "voice_dark round cells in _kept": 4,
+        "voice_elongated bacteria s_JF": 0.8505,
+        "voice_elongated bacteria s_kept": 6
+      },
+      {
+        "image": "synth_0002.tif",
+        "n_auto_masks": 15,
+        "auto_JF": 0.9764,
+        "voice_cells_JF": 0.9764,
+        "voice_cells_kept": 15,
+        "voice_dark round cells in _JF": 0.61,
+        "voice_dark round cells in _kept": 8,
+        "voice_elongated bacteria s_JF": 0.7537,
+        "voice_elongated bacteria s_kept": 11
+      },
+      {
+        "image": "synth_0003.tif",
+        "n_auto_masks": 10,
+        "auto_JF": 0.9662,
+        "voice_cells_JF": 0.9662,
+        "voice_cells_kept": 10,
+        "voice_dark round cells in _JF": 0.5438,
+        "voice_dark round cells in _kept": 5,
+        "voice_elongated bacteria s_JF": 0.5063,
+        "voice_elongated bacteria s_kept": 5
+      },
+      {
+        "image": "synth_0004.tif",
+        "n_auto_masks": 18,
+        "auto_JF": 0.9643,
+        "voice_cells_JF": 0.9643,
+        "voice_cells_kept": 18,
+        "voice_dark round cells in _JF": 0.3947,
+        "voice_dark round cells in _kept": 5,
+        "voice_elongated bacteria s_JF": 0.7061,
+        "voice_elongated bacteria s_kept": 13
+      },
+      {
+        "image": "synth_0005.tif",
+        "n_auto_masks": 19,
+        "auto_JF": 0.9748,
+        "voice_cells_JF": 0.9748,
+        "voice_cells_kept": 19,
+        "voice_dark round cells in _JF": 0.2322,
+        "voice_dark round cells in _kept": 3,
+        "voice_elongated bacteria s_JF": 0.4993,
+        "voice_elongated bacteria s_kept": 9
+      },
+      {
+        "image": "synth_0006.tif",
+        "n_auto_masks": 5,
+        "auto_JF": 0.9327,
+        "voice_cells_JF": 0.9327,
+        "voice_cells_kept": 5,
+        "voice_dark round cells in _JF": 0.5242,
+        "voice_dark round cells in _kept": 2,
+        "voice_elongated bacteria s_JF": 0.3893,
+        "voice_elongated bacteria s_kept": 2
+      },
+      {
+        "image": "synth_0007.tif",
+        "n_auto_masks": 6,
+        "auto_JF": 0.9513,
+        "voice_cells_JF": 0.9513,
+        "voice_cells_kept": 6,
+        "voice_dark round cells in _JF": 0.3544,
+        "voice_dark round cells in _kept": 2,
+        "voice_elongated bacteria s_JF": 0.7068,
+        "voice_elongated bacteria s_kept": 4
+      },
+      {
+        "image": "synth_0008.tif",
+        "n_auto_masks": 5,
+        "auto_JF": 0.9534,
+        "voice_cells_JF": 0.9534,
+        "voice_cells_kept": 5,
+        "voice_dark round cells in _JF": 0.1545,
+        "voice_dark round cells in _kept": 1,
+        "voice_elongated bacteria s_JF": 0.7334,
+        "voice_elongated bacteria s_kept": 4
+      },
+      {
+        "image": "synth_0009.tif",
+        "n_auto_masks": 13,
+        "auto_JF": 0.9649,
+        "voice_cells_JF": 0.9649,
+        "voice_cells_kept": 13,
+        "voice_dark round cells in _JF": 0.3137,
+        "voice_dark round cells in _kept": 3,
+        "voice_elongated bacteria s_JF": 0.6769,
+        "voice_elongated bacteria s_kept": 8
+      },
+      {
+        "image": "synth_0010.tif",
+        "n_auto_masks": 18,
+        "auto_JF": 0.963,
+        "voice_cells_JF": 0.963,
+        "voice_cells_kept": 18,
+        "voice_dark round cells in _JF": 0.6477,
+        "voice_dark round cells in _kept": 9,
+        "voice_elongated bacteria s_JF": 0.6478,
+        "voice_elongated bacteria s_kept": 11
+      },
+      {
+        "image": "synth_0011.tif",
+        "n_auto_masks": 8,
+        "auto_JF": 0.9663,
+        "voice_cells_JF": 0.9663,
+        "voice_cells_kept": 8,
+        "voice_dark round cells in _JF": 0.4795,
+        "voice_dark round cells in _kept": 3,
+        "voice_elongated bacteria s_JF": 0.9663,
+        "voice_elongated bacteria s_kept": 8
+      },
+      {
+        "image": "synth_0012.tif",
+        "n_auto_masks": 19,
+        "auto_JF": 0.9547,
+        "voice_cells_JF": 0.9547,
+        "voice_cells_kept": 19,
+        "voice_dark round cells in _JF": 0.2168,
+        "voice_dark round cells in _kept": 4,
+        "voice_elongated bacteria s_JF": 0.7522,
+        "voice_elongated bacteria s_kept": 14
+      },
+      {
+        "image": "synth_0013.tif",
+        "n_auto_masks": 15,
+        "auto_JF": 0.9662,
+        "voice_cells_JF": 0.9662,
+        "voice_cells_kept": 15,
+        "voice_dark round cells in _JF": 0.4357,
+        "voice_dark round cells in _kept": 5,
+        "voice_elongated bacteria s_JF": 0.5614,
+        "voice_elongated bacteria s_kept": 8
+      },
+      {
+        "image": "synth_0014.tif",
+        "n_auto_masks": 5,
+        "auto_JF": 0.9534,
+        "voice_cells_JF": 0.9534,
+        "voice_cells_kept": 5,
+        "voice_dark round cells in _JF": 0.4411,
+        "voice_dark round cells in _kept": 2,
+        "voice_elongated bacteria s_JF": 0.564,
+        "voice_elongated bacteria s_kept": 3
+      },
+      {
+        "image": "synth_0015.tif",
+        "n_auto_masks": 10,
+        "auto_JF": 0.9586,
+        "voice_cells_JF": 0.9586,
+        "voice_cells_kept": 10,
+        "voice_dark round cells in _JF": 0.3415,
+        "voice_dark round cells in _kept": 2,
+        "voice_elongated bacteria s_JF": 0.9586,
+        "voice_elongated bacteria s_kept": 10
+      },
+      {
+        "image": "synth_0016.tif",
+        "n_auto_masks": 9,
+        "auto_JF": 0.9724,
+        "voice_cells_JF": 0.9724,
+        "voice_cells_kept": 9,
+        "voice_dark round cells in _JF": 0.5179,
+        "voice_dark round cells in _kept": 5,
+        "voice_elongated bacteria s_JF": 0.5324,
+        "voice_elongated bacteria s_kept": 5
+      },
+      {
+        "image": "synth_0017.tif",
+        "n_auto_masks": 17,
+        "auto_JF": 0.9632,
+        "voice_cells_JF": 0.9632,
+        "voice_cells_kept": 17,
+        "voice_dark round cells in _JF": 0.6175,
+        "voice_dark round cells in _kept": 9,
+        "voice_elongated bacteria s_JF": 0.8245,
+        "voice_elongated bacteria s_kept": 14
+      },
+      {
+        "image": "synth_0018.tif",
+        "n_auto_masks": 6,
+        "auto_JF": 0.9578,
+        "voice_cells_JF": 0.9578,
+        "voice_cells_kept": 6,
+        "voice_dark round cells in _JF": 0.2558,
+        "voice_dark round cells in _kept": 1,
+        "voice_elongated bacteria s_JF": 0.7701,
+        "voice_elongated bacteria s_kept": 5
+      },
+      {
+        "image": "synth_0019.tif",
+        "n_auto_masks": 5,
+        "auto_JF": 0.9535,
+        "voice_cells_JF": 0.9535,
+        "voice_cells_kept": 5,
+        "voice_dark round cells in _JF": 0.2968,
+        "voice_dark round cells in _kept": 1,
+        "voice_elongated bacteria s_JF": 0.8971,
+        "voice_elongated bacteria s_kept": 4
+      }
+    ],
+    "note": "Higher-contrast synthetic phase-contrast images to test voice filtering where auto-segmentation produces viable candidates."
+  },
+  "E1_baseline_vs_gt": {
+    "n_videos": 19,
+    "n_frames": 83,
+    "n_empty_gt": 43,
+    "auto_baseline": {
+      "J&F_mean": 0.1391,
+      "J_mean": 0.1292,
+      "F_mean": 0.149,
+      "J&F_std": 0.3008,
+      "ci": {
+        "mean": 0.1391,
+        "ci_lower": 0.0779,
+        "ci_upper": 0.2078,
+        "ci_level": 0.95
+      }
+    },
+    "per_frame": [
+      {
+        "video": "ecoli1.mp4",
+        "frame": 69,
+        "type": "external",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0,
+        "n_auto_masks": 0,
+        "brightness": 38.9,
+        "contrast": 5.0,
+        "gt_empty": false
+      },
+      {
+        "video": "ecoli1.mp4",
+        "frame": 119,
+        "type": "external",
+        "J&F": 0.0961,
+        "J": 0.0312,
+        "F": 0.161,
+        "auto_area_frac": 0.001,
+        "n_auto_masks": 1,
+        "brightness": 39.5,
+        "contrast": 7.6,
+        "gt_empty": false
+      },
+      {
+        "video": "ecoli1.mp4",
+        "frame": 236,
+        "type": "external",
+        "J&F": 1.0,
+        "J": 1.0,
+        "F": 1.0,
+        "auto_area_frac": 0.0399,
+        "n_auto_masks": 3,
+        "brightness": 39.8,
+        "contrast": 8.7,
+        "gt_empty": false
+      },
+      {
+        "video": "ecoli1.mp4",
+        "frame": 372,
+        "type": "external",
+        "J&F": 0.4871,
+        "J": 0.346,
+        "F": 0.6282,
+        "auto_area_frac": 0.0126,
+        "n_auto_masks": 2,
+        "brightness": 39.6,
+        "contrast": 8.0,
+        "gt_empty": false
+      },
+      {
+        "video": "ecoli1.mp4",
+        "frame": 485,
+        "type": "external",
+        "J&F": 1.0,
+        "J": 1.0,
+        "F": 1.0,
+        "auto_area_frac": 0.0497,
+        "n_auto_masks": 2,
+        "brightness": 39.6,
+        "contrast": 8.0,
+        "gt_empty": false
+      },
+      {
+        "video": "ecoli2.mp4",
+        "frame": 20,
+        "type": "external",
+        "J&F": 0.2446,
+        "J": 0.0769,
+        "F": 0.4122,
+        "auto_area_frac": 0.0024,
+        "n_auto_masks": 1,
+        "brightness": 39.1,
+        "contrast": 6.1,
+        "gt_empty": false
+      },
+      {
+        "video": "ecoli2.mp4",
+        "frame": 77,
+        "type": "external",
+        "J&F": 0.4178,
+        "J": 0.2613,
+        "F": 0.5744,
+        "auto_area_frac": 0.012,
+        "n_auto_masks": 1,
+        "brightness": 38.8,
+        "contrast": 4.4,
+        "gt_empty": false
+      },
+      {
+        "video": "ecoli2.mp4",
+        "frame": 123,
+        "type": "external",
+        "J&F": 0.8027,
+        "J": 0.6281,
+        "F": 0.9772,
+        "auto_area_frac": 0.0234,
+        "n_auto_masks": 1,
+        "brightness": 39.2,
+        "contrast": 6.2,
+        "gt_empty": false
+      },
+      {
+        "video": "ecoli2.mp4",
+        "frame": 187,
+        "type": "external",
+        "J&F": 1.0,
+        "J": 1.0,
+        "F": 1.0,
+        "auto_area_frac": 0.025,
+        "n_auto_masks": 2,
+        "brightness": 38.9,
+        "contrast": 6.0,
+        "gt_empty": false
+      },
+      {
+        "video": "ecoli2.mp4",
+        "frame": 261,
+        "type": "external",
+        "J&F": 0.8497,
+        "J": 0.7265,
+        "F": 0.9728,
+        "auto_area_frac": 0.0413,
+        "n_auto_masks": 1,
+        "brightness": 39.0,
+        "contrast": 6.1,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_06_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "frame": 3,
+        "type": "control",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0248,
+        "n_auto_masks": 6,
+        "brightness": 20.4,
+        "contrast": 19.7,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_06_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "frame": 66,
+        "type": "control",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.006,
+        "n_auto_masks": 3,
+        "brightness": 35.1,
+        "contrast": 36.9,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_06_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "frame": 99,
+        "type": "control",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0295,
+        "n_auto_masks": 6,
+        "brightness": 35.6,
+        "contrast": 32.3,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "frame": 33,
+        "type": "control",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0205,
+        "n_auto_masks": 8,
+        "brightness": 34.4,
+        "contrast": 27.4,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "frame": 66,
+        "type": "control",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0027,
+        "n_auto_masks": 2,
+        "brightness": 36.0,
+        "contrast": 27.1,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "frame": 99,
+        "type": "control",
+        "J&F": 1.0,
+        "J": 1.0,
+        "F": 1.0,
+        "auto_area_frac": 0.0,
+        "n_auto_masks": 0,
+        "brightness": 27.3,
+        "contrast": 23.1,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "frame": 33,
+        "type": "control",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.1043,
+        "n_auto_masks": 17,
+        "brightness": 27.7,
+        "contrast": 23.3,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "frame": 66,
+        "type": "control",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0334,
+        "n_auto_masks": 4,
+        "brightness": 18.8,
+        "contrast": 18.8,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "frame": 99,
+        "type": "control",
+        "J&F": 1.0,
+        "J": 1.0,
+        "F": 1.0,
+        "auto_area_frac": 0.0,
+        "n_auto_masks": 0,
+        "brightness": 19.0,
+        "contrast": 18.3,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_45_14_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "frame": 33,
+        "type": "control",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0444,
+        "n_auto_masks": 12,
+        "brightness": 40.8,
+        "contrast": 31.4,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_45_14_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "frame": 66,
+        "type": "control",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0081,
+        "n_auto_masks": 5,
+        "brightness": 35.4,
+        "contrast": 30.9,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_45_14_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "frame": 99,
+        "type": "control",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0033,
+        "n_auto_masks": 2,
+        "brightness": 34.4,
+        "contrast": 29.2,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_45_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "frame": 33,
+        "type": "control",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0157,
+        "n_auto_masks": 3,
+        "brightness": 31.1,
+        "contrast": 30.0,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_45_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "frame": 66,
+        "type": "control",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0298,
+        "n_auto_masks": 8,
+        "brightness": 40.1,
+        "contrast": 35.5,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_45_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "frame": 99,
+        "type": "control",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0092,
+        "n_auto_masks": 2,
+        "brightness": 54.6,
+        "contrast": 42.1,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_46_31_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "frame": 33,
+        "type": "control",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0161,
+        "n_auto_masks": 6,
+        "brightness": 30.4,
+        "contrast": 16.0,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_46_31_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "frame": 66,
+        "type": "control",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0016,
+        "n_auto_masks": 1,
+        "brightness": 55.3,
+        "contrast": 37.5,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_46_31_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+        "frame": 99,
+        "type": "control",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.007,
+        "n_auto_masks": 3,
+        "brightness": 60.1,
+        "contrast": 42.4,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_39_59_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 5,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0251,
+        "n_auto_masks": 8,
+        "brightness": 47.0,
+        "contrast": 36.1,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_39_59_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 20,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0316,
+        "n_auto_masks": 10,
+        "brightness": 43.6,
+        "contrast": 32.1,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_39_59_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 24,
+        "type": "ecoli",
+        "J&F": 0.1147,
+        "J": 0.0437,
+        "F": 0.1857,
+        "auto_area_frac": 0.0322,
+        "n_auto_masks": 5,
+        "brightness": 75.6,
+        "contrast": 50.2,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_39_59_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 29,
+        "type": "ecoli",
+        "J&F": 0.0673,
+        "J": 0.0531,
+        "F": 0.0814,
+        "auto_area_frac": 0.0157,
+        "n_auto_masks": 5,
+        "brightness": 71.2,
+        "contrast": 55.9,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_39_59_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 79,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0,
+        "n_auto_masks": 0,
+        "brightness": 69.6,
+        "contrast": 47.6,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_40_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 1,
+        "type": "ecoli",
+        "J&F": 1.0,
+        "J": 1.0,
+        "F": 1.0,
+        "auto_area_frac": 0.011,
+        "n_auto_masks": 5,
+        "brightness": 61.0,
+        "contrast": 42.3,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_40_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 11,
+        "type": "ecoli",
+        "J&F": 1.0,
+        "J": 1.0,
+        "F": 1.0,
+        "auto_area_frac": 0.0092,
+        "n_auto_masks": 4,
+        "brightness": 52.7,
+        "contrast": 38.6,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_40_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 46,
+        "type": "ecoli",
+        "J&F": 0.0781,
+        "J": 0.0179,
+        "F": 0.1384,
+        "auto_area_frac": 0.0079,
+        "n_auto_masks": 3,
+        "brightness": 61.2,
+        "contrast": 44.0,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_40_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 73,
+        "type": "ecoli",
+        "J&F": 0.018,
+        "J": 0.0211,
+        "F": 0.0148,
+        "auto_area_frac": 0.0054,
+        "n_auto_masks": 2,
+        "brightness": 62.5,
+        "contrast": 47.6,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_40_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 86,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.1139,
+        "n_auto_masks": 12,
+        "brightness": 16.7,
+        "contrast": 17.2,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_41_17_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 0,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0159,
+        "n_auto_masks": 6,
+        "brightness": 25.1,
+        "contrast": 27.3,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_41_17_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 37,
+        "type": "ecoli",
+        "J&F": 0.1818,
+        "J": 0.1642,
+        "F": 0.1994,
+        "auto_area_frac": 0.0497,
+        "n_auto_masks": 10,
+        "brightness": 64.1,
+        "contrast": 51.8,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_41_17_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 76,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.041,
+        "n_auto_masks": 11,
+        "brightness": 18.8,
+        "contrast": 18.7,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_41_17_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 93,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0989,
+        "n_auto_masks": 12,
+        "brightness": 19.0,
+        "contrast": 18.9,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_41_43_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 0,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0641,
+        "n_auto_masks": 12,
+        "brightness": 19.7,
+        "contrast": 18.9,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_41_43_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 13,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0312,
+        "n_auto_masks": 8,
+        "brightness": 32.7,
+        "contrast": 24.3,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_41_43_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 40,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0076,
+        "n_auto_masks": 2,
+        "brightness": 21.0,
+        "contrast": 17.6,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_41_43_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 62,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0052,
+        "n_auto_masks": 3,
+        "brightness": 20.3,
+        "contrast": 15.9,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_40_58_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 4,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.026,
+        "n_auto_masks": 7,
+        "brightness": 28.3,
+        "contrast": 27.7,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_40_58_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 11,
+        "type": "ecoli",
+        "J&F": 0.1001,
+        "J": 0.1511,
+        "F": 0.049,
+        "auto_area_frac": 0.0159,
+        "n_auto_masks": 6,
+        "brightness": 39.1,
+        "contrast": 44.1,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_40_58_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 20,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.1047,
+        "n_auto_masks": 2,
+        "brightness": 38.0,
+        "contrast": 41.6,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_40_58_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 37,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0051,
+        "n_auto_masks": 1,
+        "brightness": 29.1,
+        "contrast": 32.9,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_40_58_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 70,
+        "type": "ecoli",
+        "J&F": 0.089,
+        "J": 0.1087,
+        "F": 0.0693,
+        "auto_area_frac": 0.0319,
+        "n_auto_masks": 4,
+        "brightness": 64.8,
+        "contrast": 54.5,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_40_58_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 79,
+        "type": "ecoli",
+        "J&F": 0.0398,
+        "J": 0.023,
+        "F": 0.0567,
+        "auto_area_frac": 0.0073,
+        "n_auto_masks": 3,
+        "brightness": 69.9,
+        "contrast": 51.6,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_40_58_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 99,
+        "type": "ecoli",
+        "J&F": 0.0019,
+        "J": 0.0038,
+        "F": 0.0,
+        "auto_area_frac": 0.007,
+        "n_auto_masks": 3,
+        "brightness": 49.2,
+        "contrast": 43.1,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_41_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 0,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0806,
+        "n_auto_masks": 13,
+        "brightness": 24.6,
+        "contrast": 29.2,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_41_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 28,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0286,
+        "n_auto_masks": 2,
+        "brightness": 30.6,
+        "contrast": 30.5,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_41_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 32,
+        "type": "ecoli",
+        "J&F": 0.0183,
+        "J": 0.0,
+        "F": 0.0367,
+        "auto_area_frac": 0.0009,
+        "n_auto_masks": 1,
+        "brightness": 43.1,
+        "contrast": 44.3,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_41_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 54,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0795,
+        "n_auto_masks": 5,
+        "brightness": 28.9,
+        "contrast": 40.5,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_41_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 78,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0381,
+        "n_auto_masks": 1,
+        "brightness": 54.9,
+        "contrast": 55.2,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_41_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 99,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.1207,
+        "n_auto_masks": 2,
+        "brightness": 43.0,
+        "contrast": 34.8,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_42_25_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 0,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0171,
+        "n_auto_masks": 2,
+        "brightness": 39.0,
+        "contrast": 34.3,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_42_25_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 17,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0135,
+        "n_auto_masks": 1,
+        "brightness": 37.1,
+        "contrast": 33.0,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_42_25_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 36,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0112,
+        "n_auto_masks": 4,
+        "brightness": 36.9,
+        "contrast": 33.2,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_42_25_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 56,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.1457,
+        "n_auto_masks": 2,
+        "brightness": 50.5,
+        "contrast": 47.2,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_42_25_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 77,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0275,
+        "n_auto_masks": 6,
+        "brightness": 48.7,
+        "contrast": 44.6,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_42_25_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 96,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.001,
+        "n_auto_masks": 1,
+        "brightness": 44.4,
+        "contrast": 38.4,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_20_20_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 0,
+        "type": "ecoli",
+        "J&F": 0.0892,
+        "J": 0.0987,
+        "F": 0.0798,
+        "auto_area_frac": 0.0165,
+        "n_auto_masks": 3,
+        "brightness": 55.8,
+        "contrast": 49.1,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_20_20_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 37,
+        "type": "ecoli",
+        "J&F": 0.0625,
+        "J": 0.125,
+        "F": 0.0,
+        "auto_area_frac": 0.0089,
+        "n_auto_masks": 2,
+        "brightness": 49.9,
+        "contrast": 44.8,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_20_20_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 42,
+        "type": "ecoli",
+        "J&F": 0.057,
+        "J": 0.0845,
+        "F": 0.0296,
+        "auto_area_frac": 0.0214,
+        "n_auto_masks": 6,
+        "brightness": 48.9,
+        "contrast": 43.9,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_20_20_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 85,
+        "type": "ecoli",
+        "J&F": 0.3845,
+        "J": 0.4216,
+        "F": 0.3473,
+        "auto_area_frac": 0.0313,
+        "n_auto_masks": 7,
+        "brightness": 47.6,
+        "contrast": 41.9,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_20_20_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 96,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0133,
+        "n_auto_masks": 5,
+        "brightness": 46.5,
+        "contrast": 41.7,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_21_01_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 19,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0075,
+        "n_auto_masks": 3,
+        "brightness": 44.7,
+        "contrast": 40.9,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_21_01_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 47,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0023,
+        "n_auto_masks": 1,
+        "brightness": 44.5,
+        "contrast": 34.7,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_21_01_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 71,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.1057,
+        "n_auto_masks": 2,
+        "brightness": 41.4,
+        "contrast": 36.1,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_21_37_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 0,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0024,
+        "n_auto_masks": 2,
+        "brightness": 34.4,
+        "contrast": 33.2,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_21_37_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 20,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0024,
+        "n_auto_masks": 1,
+        "brightness": 32.9,
+        "contrast": 33.3,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_21_37_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 69,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0854,
+        "n_auto_masks": 18,
+        "brightness": 26.1,
+        "contrast": 12.9,
+        "gt_empty": true
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_21_37_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 81,
+        "type": "ecoli",
+        "J&F": 0.0393,
+        "J": 0.0234,
+        "F": 0.0551,
+        "auto_area_frac": 0.0093,
+        "n_auto_masks": 1,
+        "brightness": 55.2,
+        "contrast": 44.3,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_21_37_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 96,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0,
+        "n_auto_masks": 0,
+        "brightness": 49.3,
+        "contrast": 40.3,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_22_16_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 0,
+        "type": "ecoli",
+        "J&F": 0.0423,
+        "J": 0.0847,
+        "F": 0.0,
+        "auto_area_frac": 0.0386,
+        "n_auto_masks": 5,
+        "brightness": 45.7,
+        "contrast": 37.7,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_22_16_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 22,
+        "type": "ecoli",
+        "J&F": 0.0502,
+        "J": 0.0462,
+        "F": 0.0542,
+        "auto_area_frac": 0.0192,
+        "n_auto_masks": 3,
+        "brightness": 43.5,
+        "contrast": 36.7,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_22_16_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 57,
+        "type": "ecoli",
+        "J&F": 0.1262,
+        "J": 0.0848,
+        "F": 0.1675,
+        "auto_area_frac": 0.0359,
+        "n_auto_masks": 5,
+        "brightness": 37.2,
+        "contrast": 35.8,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_22_16_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 73,
+        "type": "ecoli",
+        "J&F": 0.0844,
+        "J": 0.0958,
+        "F": 0.073,
+        "auto_area_frac": 0.0313,
+        "n_auto_masks": 4,
+        "brightness": 46.8,
+        "contrast": 44.2,
+        "gt_empty": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_22_16_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR.avi",
+        "frame": 74,
+        "type": "ecoli",
+        "J&F": 0.0,
+        "J": 0.0,
+        "F": 0.0,
+        "auto_area_frac": 0.0272,
+        "n_auto_masks": 5,
+        "brightness": 44.4,
+        "contrast": 41.6,
+        "gt_empty": true
+      }
+    ],
+    "nonempty_baseline": {
+      "n_frames": 40,
+      "J&F_mean": 0.2386
+    },
+    "control_baseline": {
+      "n_frames": 18,
+      "J&F_mean": 0.1111
+    },
+    "external_baseline": {
+      "n_frames": 10,
+      "J&F_mean": 0.5898
+    }
+  },
+  "E4_ablation": {
+    "full_auto": {
+      "J&F_mean": 0.127,
+      "J&F_std": 0.275,
+      "n": 83
+    },
+    "no_microsam": {
+      "J&F_mean": 0.1869,
+      "J&F_std": 0.2423,
+      "n": 83
+    },
+    "voice_filtered": {
+      "J&F_mean": 0.1128,
+      "J&F_std": 0.2662,
+      "n": 83
+    }
+  },
+  "E11_voice_correction_eval": {
+    "too big": {
+      "n_frames": 83,
+      "mean_iou_before": 0.1051,
+      "mean_iou_after": 0.0006,
+      "mean_delta": -0.1045,
+      "improved_frac": 0.0
+    },
+    "too small": {
+      "n_frames": 83,
+      "mean_iou_before": 0.1051,
+      "mean_iou_after": 0.0812,
+      "mean_delta": -0.0239,
+      "improved_frac": 0.253
+    },
+    "include the cell to the right": {
+      "n_frames": 83,
+      "mean_iou_before": 0.1051,
+      "mean_iou_after": 0.0735,
+      "mean_delta": -0.0316,
+      "improved_frac": 0.1928
+    },
+    "include the cell above": {
+      "n_frames": 83,
+      "mean_iou_before": 0.1051,
+      "mean_iou_after": 0.0777,
+      "mean_delta": -0.0273,
+      "improved_frac": 0.1566
+    }
+  },
+  "E2_voice_filter_vs_gt": {
+    "n_sessions": 38,
+    "auto_mean": 0.1403,
+    "voice_mean": 0.1287,
+    "delta_mean": -0.0116,
+    "per_frame": [
+      {
+        "video": "ecoli1",
+        "frame": 236,
+        "auto_J&F": 1.0,
+        "voice_J&F": 1.0,
+        "delta": 0.0,
+        "transcription": "2 E. coli bacteria in the center.",
+        "n_prompts": 4
+      },
+      {
+        "video": "ecoli1",
+        "frame": 485,
+        "auto_J&F": 1.0,
+        "voice_J&F": 1.0,
+        "delta": 0.0,
+        "transcription": "2 E. coli bacteria in the center.",
+        "n_prompts": 4
+      },
+      {
+        "video": "ecoli2",
+        "frame": 20,
+        "auto_J&F": 0.2446,
+        "voice_J&F": 0.2446,
+        "delta": 0.0,
+        "transcription": "One E. coli bacteria in the center.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_06_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 3,
+        "auto_J&F": 0.0,
+        "voice_J&F": 0.0,
+        "delta": 0.0,
+        "transcription": "No bacteria present.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_06_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 66,
+        "auto_J&F": 0.0,
+        "voice_J&F": 0.0,
+        "delta": 0.0,
+        "transcription": "No bacteria present.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 33,
+        "auto_J&F": 0.0,
+        "voice_J&F": 0.0,
+        "delta": 0.0,
+        "transcription": "No bacteria present.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 99,
+        "auto_J&F": 0.5,
+        "voice_J&F": 0.5,
+        "delta": 0.0,
+        "transcription": "No bacteria present.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 99,
+        "auto_J&F": 0.5,
+        "voice_J&F": 0.5,
+        "delta": 0.0,
+        "transcription": "No bacteria present.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 33,
+        "auto_J&F": 0.0,
+        "voice_J&F": 0.0,
+        "delta": 0.0,
+        "transcription": "No bacteria present.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_45_14_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 33,
+        "auto_J&F": 0.0,
+        "voice_J&F": 0.0,
+        "delta": 0.0,
+        "transcription": "No bacteria present.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_45_14_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 99,
+        "auto_J&F": 0.0,
+        "voice_J&F": 0.0,
+        "delta": 0.0,
+        "transcription": "No bacteria present.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_45_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 33,
+        "auto_J&F": 0.0,
+        "voice_J&F": 0.0,
+        "delta": 0.0,
+        "transcription": "No bacteria present.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_45_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 99,
+        "auto_J&F": 0.0,
+        "voice_J&F": 0.0,
+        "delta": 0.0,
+        "transcription": "No bacteria present.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_46_31_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 33,
+        "auto_J&F": 0.0,
+        "voice_J&F": 0.0,
+        "delta": 0.0,
+        "transcription": "No bacteria present.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_46_31_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 99,
+        "auto_J&F": 0.0,
+        "voice_J&F": 0.0,
+        "delta": 0.0,
+        "transcription": "No bacteria present.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_39_59_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 24,
+        "auto_J&F": 0.1147,
+        "voice_J&F": 0.1147,
+        "delta": 0.0,
+        "transcription": "Equally at the top.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_39_59_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 79,
+        "auto_J&F": 0.0,
+        "voice_J&F": 0.0,
+        "delta": 0.0,
+        "transcription": "Ecoli in upper right.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_40_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 1,
+        "auto_J&F": 1.0,
+        "voice_J&F": 1.0,
+        "delta": 0.0,
+        "transcription": "Ecoli in upper right.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_40_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 46,
+        "auto_J&F": 0.0781,
+        "voice_J&F": 0.0,
+        "delta": -0.0781,
+        "transcription": "Equally at the top.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_40_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 73,
+        "auto_J&F": 0.018,
+        "voice_J&F": 0.018,
+        "delta": 0.0,
+        "transcription": "Equally at the top.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_41_17_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 37,
+        "auto_J&F": 0.1818,
+        "voice_J&F": 0.1291,
+        "delta": -0.0527,
+        "transcription": "Ecolai on the left side.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_41_43_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 0,
+        "auto_J&F": 0.0,
+        "voice_J&F": 0.0,
+        "delta": 0.0,
+        "transcription": "No bacteria present.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_40_58_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 11,
+        "auto_J&F": 0.1001,
+        "voice_J&F": 0.0,
+        "delta": -0.1001,
+        "transcription": "Decorate cluster, bottom left.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_40_58_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 20,
+        "auto_J&F": 0.0,
+        "voice_J&F": 0.0,
+        "delta": 0.0,
+        "transcription": "E-coli bottom left.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_40_58_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 70,
+        "auto_J&F": 0.089,
+        "voice_J&F": 0.0482,
+        "delta": -0.0408,
+        "transcription": "E-Core cluster in the middle.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_41_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 28,
+        "auto_J&F": 0.0,
+        "voice_J&F": 0.0,
+        "delta": 0.0,
+        "transcription": "Clusters of Ecoli on the left.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_41_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 32,
+        "auto_J&F": 0.0183,
+        "voice_J&F": 0.0183,
+        "delta": 0.0,
+        "transcription": "E-coli bottom left",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_41_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 54,
+        "auto_J&F": 0.0,
+        "voice_J&F": 0.0,
+        "delta": 0.0,
+        "transcription": "E-coli bottom left.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_41_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 78,
+        "auto_J&F": 0.0,
+        "voice_J&F": 0.0,
+        "delta": 0.0,
+        "transcription": "Big cluster of Ecoli on the left.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_20_20_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 0,
+        "auto_J&F": 0.0892,
+        "voice_J&F": 0.0892,
+        "delta": 0.0,
+        "transcription": "Big cluster of Ecoli on the left.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_20_20_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 37,
+        "auto_J&F": 0.0625,
+        "voice_J&F": 0.0625,
+        "delta": 0.0,
+        "transcription": "Big cluster of Ecoli on the left.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_21_37_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 81,
+        "auto_J&F": 0.0393,
+        "voice_J&F": 0.0393,
+        "delta": 0.0,
+        "transcription": "big E coli in the middle",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_21_37_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 96,
+        "auto_J&F": 0.0,
+        "voice_J&F": 0.0,
+        "delta": 0.0,
+        "transcription": "big E coli in the middle",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_21_37_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 96,
+        "auto_J&F": 0.0,
+        "voice_J&F": 0.0,
+        "delta": 0.0,
+        "transcription": "E-colley in middle.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_22_16_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 0,
+        "auto_J&F": 0.0423,
+        "voice_J&F": 0.0104,
+        "delta": -0.0319,
+        "transcription": "E-colley in middle.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_22_16_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 0,
+        "auto_J&F": 0.0423,
+        "voice_J&F": 0.0104,
+        "delta": -0.0319,
+        "transcription": "E-coli bottom left.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_22_16_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 57,
+        "auto_J&F": 0.1262,
+        "voice_J&F": 0.0352,
+        "delta": -0.091,
+        "transcription": "E-collite at the top.",
+        "n_prompts": 4
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_22_16_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 73,
+        "auto_J&F": 0.0844,
+        "voice_J&F": 0.0716,
+        "delta": -0.0128,
+        "transcription": "Ikolai in top.",
+        "n_prompts": 4
+      }
+    ],
+    "significance": {
+      "test": "wilcoxon",
+      "n_a": 38,
+      "n_b": 38,
+      "mean_a": 0.1403,
+      "mean_b": 0.1287,
+      "alpha": 0.05,
+      "statistic": 0.0,
+      "p_value": 0.011616,
+      "significant": true
+    }
+  },
+  "E13_real_hitl": {
+    "n_frames": 35,
+    "auto_mean": 0.1368,
+    "hitl_mean": 0.2614,
+    "delta_mean": 0.1246,
+    "per_session": [
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_39_59_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 24,
+        "sample_id": "b67319b4ccf34f5fb20306545c9ef021",
+        "accepted": true,
+        "n_corrections": 0,
+        "auto_J&F": 0.1147,
+        "hitl_J&F": 0.2841,
+        "delta": 0.1694,
+        "hitl_area_frac": 0.6271,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_39_59_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 79,
+        "sample_id": "69caf556ac6e4b7e9a955702a1209f32",
+        "accepted": false,
+        "n_corrections": 0,
+        "auto_J&F": 0.0,
+        "hitl_J&F": 0.0,
+        "delta": 0.0,
+        "hitl_area_frac": 0.0,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_40_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 1,
+        "sample_id": "c29054abf690493583fd1166e62ee226",
+        "accepted": false,
+        "n_corrections": 0,
+        "auto_J&F": 1.0,
+        "hitl_J&F": 0.0,
+        "delta": -1.0,
+        "hitl_area_frac": 0.0,
+        "auto_derived_gt": true
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_40_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 46,
+        "sample_id": "d803d9e319d94f63b51c311c6531c9f1",
+        "accepted": false,
+        "n_corrections": 0,
+        "auto_J&F": 0.0781,
+        "hitl_J&F": 0.0,
+        "delta": -0.0781,
+        "hitl_area_frac": 0.0,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_40_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 73,
+        "sample_id": "741e07755f41454b8f036aa9818613cc",
+        "accepted": false,
+        "n_corrections": 0,
+        "auto_J&F": 0.018,
+        "hitl_J&F": 0.0,
+        "delta": -0.018,
+        "hitl_area_frac": 0.0,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_41_17_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 37,
+        "sample_id": "c38cfdc56bb54b32b7f6564dd43df235",
+        "accepted": false,
+        "n_corrections": 0,
+        "auto_J&F": 0.1818,
+        "hitl_J&F": 0.0,
+        "delta": -0.1818,
+        "hitl_area_frac": 0.0,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_41_43_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 0,
+        "sample_id": "3ad80e91195940a2b51a6bce4b2bedf6",
+        "accepted": false,
+        "n_corrections": 0,
+        "auto_J&F": 0.0,
+        "hitl_J&F": 0.5,
+        "delta": 0.5,
+        "hitl_area_frac": 0.0,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_40_58_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 11,
+        "sample_id": "e21a5fc8efe54e429a0b8ee97badb8d6",
+        "accepted": false,
+        "n_corrections": 0,
+        "auto_J&F": 0.1001,
+        "hitl_J&F": 0.0,
+        "delta": -0.1001,
+        "hitl_area_frac": 0.0,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_40_58_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 20,
+        "sample_id": "39555c16bd924e03bd3d86b884680bc8",
+        "accepted": false,
+        "n_corrections": 0,
+        "auto_J&F": 0.0,
+        "hitl_J&F": 0.0,
+        "delta": 0.0,
+        "hitl_area_frac": 0.0,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_40_58_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 70,
+        "sample_id": "55871b2a07a04f3b8530447217d463ec",
+        "accepted": true,
+        "n_corrections": 0,
+        "auto_J&F": 0.089,
+        "hitl_J&F": 0.2387,
+        "delta": 0.1497,
+        "hitl_area_frac": 0.1974,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_41_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 28,
+        "sample_id": "7489f92fc0544a2ea14c37efef14f414",
+        "accepted": false,
+        "n_corrections": 0,
+        "auto_J&F": 0.0,
+        "hitl_J&F": 0.0,
+        "delta": 0.0,
+        "hitl_area_frac": 0.0,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_41_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 32,
+        "sample_id": "7a6cabf1158941b2bccfd7e3a8712d60",
+        "accepted": false,
+        "n_corrections": 0,
+        "auto_J&F": 0.0183,
+        "hitl_J&F": 0.0,
+        "delta": -0.0183,
+        "hitl_area_frac": 0.0,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_41_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 54,
+        "sample_id": "48a17da389a04f6f81bbd42a5c06a810",
+        "accepted": false,
+        "n_corrections": 0,
+        "auto_J&F": 0.0,
+        "hitl_J&F": 0.0,
+        "delta": 0.0,
+        "hitl_area_frac": 0.0,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_41_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 78,
+        "sample_id": "d19e1385177243c7b1f3f840f50fb107",
+        "accepted": true,
+        "n_corrections": 0,
+        "auto_J&F": 0.0,
+        "hitl_J&F": 0.3072,
+        "delta": 0.3072,
+        "hitl_area_frac": 0.4285,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_20_20_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 0,
+        "sample_id": "5e211519698f409eb73c6d5e239c0589",
+        "accepted": false,
+        "n_corrections": 0,
+        "auto_J&F": 0.0892,
+        "hitl_J&F": 0.0,
+        "delta": -0.0892,
+        "hitl_area_frac": 0.0,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_20_20_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 37,
+        "sample_id": "dcf1966c3a99486ba0b38084f648c9b4",
+        "accepted": true,
+        "n_corrections": 0,
+        "auto_J&F": 0.0625,
+        "hitl_J&F": 0.0,
+        "delta": -0.0625,
+        "hitl_area_frac": 0.049,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_21_37_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 81,
+        "sample_id": "0a5cbf4bf90b49d59b2c408c02e79765",
+        "accepted": true,
+        "n_corrections": 0,
+        "auto_J&F": 0.0393,
+        "hitl_J&F": 0.3614,
+        "delta": 0.3221,
+        "hitl_area_frac": 0.8848,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_21_37_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 96,
+        "sample_id": "5e0d77f8d230423f83add9b3a5d0c886",
+        "accepted": true,
+        "n_corrections": 0,
+        "auto_J&F": 0.0,
+        "hitl_J&F": 0.3169,
+        "delta": 0.3169,
+        "hitl_area_frac": 0.8339,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_22_16_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 0,
+        "sample_id": "2165b95ac6c84041b114418504441e22",
+        "accepted": true,
+        "n_corrections": 0,
+        "auto_J&F": 0.0423,
+        "hitl_J&F": 0.2809,
+        "delta": 0.2386,
+        "hitl_area_frac": 0.829,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_22_16_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 57,
+        "sample_id": "b292b107dad24771849558796c6fccc8",
+        "accepted": false,
+        "n_corrections": 0,
+        "auto_J&F": 0.1262,
+        "hitl_J&F": 0.0,
+        "delta": -0.1262,
+        "hitl_area_frac": 0.0,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_22_16_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 73,
+        "sample_id": "be35a576963945b483d72d976573a3eb",
+        "accepted": false,
+        "n_corrections": 0,
+        "auto_J&F": 0.0844,
+        "hitl_J&F": 0.0,
+        "delta": -0.0844,
+        "hitl_area_frac": 0.0,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_06_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 3,
+        "sample_id": "13974efecc404630919feb546e4010d1",
+        "accepted": false,
+        "n_corrections": 0,
+        "auto_J&F": 0.0,
+        "hitl_J&F": 0.5,
+        "delta": 0.5,
+        "hitl_area_frac": 0.0,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_06_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 66,
+        "sample_id": "b0b7a40f36e549c29287873def28201b",
+        "accepted": false,
+        "n_corrections": 0,
+        "auto_J&F": 0.0,
+        "hitl_J&F": 0.5,
+        "delta": 0.5,
+        "hitl_area_frac": 0.0,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 33,
+        "sample_id": "ae8322e2515c4967967926b4590f5ba8",
+        "accepted": false,
+        "n_corrections": 0,
+        "auto_J&F": 0.0,
+        "hitl_J&F": 0.5,
+        "delta": 0.5,
+        "hitl_area_frac": 0.0,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 99,
+        "sample_id": "81c7e4d3aac645d7bc297a6ed1b55830",
+        "accepted": false,
+        "n_corrections": 0,
+        "auto_J&F": 0.5,
+        "hitl_J&F": 0.5,
+        "delta": 0.0,
+        "hitl_area_frac": 0.0,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 33,
+        "sample_id": "019c0fe7248245a19dd04ad363930a87",
+        "accepted": false,
+        "n_corrections": 0,
+        "auto_J&F": 0.0,
+        "hitl_J&F": 0.5,
+        "delta": 0.5,
+        "hitl_area_frac": 0.0,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_45_14_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 33,
+        "sample_id": "eb5275d45f2240f1ad13648e8135bf7c",
+        "accepted": false,
+        "n_corrections": 0,
+        "auto_J&F": 0.0,
+        "hitl_J&F": 0.5,
+        "delta": 0.5,
+        "hitl_area_frac": 0.0,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_45_14_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 99,
+        "sample_id": "234bee03440c4571a08d98ef8cde954e",
+        "accepted": false,
+        "n_corrections": 0,
+        "auto_J&F": 0.0,
+        "hitl_J&F": 0.5,
+        "delta": 0.5,
+        "hitl_area_frac": 0.0,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_45_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 33,
+        "sample_id": "5eb436fe37df451887825b5208edfbe7",
+        "accepted": false,
+        "n_corrections": 0,
+        "auto_J&F": 0.0,
+        "hitl_J&F": 0.5,
+        "delta": 0.5,
+        "hitl_area_frac": 0.0,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_45_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 99,
+        "sample_id": "2f826a8eed9f4815b2f0a81fb1868900",
+        "accepted": false,
+        "n_corrections": 0,
+        "auto_J&F": 0.0,
+        "hitl_J&F": 0.5,
+        "delta": 0.5,
+        "hitl_area_frac": 0.0,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_46_31_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 33,
+        "sample_id": "7744a6a38e634886a6d76d1bad7d40cc",
+        "accepted": false,
+        "n_corrections": 0,
+        "auto_J&F": 0.0,
+        "hitl_J&F": 0.5,
+        "delta": 0.5,
+        "hitl_area_frac": 0.0,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_46_31_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 99,
+        "sample_id": "ae1d767dc4914698a65519aeebdac35b",
+        "accepted": false,
+        "n_corrections": 0,
+        "auto_J&F": 0.0,
+        "hitl_J&F": 0.5,
+        "delta": 0.5,
+        "hitl_area_frac": 0.0,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "ecoli1",
+        "frame": 236,
+        "sample_id": "2d20aecdc3be45eaa99cf7ab4b45ffc8",
+        "accepted": true,
+        "n_corrections": 0,
+        "auto_J&F": 1.0,
+        "hitl_J&F": 0.2789,
+        "delta": -0.7211,
+        "hitl_area_frac": 0.1322,
+        "auto_derived_gt": true
+      },
+      {
+        "video": "ecoli1",
+        "frame": 485,
+        "sample_id": "bf2b894104414e0d846595e2f76c8019",
+        "accepted": true,
+        "n_corrections": 0,
+        "auto_J&F": 1.0,
+        "hitl_J&F": 0.4137,
+        "delta": -0.5863,
+        "hitl_area_frac": 0.0494,
+        "auto_derived_gt": true
+      },
+      {
+        "video": "ecoli2",
+        "frame": 20,
+        "sample_id": "6501648732db4c9e884ce3022c1b227e",
+        "accepted": true,
+        "n_corrections": 0,
+        "auto_J&F": 0.2446,
+        "hitl_J&F": 0.6671,
+        "delta": 0.4225,
+        "hitl_area_frac": 0.0504,
+        "auto_derived_gt": false
+      }
+    ],
+    "clean_n_frames": 32,
+    "clean_auto_mean": 0.0559,
+    "clean_hitl_mean": 0.2643,
+    "clean_delta_mean": 0.2084,
+    "significance": {
+      "test": "wilcoxon",
+      "n_a": 35,
+      "n_b": 35,
+      "mean_a": 0.1368,
+      "mean_b": 0.2614,
+      "alpha": 0.05,
+      "statistic": 134.0,
+      "p_value": 0.041563,
+      "significant": true
+    },
+    "clean_significance": {
+      "test": "wilcoxon",
+      "n_a": 32,
+      "n_b": 32,
+      "mean_a": 0.0559,
+      "mean_b": 0.2643,
+      "alpha": 0.05,
+      "statistic": 47.0,
+      "p_value": 0.000584,
+      "significant": true
+    }
+  },
+  "E14_real_voice": {
+    "n_frames": 25,
+    "auto_mean": 0.1715,
+    "voice_mean": 0.1329,
+    "delta_mean": -0.0387,
+    "per_session": [
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_39_59_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 24,
+        "sample_id": "6343704f95c543d48c04917b1126c2e7",
+        "accepted": true,
+        "voice_text": "Equally at the top.",
+        "text_prompts": [
+          "cell"
+        ],
+        "auto_J&F": 0.1147,
+        "voice_J&F": 0.0024,
+        "delta": -0.1123,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_40_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 1,
+        "sample_id": "f361c9ccfced49c595a2c7339ecce449",
+        "accepted": true,
+        "voice_text": "Ecoli in upper right.",
+        "text_prompts": [
+          "ecoli"
+        ],
+        "auto_J&F": 1.0,
+        "voice_J&F": 0.45,
+        "delta": -0.55,
+        "auto_derived_gt": true
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_40_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 46,
+        "sample_id": "452669c2a86d44dc934d464b88f7c257",
+        "accepted": false,
+        "voice_text": "Equally at the top.",
+        "text_prompts": [
+          "cell"
+        ],
+        "auto_J&F": 0.0781,
+        "voice_J&F": 0.0,
+        "delta": -0.0781,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_40_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 73,
+        "sample_id": "5db31fb4371148b6b33a21f03bffeee4",
+        "accepted": false,
+        "voice_text": "Equally at the top.",
+        "text_prompts": [
+          "cell"
+        ],
+        "auto_J&F": 0.018,
+        "voice_J&F": 0.0,
+        "delta": -0.018,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_41_17_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 37,
+        "sample_id": "b10aa8ef92484b7899c68de93d6ce464",
+        "accepted": true,
+        "voice_text": "Ecolai on the left side.",
+        "text_prompts": [
+          "ecoli"
+        ],
+        "auto_J&F": 0.1818,
+        "voice_J&F": 0.0341,
+        "delta": -0.1477,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_40_58_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 11,
+        "sample_id": "45e6bd2791d448878f562d44ae95face",
+        "accepted": true,
+        "voice_text": "Decorate cluster, bottom left.",
+        "text_prompts": [
+          "cluster"
+        ],
+        "auto_J&F": 0.1001,
+        "voice_J&F": 0.0,
+        "delta": -0.1001,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_40_58_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 20,
+        "sample_id": "77b21124ad5f4e48bb21ad679d7d8c7b",
+        "accepted": false,
+        "voice_text": "E-coli bottom left.",
+        "text_prompts": [
+          "ecoli"
+        ],
+        "auto_J&F": 0.0,
+        "voice_J&F": 0.0,
+        "delta": 0.0,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_40_58_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 70,
+        "sample_id": "324ab7eaae5249ab9a11b89fcf48367b",
+        "accepted": false,
+        "voice_text": "E-Core cluster in the middle.",
+        "text_prompts": [
+          "cluster"
+        ],
+        "auto_J&F": 0.089,
+        "voice_J&F": 0.0,
+        "delta": -0.089,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_41_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 28,
+        "sample_id": "c5708459fc5242e486c55b95f3a070ab",
+        "accepted": false,
+        "voice_text": "Clusters of Ecoli on the left.",
+        "text_prompts": [
+          "ecoli",
+          "cluster"
+        ],
+        "auto_J&F": 0.0,
+        "voice_J&F": 0.0,
+        "delta": 0.0,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_41_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 32,
+        "sample_id": "8d3554fa433440f299e5840a1a432f4c",
+        "accepted": false,
+        "voice_text": "E-coli bottom left",
+        "text_prompts": [
+          "ecoli"
+        ],
+        "auto_J&F": 0.0183,
+        "voice_J&F": 0.0,
+        "delta": -0.0183,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_41_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 54,
+        "sample_id": "46c74bc20dda4974a886a8d941fbb3ed",
+        "accepted": false,
+        "voice_text": "E-coli bottom left.",
+        "text_prompts": [
+          "ecoli"
+        ],
+        "auto_J&F": 0.0,
+        "voice_J&F": 0.0,
+        "delta": 0.0,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_41_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 78,
+        "sample_id": "3771f78d1d314ca18c656b89881b9964",
+        "accepted": false,
+        "voice_text": "Big cluster of Ecoli on the left.",
+        "text_prompts": [
+          "ecoli"
+        ],
+        "auto_J&F": 0.0,
+        "voice_J&F": 0.0,
+        "delta": 0.0,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_20_20_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 0,
+        "sample_id": "6dc04004fcc042a2b0734c8533c32f04",
+        "accepted": true,
+        "voice_text": "Big cluster of Ecoli on the left.",
+        "text_prompts": [
+          "ecoli"
+        ],
+        "auto_J&F": 0.0892,
+        "voice_J&F": 0.0439,
+        "delta": -0.0453,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_20_20_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 37,
+        "sample_id": "83385aec506a40549427a12894355d0f",
+        "accepted": true,
+        "voice_text": "Big cluster of Ecoli on the left.",
+        "text_prompts": [
+          "ecoli"
+        ],
+        "auto_J&F": 0.0625,
+        "voice_J&F": 0.0698,
+        "delta": 0.0073,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_21_37_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 81,
+        "sample_id": "1268829a263a46c89eeebb7ab22ae1d9",
+        "accepted": true,
+        "voice_text": "big E coli in the middle",
+        "text_prompts": [
+          "ecoli"
+        ],
+        "auto_J&F": 0.0393,
+        "voice_J&F": 0.0393,
+        "delta": 0.0,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_21_37_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 96,
+        "sample_id": "f916400b9c5f4a57978a06231d66c25f",
+        "accepted": false,
+        "voice_text": "big E coli in the middle",
+        "text_prompts": [
+          "ecoli"
+        ],
+        "auto_J&F": 0.0,
+        "voice_J&F": 0.0,
+        "delta": 0.0,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_22_16_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 0,
+        "sample_id": "40e111a553b34d268900106b2d287793",
+        "accepted": false,
+        "voice_text": "E-colley in middle.",
+        "text_prompts": [
+          "ecoli"
+        ],
+        "auto_J&F": 0.0423,
+        "voice_J&F": 0.0,
+        "delta": -0.0423,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_22_16_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 57,
+        "sample_id": "9604b933863d4e93b22994ff62dca13f",
+        "accepted": false,
+        "voice_text": "E-collite at the top.",
+        "text_prompts": [
+          "ecoli",
+          "cluster"
+        ],
+        "auto_J&F": 0.1262,
+        "voice_J&F": 0.0,
+        "delta": -0.1262,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_22_16_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 73,
+        "sample_id": "29f8bef893184d8bbc1526ef6d0a7e6a",
+        "accepted": true,
+        "voice_text": "Ikolai in top.",
+        "text_prompts": [
+          "ikolai"
+        ],
+        "auto_J&F": 0.0844,
+        "voice_J&F": 0.0585,
+        "delta": -0.0259,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_06_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 3,
+        "sample_id": "dbd8e55a52fb4d139533a1c701d588be",
+        "accepted": false,
+        "voice_text": "No bacteria present.",
+        "text_prompts": [
+          "bacteria"
+        ],
+        "auto_J&F": 0.0,
+        "voice_J&F": 0.5,
+        "delta": 0.5,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_06_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 66,
+        "sample_id": "f6c2804704794b4f8deabf0ed6950fda",
+        "accepted": false,
+        "voice_text": "No bacteria present.",
+        "text_prompts": [
+          "bacteria"
+        ],
+        "auto_J&F": 0.0,
+        "voice_J&F": 0.5,
+        "delta": 0.5,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 33,
+        "sample_id": "cfa140af7da0432b8763525c630bc21c",
+        "accepted": false,
+        "voice_text": "No bacteria present.",
+        "text_prompts": [
+          "bacteria"
+        ],
+        "auto_J&F": 0.0,
+        "voice_J&F": 0.5,
+        "delta": 0.5,
+        "auto_derived_gt": false
+      },
+      {
+        "video": "ecoli1",
+        "frame": 236,
+        "sample_id": "71859f10ef114bf78967d3975ab76e8f",
+        "accepted": true,
+        "voice_text": "2 E. coli bacteria in the center.",
+        "text_prompts": [
+          "ecoli",
+          "bacteria"
+        ],
+        "auto_J&F": 1.0,
+        "voice_J&F": 0.3106,
+        "delta": -0.6894,
+        "auto_derived_gt": true
+      },
+      {
+        "video": "ecoli1",
+        "frame": 485,
+        "sample_id": "e3d166bc2f65485aa9e4b9df96d582c8",
+        "accepted": true,
+        "voice_text": "2 E. coli bacteria in the center.",
+        "text_prompts": [
+          "ecoli",
+          "bacteria"
+        ],
+        "auto_J&F": 1.0,
+        "voice_J&F": 0.5685,
+        "delta": -0.4315,
+        "auto_derived_gt": true
+      },
+      {
+        "video": "ecoli2",
+        "frame": 20,
+        "sample_id": "5cc22a5aaf394e6994b1a0f393a9a624",
+        "accepted": true,
+        "voice_text": "One E. coli bacteria in the center.",
+        "text_prompts": [
+          "ecoli",
+          "bacteria"
+        ],
+        "auto_J&F": 0.2446,
+        "voice_J&F": 0.2446,
+        "delta": 0.0,
+        "auto_derived_gt": false
+      }
+    ],
+    "clean_n_frames": 22,
+    "clean_auto_mean": 0.0586,
+    "clean_voice_mean": 0.0906,
+    "clean_delta_mean": 0.032,
+    "significance": {
+      "test": "wilcoxon",
+      "n_a": 25,
+      "n_b": 25,
+      "mean_a": 0.1715,
+      "mean_b": 0.1329,
+      "alpha": 0.05,
+      "statistic": 46.0,
+      "p_value": 0.085241,
+      "significant": false
+    }
+  },
+  "E15_cross_domain": {
+    "external_auto_baseline": {
+      "n": 10,
+      "mean": 0.5898,
+      "std": 0.3699
+    },
+    "internal_auto_baseline": {
+      "n": 73,
+      "mean": 0.0773,
+      "std": 0.2291
+    },
+    "external_click": {
+      "n": 3,
+      "auto_mean": 0.7482,
+      "hitl_mean": 0.4532,
+      "best_hitl": 0.6671,
+      "positive_delta": 1
+    },
+    "internal_click": {
+      "n": 32,
+      "auto_mean": 0.0795,
+      "hitl_mean": 0.2434,
+      "positive_delta": 17
+    },
+    "external_voice": {
+      "n": 3,
+      "auto_mean": 0.7482,
+      "voice_mean": 0.7482
+    },
+    "internal_voice": {
+      "n": 35,
+      "auto_mean": 0.0882,
+      "voice_mean": 0.0756
+    },
+    "livecell_auto_jf": 0.9609,
+    "livecell_n_images": 20
+  },
+  "E16_prosodic_al": {
+    "n_sessions": 38,
+    "median_confidence": 0.867,
+    "high_confidence_group": {
+      "n": 33,
+      "mean_jf": 0.1458
+    },
+    "low_confidence_group": {
+      "n": 5,
+      "mean_jf": 0.1038
+    },
+    "correlation": {
+      "pearson_r": 0.2134,
+      "pearson_p": 0.1983,
+      "spearman_r": 0.0179,
+      "spearman_p": 0.9152
+    },
+    "cumulative_review": {
+      "5": {
+        "priority_mean_jf": 0.1038,
+        "random_mean_jf": 0.0377
+      },
+      "10": {
+        "priority_mean_jf": 0.0561,
+        "random_mean_jf": 0.0911
+      },
+      "15": {
+        "priority_mean_jf": 0.043,
+        "random_mean_jf": 0.1286
+      },
+      "38": {
+        "priority_mean_jf": 0.1403,
+        "random_mean_jf": 0.1403
+      }
+    },
+    "per_session": [
+      {
+        "video": "ecoli1",
+        "frame": 236,
+        "auto_jf": 1.0,
+        "voice_jf": 1.0,
+        "transcription": "2 E. coli bacteria in the center.",
+        "n_words": 7,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 3,
+        "is_negation": false,
+        "confidence": 0.967
+      },
+      {
+        "video": "ecoli1",
+        "frame": 485,
+        "auto_jf": 1.0,
+        "voice_jf": 1.0,
+        "transcription": "2 E. coli bacteria in the center.",
+        "n_words": 7,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 3,
+        "is_negation": false,
+        "confidence": 0.967
+      },
+      {
+        "video": "ecoli2",
+        "frame": 20,
+        "auto_jf": 0.2446,
+        "voice_jf": 0.2446,
+        "transcription": "One E. coli bacteria in the center.",
+        "n_words": 7,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 3,
+        "is_negation": false,
+        "confidence": 0.967
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_06_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 3,
+        "auto_jf": 0.0,
+        "voice_jf": 0.0,
+        "transcription": "No bacteria present.",
+        "n_words": 3,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 1,
+        "is_negation": true,
+        "confidence": 0.867
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_06_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 66,
+        "auto_jf": 0.0,
+        "voice_jf": 0.0,
+        "transcription": "No bacteria present.",
+        "n_words": 3,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 1,
+        "is_negation": true,
+        "confidence": 0.867
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 33,
+        "auto_jf": 0.0,
+        "voice_jf": 0.0,
+        "transcription": "No bacteria present.",
+        "n_words": 3,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 1,
+        "is_negation": true,
+        "confidence": 0.867
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 99,
+        "auto_jf": 0.5,
+        "voice_jf": 0.5,
+        "transcription": "No bacteria present.",
+        "n_words": 3,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 1,
+        "is_negation": true,
+        "confidence": 0.867
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 99,
+        "auto_jf": 0.5,
+        "voice_jf": 0.5,
+        "transcription": "No bacteria present.",
+        "n_words": 3,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 1,
+        "is_negation": true,
+        "confidence": 0.867
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 33,
+        "auto_jf": 0.0,
+        "voice_jf": 0.0,
+        "transcription": "No bacteria present.",
+        "n_words": 3,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 1,
+        "is_negation": true,
+        "confidence": 0.867
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_45_14_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 33,
+        "auto_jf": 0.0,
+        "voice_jf": 0.0,
+        "transcription": "No bacteria present.",
+        "n_words": 3,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 1,
+        "is_negation": true,
+        "confidence": 0.867
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_45_14_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 99,
+        "auto_jf": 0.0,
+        "voice_jf": 0.0,
+        "transcription": "No bacteria present.",
+        "n_words": 3,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 1,
+        "is_negation": true,
+        "confidence": 0.867
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_45_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 33,
+        "auto_jf": 0.0,
+        "voice_jf": 0.0,
+        "transcription": "No bacteria present.",
+        "n_words": 3,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 1,
+        "is_negation": true,
+        "confidence": 0.867
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_45_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 99,
+        "auto_jf": 0.0,
+        "voice_jf": 0.0,
+        "transcription": "No bacteria present.",
+        "n_words": 3,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 1,
+        "is_negation": true,
+        "confidence": 0.867
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_46_31_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 33,
+        "auto_jf": 0.0,
+        "voice_jf": 0.0,
+        "transcription": "No bacteria present.",
+        "n_words": 3,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 1,
+        "is_negation": true,
+        "confidence": 0.867
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_46_31_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 99,
+        "auto_jf": 0.0,
+        "voice_jf": 0.0,
+        "transcription": "No bacteria present.",
+        "n_words": 3,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 1,
+        "is_negation": true,
+        "confidence": 0.867
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_39_59_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 24,
+        "auto_jf": 0.1147,
+        "voice_jf": 0.1147,
+        "transcription": "Equally at the top.",
+        "n_words": 4,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 1,
+        "is_negation": false,
+        "confidence": 0.85
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_39_59_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 79,
+        "auto_jf": 0.0,
+        "voice_jf": 0.0,
+        "transcription": "Ecoli in upper right.",
+        "n_words": 4,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 4,
+        "is_negation": false,
+        "confidence": 1.017
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_40_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 1,
+        "auto_jf": 1.0,
+        "voice_jf": 1.0,
+        "transcription": "Ecoli in upper right.",
+        "n_words": 4,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 4,
+        "is_negation": false,
+        "confidence": 1.017
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_40_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 46,
+        "auto_jf": 0.0781,
+        "voice_jf": 0.0,
+        "transcription": "Equally at the top.",
+        "n_words": 4,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 1,
+        "is_negation": false,
+        "confidence": 0.85
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_40_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 73,
+        "auto_jf": 0.018,
+        "voice_jf": 0.018,
+        "transcription": "Equally at the top.",
+        "n_words": 4,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 1,
+        "is_negation": false,
+        "confidence": 0.85
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_41_17_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 37,
+        "auto_jf": 0.1818,
+        "voice_jf": 0.1291,
+        "transcription": "Ecolai on the left side.",
+        "n_words": 5,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 1,
+        "is_negation": false,
+        "confidence": 0.833
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_41_43_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 0,
+        "auto_jf": 0.0,
+        "voice_jf": 0.0,
+        "transcription": "No bacteria present.",
+        "n_words": 3,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 1,
+        "is_negation": true,
+        "confidence": 0.867
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_40_58_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 11,
+        "auto_jf": 0.1001,
+        "voice_jf": 0.0,
+        "transcription": "Decorate cluster, bottom left.",
+        "n_words": 4,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 3,
+        "is_negation": false,
+        "confidence": 1.017
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_40_58_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 20,
+        "auto_jf": 0.0,
+        "voice_jf": 0.0,
+        "transcription": "E-coli bottom left.",
+        "n_words": 3,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 3,
+        "is_negation": false,
+        "confidence": 1.033
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_40_58_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 70,
+        "auto_jf": 0.089,
+        "voice_jf": 0.0482,
+        "transcription": "E-Core cluster in the middle.",
+        "n_words": 5,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 2,
+        "is_negation": false,
+        "confidence": 0.917
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_41_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 28,
+        "auto_jf": 0.0,
+        "voice_jf": 0.0,
+        "transcription": "Clusters of Ecoli on the left.",
+        "n_words": 6,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 4,
+        "is_negation": false,
+        "confidence": 0.983
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_41_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 32,
+        "auto_jf": 0.0183,
+        "voice_jf": 0.0183,
+        "transcription": "E-coli bottom left",
+        "n_words": 3,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 3,
+        "is_negation": false,
+        "confidence": 1.033
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_41_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 54,
+        "auto_jf": 0.0,
+        "voice_jf": 0.0,
+        "transcription": "E-coli bottom left.",
+        "n_words": 3,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 3,
+        "is_negation": false,
+        "confidence": 1.033
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_41_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 78,
+        "auto_jf": 0.0,
+        "voice_jf": 0.0,
+        "transcription": "Big cluster of Ecoli on the left.",
+        "n_words": 7,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 4,
+        "is_negation": false,
+        "confidence": 0.967
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_20_20_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 0,
+        "auto_jf": 0.0892,
+        "voice_jf": 0.0892,
+        "transcription": "Big cluster of Ecoli on the left.",
+        "n_words": 7,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 4,
+        "is_negation": false,
+        "confidence": 0.967
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_20_20_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 37,
+        "auto_jf": 0.0625,
+        "voice_jf": 0.0625,
+        "transcription": "Big cluster of Ecoli on the left.",
+        "n_words": 7,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 4,
+        "is_negation": false,
+        "confidence": 0.967
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_21_37_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 81,
+        "auto_jf": 0.0393,
+        "voice_jf": 0.0393,
+        "transcription": "big E coli in the middle",
+        "n_words": 6,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 2,
+        "is_negation": false,
+        "confidence": 0.9
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_21_37_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 96,
+        "auto_jf": 0.0,
+        "voice_jf": 0.0,
+        "transcription": "big E coli in the middle",
+        "n_words": 6,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 2,
+        "is_negation": false,
+        "confidence": 0.9
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_21_37_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 96,
+        "auto_jf": 0.0,
+        "voice_jf": 0.0,
+        "transcription": "E-colley in middle.",
+        "n_words": 3,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 1,
+        "is_negation": false,
+        "confidence": 0.867
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_22_16_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 0,
+        "auto_jf": 0.0423,
+        "voice_jf": 0.0104,
+        "transcription": "E-colley in middle.",
+        "n_words": 3,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 1,
+        "is_negation": false,
+        "confidence": 0.867
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_22_16_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 0,
+        "auto_jf": 0.0423,
+        "voice_jf": 0.0104,
+        "transcription": "E-coli bottom left.",
+        "n_words": 3,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 3,
+        "is_negation": false,
+        "confidence": 1.033
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_22_16_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 57,
+        "auto_jf": 0.1262,
+        "voice_jf": 0.0352,
+        "transcription": "E-collite at the top.",
+        "n_words": 4,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 1,
+        "is_negation": false,
+        "confidence": 0.85
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_22_16_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 73,
+        "auto_jf": 0.0844,
+        "voice_jf": 0.0716,
+        "transcription": "Ikolai in top.",
+        "n_words": 3,
+        "filler_ratio": 0.0,
+        "hedge_ratio": 0.0,
+        "specificity": 1,
+        "is_negation": false,
+        "confidence": 0.867
+      }
+    ]
+  },
+  "E17_interaction_efficiency": {
+    "voice_sessions": 5,
+    "text_sessions": 5,
+    "voice_mean_time": 2.8,
+    "text_mean_time": 31.2,
+    "voice_per_frame": 0.56,
+    "text_per_frame": 6.25,
+    "speedup_factor": 11.16,
+    "voice_throughput_fps": 1.8,
+    "text_throughput_fps": 0.16,
+    "voice_total_frames": 25,
+    "text_total_frames": 25,
+    "significance": {
+      "test": "mann_whitney_u",
+      "u_statistic": 0.0,
+      "p_value": 0.004,
+      "significant": "True"
+    },
+    "nat_per_frame": 3.15,
+    "nat_speedup_vs_text": 1.98
+  },
+  "E18_contrast_routing": {
+    "n_frames": 35,
+    "all_auto_jf": 0.1511,
+    "all_hitl_jf": 0.2614,
+    "oracle_jf": 0.3633,
+    "oracle_improvement_over_auto": 0.2122,
+    "correlation": {
+      "pearson_r": -0.0371,
+      "pearson_p": 0.8324,
+      "spearman_rho": -0.2735,
+      "spearman_p": 0.1119
+    },
+    "best_threshold": 17.16,
+    "best_routed_jf": 0.2724,
+    "improvement_over_auto": 0.1213,
+    "improvement_over_hitl": 0.011,
+    "n_hitl_positive": 18,
+    "n_auto_positive": 17,
+    "sweep": [
+      {
+        "threshold": 8.49,
+        "n_hitl": 33,
+        "n_auto": 2,
+        "mean_jf": 0.2661
+      },
+      {
+        "threshold": 17.16,
+        "n_hitl": 31,
+        "n_auto": 4,
+        "mean_jf": 0.2724
+      },
+      {
+        "threshold": 20.04,
+        "n_hitl": 29,
+        "n_auto": 6,
+        "mean_jf": 0.2438
+      },
+      {
+        "threshold": 23.26,
+        "n_hitl": 28,
+        "n_auto": 7,
+        "mean_jf": 0.2581
+      },
+      {
+        "threshold": 28.3,
+        "n_hitl": 26,
+        "n_auto": 9,
+        "mean_jf": 0.2295
+      },
+      {
+        "threshold": 30.1,
+        "n_hitl": 24,
+        "n_auto": 11,
+        "mean_jf": 0.201
+      },
+      {
+        "threshold": 31.31,
+        "n_hitl": 23,
+        "n_auto": 12,
+        "mean_jf": 0.201
+      },
+      {
+        "threshold": 36.46,
+        "n_hitl": 21,
+        "n_auto": 14,
+        "mean_jf": 0.1903
+      },
+      {
+        "threshold": 38.48,
+        "n_hitl": 19,
+        "n_auto": 16,
+        "mean_jf": 0.1692
+      },
+      {
+        "threshold": 40.5,
+        "n_hitl": 18,
+        "n_auto": 17,
+        "mean_jf": 0.1601
+      },
+      {
+        "threshold": 41.95,
+        "n_hitl": 16,
+        "n_auto": 19,
+        "mean_jf": 0.1601
+      },
+      {
+        "threshold": 42.34,
+        "n_hitl": 14,
+        "n_auto": 21,
+        "mean_jf": 0.1744
+      },
+      {
+        "threshold": 44.01,
+        "n_hitl": 12,
+        "n_auto": 23,
+        "mean_jf": 0.1624
+      },
+      {
+        "threshold": 44.18,
+        "n_hitl": 11,
+        "n_auto": 24,
+        "mean_jf": 0.1652
+      },
+      {
+        "threshold": 44.3,
+        "n_hitl": 10,
+        "n_auto": 25,
+        "mean_jf": 0.1676
+      },
+      {
+        "threshold": 45.36,
+        "n_hitl": 7,
+        "n_auto": 28,
+        "mean_jf": 0.1607
+      },
+      {
+        "threshold": 47.6,
+        "n_hitl": 7,
+        "n_auto": 28,
+        "mean_jf": 0.1607
+      },
+      {
+        "threshold": 49.76,
+        "n_hitl": 4,
+        "n_auto": 31,
+        "mean_jf": 0.1638
+      },
+      {
+        "threshold": 52.61,
+        "n_hitl": 2,
+        "n_auto": 33,
+        "mean_jf": 0.1642
+      }
+    ],
+    "per_frame": [
+      {
+        "video": "ecoli2",
+        "frame": 20,
+        "contrast": 6.1,
+        "brightness": 39.1,
+        "auto_jf": 0.2446,
+        "hitl_jf": 0.6671,
+        "delta": 0.4225,
+        "best_strategy": "hitl"
+      },
+      {
+        "video": "ecoli1",
+        "frame": 485,
+        "contrast": 8.0,
+        "brightness": 39.6,
+        "auto_jf": 1.0,
+        "hitl_jf": 0.4137,
+        "delta": -0.5863,
+        "best_strategy": "auto"
+      },
+      {
+        "video": "ecoli1",
+        "frame": 236,
+        "contrast": 8.7,
+        "brightness": 39.8,
+        "auto_jf": 1.0,
+        "hitl_jf": 0.2789,
+        "delta": -0.7211000000000001,
+        "best_strategy": "auto"
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_46_31_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 33,
+        "contrast": 16.0,
+        "brightness": 30.4,
+        "auto_jf": 0.0,
+        "hitl_jf": 0.5,
+        "delta": 0.5,
+        "best_strategy": "hitl"
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_41_43_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 0,
+        "contrast": 18.9,
+        "brightness": 19.7,
+        "auto_jf": 0.0,
+        "hitl_jf": 0.5,
+        "delta": 0.5,
+        "best_strategy": "hitl"
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_06_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 3,
+        "contrast": 19.7,
+        "brightness": 20.4,
+        "auto_jf": 0.0,
+        "hitl_jf": 0.5,
+        "delta": 0.5,
+        "best_strategy": "hitl"
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 99,
+        "contrast": 23.1,
+        "brightness": 27.3,
+        "auto_jf": 1.0,
+        "hitl_jf": 0.5,
+        "delta": -0.5,
+        "best_strategy": "auto"
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 33,
+        "contrast": 23.3,
+        "brightness": 27.7,
+        "auto_jf": 0.0,
+        "hitl_jf": 0.5,
+        "delta": 0.5,
+        "best_strategy": "hitl"
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 33,
+        "contrast": 27.4,
+        "brightness": 34.4,
+        "auto_jf": 0.0,
+        "hitl_jf": 0.5,
+        "delta": 0.5,
+        "best_strategy": "hitl"
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_45_14_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 99,
+        "contrast": 29.2,
+        "brightness": 34.4,
+        "auto_jf": 0.0,
+        "hitl_jf": 0.5,
+        "delta": 0.5,
+        "best_strategy": "hitl"
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_45_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 33,
+        "contrast": 30.0,
+        "brightness": 31.1,
+        "auto_jf": 0.0,
+        "hitl_jf": 0.5,
+        "delta": 0.5,
+        "best_strategy": "hitl"
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_41_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 28,
+        "contrast": 30.5,
+        "brightness": 30.6,
+        "auto_jf": 0.0,
+        "hitl_jf": 0.0,
+        "delta": 0.0,
+        "best_strategy": "auto"
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_45_14_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 33,
+        "contrast": 31.4,
+        "brightness": 40.8,
+        "auto_jf": 0.0,
+        "hitl_jf": 0.5,
+        "delta": 0.5,
+        "best_strategy": "hitl"
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_22_16_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 57,
+        "contrast": 35.8,
+        "brightness": 37.2,
+        "auto_jf": 0.1262,
+        "hitl_jf": 0.0,
+        "delta": -0.1262,
+        "best_strategy": "auto"
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_06_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 66,
+        "contrast": 36.9,
+        "brightness": 35.1,
+        "auto_jf": 0.0,
+        "hitl_jf": 0.5,
+        "delta": 0.5,
+        "best_strategy": "hitl"
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_22_16_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 0,
+        "contrast": 37.7,
+        "brightness": 45.7,
+        "auto_jf": 0.0423,
+        "hitl_jf": 0.2809,
+        "delta": 0.23859999999999998,
+        "best_strategy": "hitl"
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_21_37_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 96,
+        "contrast": 40.3,
+        "brightness": 49.3,
+        "auto_jf": 0.0,
+        "hitl_jf": 0.3169,
+        "delta": 0.3169,
+        "best_strategy": "hitl"
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_41_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 54,
+        "contrast": 40.5,
+        "brightness": 28.9,
+        "auto_jf": 0.0,
+        "hitl_jf": 0.0,
+        "delta": 0.0,
+        "best_strategy": "auto"
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_40_58_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 20,
+        "contrast": 41.6,
+        "brightness": 38.0,
+        "auto_jf": 0.0,
+        "hitl_jf": 0.0,
+        "delta": 0.0,
+        "best_strategy": "auto"
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_45_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 99,
+        "contrast": 42.1,
+        "brightness": 54.6,
+        "auto_jf": 0.0,
+        "hitl_jf": 0.5,
+        "delta": 0.5,
+        "best_strategy": "hitl"
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_40_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 1,
+        "contrast": 42.3,
+        "brightness": 61.0,
+        "auto_jf": 1.0,
+        "hitl_jf": 0.0,
+        "delta": -1.0,
+        "best_strategy": "auto"
+      },
+      {
+        "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_46_31_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+        "frame": 99,
+        "contrast": 42.4,
+        "brightness": 60.1,
+        "auto_jf": 0.0,
+        "hitl_jf": 0.5,
+        "delta": 0.5,
+        "best_strategy": "hitl"
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_40_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 46,
+        "contrast": 44.0,
+        "brightness": 61.2,
+        "auto_jf": 0.0781,
+        "hitl_jf": 0.0,
+        "delta": -0.0781,
+        "best_strategy": "auto"
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_40_58_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 11,
+        "contrast": 44.1,
+        "brightness": 39.1,
+        "auto_jf": 0.1001,
+        "hitl_jf": 0.0,
+        "delta": -0.1001,
+        "best_strategy": "auto"
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_22_16_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 73,
+        "contrast": 44.2,
+        "brightness": 46.8,
+        "auto_jf": 0.0844,
+        "hitl_jf": 0.0,
+        "delta": -0.0844,
+        "best_strategy": "auto"
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_41_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 32,
+        "contrast": 44.3,
+        "brightness": 43.1,
+        "auto_jf": 0.0183,
+        "hitl_jf": 0.0,
+        "delta": -0.0183,
+        "best_strategy": "auto"
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_21_37_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 81,
+        "contrast": 44.3,
+        "brightness": 55.2,
+        "auto_jf": 0.0393,
+        "hitl_jf": 0.3614,
+        "delta": 0.3221,
+        "best_strategy": "hitl"
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_20_20_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 37,
+        "contrast": 44.8,
+        "brightness": 49.9,
+        "auto_jf": 0.0625,
+        "hitl_jf": 0.0,
+        "delta": -0.0625,
+        "best_strategy": "auto"
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_39_59_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 79,
+        "contrast": 47.6,
+        "brightness": 69.6,
+        "auto_jf": 0.0,
+        "hitl_jf": 0.0,
+        "delta": 0.0,
+        "best_strategy": "auto"
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_40_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 73,
+        "contrast": 47.6,
+        "brightness": 62.5,
+        "auto_jf": 0.018,
+        "hitl_jf": 0.0,
+        "delta": -0.018,
+        "best_strategy": "auto"
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2B_15_20_20_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 0,
+        "contrast": 49.1,
+        "brightness": 55.8,
+        "auto_jf": 0.0892,
+        "hitl_jf": 0.0,
+        "delta": -0.0892,
+        "best_strategy": "auto"
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_39_59_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 24,
+        "contrast": 50.2,
+        "brightness": 75.6,
+        "auto_jf": 0.1147,
+        "hitl_jf": 0.2841,
+        "delta": 0.16940000000000002,
+        "best_strategy": "hitl"
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_23C_15_41_17_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 37,
+        "contrast": 51.8,
+        "brightness": 64.1,
+        "auto_jf": 0.1818,
+        "hitl_jf": 0.0,
+        "delta": -0.1818,
+        "best_strategy": "auto"
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_40_58_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 70,
+        "contrast": 54.5,
+        "brightness": 64.8,
+        "auto_jf": 0.089,
+        "hitl_jf": 0.2387,
+        "delta": 0.1497,
+        "best_strategy": "hitl"
+      },
+      {
+        "video": "EoT - 2023_SDEG_050923_LUL_B2A_14_41_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+        "frame": 78,
+        "contrast": 55.2,
+        "brightness": 54.9,
+        "auto_jf": 0.0,
+        "hitl_jf": 0.3072,
+        "delta": 0.3072,
+        "best_strategy": "hitl"
+      }
+    ]
+  }
+}

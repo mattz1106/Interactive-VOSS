@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+  \centering
+  \caption{Voice-only and click-only HITL evaluated separately against ground truth. Voice and click sessions were collected independently; no concurrent sessions were recorded. ``Clean'' excludes auto-derived GT frames ($\mathcal{J\!\&\!F}_\text{auto} > 0.95$).}
+  \label{tab:click_vs_voice}
+  \begin{tabular}{l r r r}
+    \toprule
+    \textbf{Condition} & \textbf{$n$} & $\mathcal{J\!\&\!F}$ $\uparrow$ & \textbf{$\Delta$ vs.\ auto} \\
+    \midrule
+    \multicolumn{4}{l}{\emph{Voice-session evaluation:}} \\
+    \quad All frames: Automatic & 25 & 0.172 & (ref.) \\
+    \quad All frames: Voice-guided & 25 & 0.133 & $-0.039$ \\
+    \quad Clean: Automatic & 22 & 0.059 & (ref.) \\
+    \quad Clean: Voice-guided & 22 & 0.091 & $+0.032$ \\
+    \midrule
+    \multicolumn{4}{l}{\emph{Click-session evaluation:}} \\
+    \quad All frames: Automatic & 35 & 0.137 & (ref.) \\
+    \quad All frames: HITL click & 35 & 0.261 & $+0.125$ \\
+    \quad Clean: Automatic & 32 & 0.056 & (ref.) \\
+    \quad Clean: HITL click & 32 & 0.264 & $+0.208$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}

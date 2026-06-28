@@ -1,0 +1,29 @@
+# ── Setup ────────────────────────────────────────────────────────
+# MicroSAM requires conda-forge for native dependencies (nifty, elf, torch-em).
+# Create the environment in one step, then pip-install the rest:
+#
+#   conda create -n diss python=3.12 micro_sam -c conda-forge -y
+#   conda activate diss
+#   pip install -r requirements.txt
+# ─────────────────────────────────────────────────────────────────
+
+# These are pip-installed INTO the conda env (micro_sam already present):
+gradio>=4.0
+opencv-python
+transformers
+huggingface_hub
+soundfile
+Pillow
+
+# SAM 2 – video object segmentation with temporal propagation
+# Install from Meta's repo:
+SAM-2 @ git+https://github.com/facebookresearch/sam2.git
+
+# Experiment pipeline & output generation
+matplotlib
+seaborn
+scipy
+pandas
+
+# Optional: prosodic feature extraction (speech rate, pauses)
+librosa

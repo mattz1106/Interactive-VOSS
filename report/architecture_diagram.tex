@@ -1,0 +1,105 @@
+% Architecture diagram for voice-guided video segmentation pipeline
+% Include in report.tex with: \input{architecture_diagram.tex}
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=1.2cm and 1.8cm,
+    box/.style={draw, rounded corners, minimum width=2.8cm, minimum height=0.9cm, align=center, font=\small},
+    model/.style={box, fill=blue!15, thick},
+    data/.style={box, fill=green!12},
+    process/.style={box, fill=orange!15},
+    output/.style={box, fill=red!12},
+    human/.style={box, fill=yellow!20, thick, dashed},
+    arrow/.style={-{Stealth[length=2.5mm]}, thick},
+    darrow/.style={-{Stealth[length=2.5mm]}, thick, dashed},
+    label/.style={font=\scriptsize, midway, fill=white, inner sep=1pt},
+]
+
+% Row 1: Inputs
+\node[human] (voice) {Voice Input\\{\scriptsize (microphone)}};
+\node[data, right=of voice] (video) {Microscopy\\Video};
+\node[human, right=of video] (clicks) {Expert Clicks\\{\scriptsize (mouse)}};
+
+% Row 2: Processing
+\node[model, below=of voice] (whisper) {Whisper STT\\{\scriptsize (base, 74M)}};
+\node[process, below=of video] (extract) {Frame\\Extraction};
+\node[process, below=of clicks] (points) {Point\\Prompts};
+
+% Row 3: Voice processing
+\node[model, below left=1.2cm and 0.0cm of whisper] (llm) {LLM Intent\\Parser\\{\scriptsize (SmolLM2-1.7B)}};
+\node[process, below=1.0cm of llm] (prompts) {Prompt\\Extraction\\{\scriptsize (keyword fallback)}};
+\node[process, below right=1.2cm and 0.0cm of whisper] (confidence) {Prosodic\\Confidence};
+
+% Row 4: Segmentation
+\node[model, below=2.8cm of extract] (microsam) {MicroSAM\\{\scriptsize (vit\_b\_lm)}};
+
+% Row 4b: Filter
+\node[process, left=of microsam] (filter) {Voice-Guided\\Mask Filter};
+
+% Row 5: Propagation
+\node[model, below=of microsam] (sam2) {SAM 2\\{\scriptsize (Hiera-Tiny)}};
+
+% Row 6: Review
+\node[human, below=of sam2] (review) {Expert Review\\{\scriptsize accept / correct}};
+
+% Row 6b: Corrections
+\node[process, left=of review] (corrections) {Voice\\Corrections};
+
+% Row 7: Output
+\node[output, below left=1.0cm and 0.0cm of review] (masks) {Segmented\\Video};
+\node[output, below right=1.0cm and 0.0cm of review] (hitl) {HITL\\Database};
+
+% NaT branch removed (not implemented in codebase)
+
+% Arrows: Input to processing
+\draw[arrow] (voice) -- (whisper);
+\draw[arrow] (video) -- (extract);
+\draw[arrow] (clicks) -- (points);
+
+% Whisper to LLM parser and confidence
+\draw[arrow] (whisper) -- node[label, left] {text} (llm);
+\draw[arrow] (llm) -- node[label, left] {structured} (prompts);
+\draw[arrow] (whisper) -- node[label, right] {audio} (confidence);
+
+% NaT removed (not implemented)
+
+% Frame extraction to MicroSAM
+\draw[arrow] (extract) -- (microsam);
+
+% Points to MicroSAM
+\draw[arrow] (points) |- (microsam);
+
+% MicroSAM to filter
+\draw[arrow] (microsam) -- node[label, above] {candidates} (filter);
+
+% Prompts to filter
+\draw[arrow] (prompts) |- (filter);
+
+% Filter back to propagation (selected masks)
+\draw[arrow] (filter) |- node[label, left, pos=0.7] {filtered masks} (sam2);
+
+% SAM2 propagation
+\draw[arrow] (sam2) -- (review);
+
+% Confidence to HITL
+\draw[darrow] (confidence) |- (hitl);
+
+% Review outputs
+\draw[arrow] (review) -- (masks);
+\draw[arrow] (review) -- (hitl);
+
+% Voice corrections
+\draw[darrow] (review) -- (corrections);
+\draw[darrow] (corrections) |- node[label, left, pos=0.25] {morph.\ ops} (review);
+
+% Labels for concurrent input
+\draw[decorate, decoration={brace, amplitude=5pt, raise=3pt}]
+    (voice.north west) -- (clicks.north east)
+    node[midway, above=8pt, font=\small\itshape] {Concurrent input (speak + click)};
+
+\end{tikzpicture}%
+}
+\caption{System architecture: the expert provides concurrent voice descriptions and spatial clicks. Whisper transcribes speech; the LLM intent parser (with keyword fallback) produces structured prompts that guide MicroSAM's mask filtering; SAM~2 propagates selected masks temporally. Voice corrections apply morphological operations (erode/dilate/shift) directly to the output mask without re-invoking MicroSAM. Dashed arrows indicate optional pathways.}
+\label{fig:architecture}
+\end{figure}

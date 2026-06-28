@@ -1,0 +1,13 @@
+{
+  "video_name": "EoT - 2023_SDEG_050923_LUL_B2A_14_41_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+  "frame_idx": 5,
+  "mode": "voice",
+  "clicks": [],
+  "transcription": "Clusters of Ecoli on the left.",
+  "extracted_prompts": [
+    "ecoli",
+    "cluster"
+  ],
+  "llm_action": "",
+  "timestamp": 1775432516.9835958
+}

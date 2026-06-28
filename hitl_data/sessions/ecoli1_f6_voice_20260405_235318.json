@@ -1,0 +1,11 @@
+{
+  "video_name": "ecoli1",
+  "frame_idx": 6,
+  "mode": "voice",
+  "clicks": [],
+  "transcription": "to E. Coli in the center.",
+  "extracted_prompts": [
+    "ecoli"
+  ],
+  "timestamp": 1775429598.002509
+}

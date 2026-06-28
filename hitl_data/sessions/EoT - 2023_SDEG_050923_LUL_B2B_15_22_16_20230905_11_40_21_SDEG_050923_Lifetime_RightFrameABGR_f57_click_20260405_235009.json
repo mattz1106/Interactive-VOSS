@@ -1,0 +1,28 @@
+{
+  "video_name": "EoT - 2023_SDEG_050923_LUL_B2B_15_22_16_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+  "frame_idx": 57,
+  "mode": "click",
+  "clicks": [
+    {
+      "x": 29,
+      "y": 15,
+      "label": 1,
+      "t": 1775429402.6692562
+    },
+    {
+      "x": 52,
+      "y": 14,
+      "label": 1,
+      "t": 1775429403.3338792
+    },
+    {
+      "x": 41,
+      "y": 8,
+      "label": 1,
+      "t": 1775429403.9501324
+    }
+  ],
+  "transcription": "",
+  "extracted_prompts": [],
+  "timestamp": 1775429409.413246
+}

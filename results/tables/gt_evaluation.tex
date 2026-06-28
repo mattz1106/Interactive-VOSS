@@ -1,0 +1,14 @@
+\begin{table}[htbp]
+  \centering
+  \caption{Segmentation quality against manually annotated ground truth. $\mathcal{J}$: region Jaccard, $\mathcal{F}$: boundary F-measure, $\mathcal{J\&F}$: mean of both. Bootstrap 95\% CIs in brackets.}
+  \label{tab:gt_evaluation}
+  \begin{tabular}{l r r r}
+    \toprule
+    \textbf{Condition} & $\mathcal{J}$ $\uparrow$ & $\mathcal{F}$ $\uparrow$ & $\mathcal{J\&F}$ $\uparrow$ \\
+    \midrule
+    Baseline (auto) & 0.129 & 0.149 & 0.139 [0.078, 0.208] \\
+    Voice-filtered & 0.000 & 0.000 & 0.129 --- \\
+    HITL point-prompted & 0.000 & 0.000 & 0.261 --- \\
+    \bottomrule
+  \end{tabular}
+\end{table}

@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+  \centering
+  \caption{Published results from the literature. These are reported numbers from original papers on \emph{their} benchmark datasets, not re-runs on our data. Our lifetime-fluorescence microscopy domain differs substantially from these benchmarks; the table provides context, not direct comparison.}
+  \label{tab:published_baselines}
+  \small
+  \begin{tabularx}{\textwidth}{l l l r X}
+    \toprule
+    \textbf{Method} & \textbf{Dataset} & \textbf{Metric} & \textbf{Score} & \textbf{Notes} \\
+    \midrule
+    SAM (ViT-B) zero-shot & LIVECell & mIoU & 0.467 & No domain adaptation \\
+    MicroSAM (vit\_b\_lm) auto & LIVECell & mIoU & 0.592 & Fine-tuned on 1.6M microscopy images \\
+    MicroSAM (vit\_b\_lm) point & LIVECell & mIoU & 0.718 & Single positive point prompt per instance \\
+    Cellpose (generalised) & LIVECell & AP@0.5 & 0.413 & Generalised model, no task-specific training \\
+    nnU-Net & LIVECell & mIoU & 0.682 & Requires training on target dataset \\
+    AVSBench (TPAVI) & AVSBench-S4 & J\&F & 0.728 & Audio-visual; co-occurring sound required \\
+    AVSegFormer & AVSBench-S4 & J\&F & 0.798 & Trained audio-visual segmenter \\
+    ReferFormer & Refer-YT-VOS & J\&F & 0.621 & Language-guided R-VOS \\
+    XMem & DAVIS 2017 & J\&F & 0.868 & Semi-supervised VOS; requires GT first-frame \\
+    SAM 2 (Hiera-T) & SA-V val & J\&F & 0.757 & 3-click interactive; natural-domain video \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

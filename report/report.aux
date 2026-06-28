@@ -1,0 +1,407 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{radford2023robust}
+\citation{archit2024segment}
+\citation{ravi2024sam2}
+\citation{allal2025smollm2}
+\citation{ronneberger2015u,stringer2021cellpose,isensee2021nnu}
+\citation{tajbakhsh2020embracing}
+\citation{radford2023robust}
+\citation{archit2024segment}
+\citation{ravi2024sam2}
+\@writefile{toc}{\contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.1}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\citation{ravi2024sam2}
+\citation{allal2025smollm2}
+\citation{berg2019ilastik}
+\citation{sofroniew2022napari}
+\citation{ma2024segment,zhang2023customized}
+\@writefile{toc}{\contentsline {section}{\numberline {1.1}Research Questions}{2}{section.1.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {1.2}Summary of Contributions}{2}{section.1.2}\protected@file@percent }
+\citation{benenson2019large}
+\citation{ronneberger2015u}
+\citation{stringer2021cellpose}
+\citation{isensee2021nnu}
+\citation{chen2018encoder}
+\citation{he2017mask}
+\citation{lin2014microsoft}
+\citation{deng2009imagenet}
+\citation{oh2019video}
+\citation{cheng2022xmem}
+\citation{cheng2024deva}
+\@writefile{toc}{\contentsline {chapter}{\numberline {2}Background and Related Work}{4}{chapter.2}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\@writefile{toc}{\contentsline {section}{\numberline {2.1}Medical Image and Video Segmentation}{4}{section.2.1}\protected@file@percent }
+\citation{sofiiuk2022reviving}
+\citation{rother2004grabcut}
+\citation{liu2023simpleclick}
+\citation{dosovitskiy2021image}
+\citation{benenson2019large}
+\citation{maninis2018deep}
+\citation{kirillov2023segment}
+\citation{lin2014microsoft}
+\citation{archit2024segment}
+\citation{edlund2021livecell}
+\citation{ma2024segment}
+\citation{ravi2024sam2}
+\citation{ryali2023hiera}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1.1}Interactive Segmentation}{5}{subsection.2.1.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2.2}Foundation Models for Segmentation}{5}{section.2.2}\protected@file@percent }
+\citation{wu2022language}
+\citation{botach2022end}
+\citation{seo2020urvos}
+\citation{zhang2024biomedclip}
+\citation{shtedritski2023does}
+\citation{zhou2022audio}
+\citation{gao2024avsegformer}
+\citation{zhou2022audio}
+\citation{settles2009active}
+\citation{tajbakhsh2020embracing}
+\citation{budd2021survey}
+\citation{keshavan2019combining}
+\@writefile{toc}{\contentsline {section}{\numberline {2.3}Language and Audio-Guided Segmentation}{6}{section.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2.4}Human-in-the-Loop Learning and Data Scarcity}{6}{section.2.4}\protected@file@percent }
+\citation{wang2020generalizing}
+\citation{brennan1995feeling,scherer2003vocal}
+\citation{berg2019ilastik}
+\citation{bankhead2017qupath}
+\citation{sofroniew2022napari}
+\citation{sofiiuk2022reviving}
+\citation{liu2023simpleclick}
+\citation{ma2024segment}
+\newlabel{sec:prosody-background}{{2.4}{7}{Human-in-the-Loop Learning and Data Scarcity}{section.2.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2.5}Interactive Microscopy Annotation Tools}{7}{section.2.5}\protected@file@percent }
+\newlabel{sec:interactive-tools}{{2.5}{7}{Interactive Microscopy Annotation Tools}{section.2.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2.6}Summary of Related Methods}{7}{section.2.6}\protected@file@percent }
+\newlabel{sec:related-work-summary}{{2.6}{7}{Summary of Related Methods}{section.2.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2.1}{\ignorespaces Comparison of related approaches across requirements relevant to data-scarce video segmentation. {\fontfamily  {pzd}\fontencoding  {U}\fontseries  {m}\fontshape  {n}\selectfont  \char 51}= supported, {\fontfamily  {pzd}\fontencoding  {U}\fontseries  {m}\fontshape  {n}\selectfont  \char 55}= not supported.}}{8}{table.caption.2}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{tab:related_work}{{2.1}{8}{Comparison of related approaches across requirements relevant to data-scarce video segmentation. \cmark = supported, \xmark = not supported}{table.caption.2}{}}
+\citation{archit2024segment}
+\citation{kirillov2023segment}
+\citation{stringer2021cellpose}
+\citation{ronneberger2015u}
+\citation{isensee2021nnu}
+\citation{ravi2024sam2}
+\citation{radford2023robust}
+\citation{baevski2020wav2vec}
+\citation{hsu2021hubert}
+\citation{ravanelli2021speechbrain}
+\@writefile{toc}{\contentsline {chapter}{\numberline {3}Design Decisions and Alternative Approaches}{9}{chapter.3}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\@writefile{toc}{\contentsline {section}{\numberline {3.1}Segmentation Backbone: MicroSAM vs.\ Alternatives}{9}{section.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1.1}Options Considered}{9}{subsection.3.1.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1.2}Decision: MicroSAM}{9}{subsection.3.1.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3.2}Audio Encoder: Whisper for Transcription and Temporal Annotation}{9}{section.3.2}\protected@file@percent }
+\citation{ravi2024sam2}
+\citation{cheng2022xmem}
+\citation{cheng2024deva}
+\citation{archit2024segment}
+\citation{ryali2023hiera}
+\citation{edlund2021livecell}
+\citation{radford2021learning}
+\citation{abid2019gradio}
+\@writefile{toc}{\contentsline {section}{\numberline {3.3}Temporal Propagation: SAM~2 vs.\ Alternatives}{10}{section.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.1}Why MicroSAM + SAM~2 Rather Than SAM~2 Alone?}{10}{subsection.3.3.1}\protected@file@percent }
+\newlabel{sec:microsam-sam2-justification}{{3.3.1}{10}{Why MicroSAM + SAM~2 Rather Than SAM~2 Alone?}{subsection.3.3.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3.4}Mask Scoring: Domain Heuristics vs.\ Learned Approaches}{10}{section.3.4}\protected@file@percent }
+\newlabel{sec:clip-removal}{{3.4}{10}{Mask Scoring: Domain Heuristics vs.\ Learned Approaches}{section.3.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3.5}User Interface}{10}{section.3.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3.6}Constraint-Driven Human-in-the-Loop Pointing Design}{11}{section.3.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3.7}Voice vs.\ Text: Why Voice is Required}{11}{section.3.7}\protected@file@percent }
+\newlabel{sec:voice-vs-text-design}{{3.7}{11}{Voice vs.\ Text: Why Voice is Required}{section.3.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.7.1}Supplementary: Voice Confidence Estimation}{11}{subsection.3.7.1}\protected@file@percent }
+\newlabel{sec:voice-confidence}{{3.7.1}{11}{Supplementary: Voice Confidence Estimation}{subsection.3.7.1}{}}
+\citation{radford2023robust}
+\@writefile{toc}{\contentsline {chapter}{\numberline {4}Methodology and Implementation}{12}{chapter.4}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\@writefile{toc}{\contentsline {section}{\numberline {4.1}System Overview}{12}{section.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4.2}Voice Transcription and Prompt Extraction}{12}{section.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.1}Whisper Speech-to-Text}{12}{subsection.4.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.2}Prompt Extraction}{12}{subsection.4.2.2}\protected@file@percent }
+\citation{allal2025smollm2}
+\citation{archit2024segment}
+\@writefile{toc}{\contentsline {paragraph}{Object classes.}{13}{section*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Spatial hints.}{13}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Descriptors.}{13}{section*.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.3}LLM-Based Intent Parsing}{13}{subsection.4.2.3}\protected@file@percent }
+\newlabel{sec:llm-intent-parser}{{4.2.3}{13}{LLM-Based Intent Parsing}{subsection.4.2.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.3}Automatic Segmentation with MicroSAM}{13}{section.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3.1}Design Rationale}{13}{subsection.4.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3.2}Keyword-Based Spatial Hints}{13}{subsection.4.3.2}\protected@file@percent }
+\citation{li2022blip}
+\citation{ravi2024sam2}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3.3}Voice-Guided Mask Filtering}{14}{subsection.4.3.3}\protected@file@percent }
+\newlabel{sec:voice-filter}{{4.3.3}{14}{Voice-Guided Mask Filtering}{subsection.4.3.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.4}AI Content Identification}{14}{section.4.4}\protected@file@percent }
+\newlabel{sec:blip-captioning}{{4.4}{14}{AI Content Identification}{section.4.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.5}Video Propagation with SAM 2}{14}{section.4.5}\protected@file@percent }
+\citation{paszke2019pytorch}
+\@writefile{toc}{\contentsline {section}{\numberline {4.6}Human-in-the-Loop (HITL) System}{15}{section.4.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6.1}Sample Management}{15}{subsection.4.6.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6.2}Interactive Correction}{15}{subsection.4.6.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6.3}Voice-Driven Mask Correction}{15}{subsection.4.6.3}\protected@file@percent }
+\newlabel{sec:voice-correction}{{4.6.3}{15}{Voice-Driven Mask Correction}{subsection.4.6.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6.4}Active Learning}{15}{subsection.4.6.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4.7}Implementation Details}{15}{section.4.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4.8}Manual Segmentation Mode}{15}{section.4.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4.9}Ground Truth Annotation}{16}{section.4.9}\protected@file@percent }
+\newlabel{sec:gt-annotation-method}{{4.9}{16}{Ground Truth Annotation}{section.4.9}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.10}Computational Requirements}{16}{section.4.10}\protected@file@percent }
+\citation{cil7322,cil7323}
+\@writefile{toc}{\contentsline {chapter}{\numberline {5}Experimental Methodology}{17}{chapter.5}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\@writefile{toc}{\contentsline {section}{\numberline {5.1}Dataset}{17}{section.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5.2}Segmentation Conditions}{17}{section.5.2}\protected@file@percent }
+\citation{pont2017davis}
+\@writefile{toc}{\contentsline {section}{\numberline {5.3}Evaluation Metrics}{18}{section.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3.1}Region Jaccard Index ($\mathcal  {J}$)}{18}{subsection.5.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3.2}Boundary F-Measure ($\mathcal  {F}$)}{18}{subsection.5.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3.3}$\mathcal  {J\&F}$ Score}{18}{subsection.5.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3.4}Temporal Consistency ($\overline  {\text  {TC}}$)}{18}{subsection.5.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5.4}Experiments}{18}{section.5.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4.1}Experiment 1: Segmentation Quality Against Ground Truth (RQ1)}{18}{subsection.5.4.1}\protected@file@percent }
+\newlabel{sec:exp1}{{5.4.1}{18}{Experiment 1: Segmentation Quality Against Ground Truth (RQ1)}{subsection.5.4.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5.1}{\ignorespaces Mapping between experiments and research questions.}}{19}{table.caption.6}\protected@file@percent }
+\newlabel{tab:experiment_rq_map}{{5.1}{19}{Mapping between experiments and research questions}{table.caption.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4.2}Experiment 2: Marginal Value of Voice (RQ2)}{19}{subsection.5.4.2}\protected@file@percent }
+\newlabel{sec:exp2}{{5.4.2}{19}{Experiment 2: Marginal Value of Voice (RQ2)}{subsection.5.4.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{2a --- Click-only vs.\ Click+Voice.}{19}{section*.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{2b --- Voice pipeline validation.}{19}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4.3}Experiment 3: Temporal Propagation Quality (RQ3)}{19}{subsection.5.4.3}\protected@file@percent }
+\newlabel{sec:exp3}{{5.4.3}{19}{Experiment 3: Temporal Propagation Quality (RQ3)}{subsection.5.4.3}{}}
+\citation{cil7322,cil7323}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4.4}Experiment 4: Voice Filtering Comparison (RQ2)}{20}{subsection.5.4.4}\protected@file@percent }
+\newlabel{sec:exp4}{{5.4.4}{20}{Experiment 4: Voice Filtering Comparison (RQ2)}{subsection.5.4.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4.5}Experiment 5: Cross-Domain Validation (RQ1)}{20}{subsection.5.4.5}\protected@file@percent }
+\newlabel{sec:exp5}{{5.4.5}{20}{Experiment 5: Cross-Domain Validation (RQ1)}{subsection.5.4.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4.6}Experiment 6: Prosodic Active-Learning Evaluation (RQ2)}{20}{subsection.5.4.6}\protected@file@percent }
+\newlabel{sec:exp6}{{5.4.6}{20}{Experiment 6: Prosodic Active-Learning Evaluation (RQ2)}{subsection.5.4.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4.7}Experiment 7: Interaction Efficiency Comparison (RQ2)}{20}{subsection.5.4.7}\protected@file@percent }
+\newlabel{sec:exp7}{{5.4.7}{20}{Experiment 7: Interaction Efficiency Comparison (RQ2)}{subsection.5.4.7}{}}
+\citation{perazzi2016benchmark}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4.8}Experiment 8: Contrast-Adaptive Routing (RQ1)}{21}{subsection.5.4.8}\protected@file@percent }
+\newlabel{sec:exp8}{{5.4.8}{21}{Experiment 8: Contrast-Adaptive Routing (RQ1)}{subsection.5.4.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4.9}Experiment 9: HITL Fine-Tuning Feedback Loop (RQ1)}{21}{subsection.5.4.9}\protected@file@percent }
+\newlabel{sec:exp9}{{5.4.9}{21}{Experiment 9: HITL Fine-Tuning Feedback Loop (RQ1)}{subsection.5.4.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4.10}Methodological Validation}{21}{subsection.5.4.10}\protected@file@percent }
+\newlabel{sec:methodology-validation}{{5.4.10}{21}{Methodological Validation}{subsection.5.4.10}{}}
+\@writefile{toc}{\contentsline {paragraph}{Intra-rater reliability.}{21}{section*.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Failure analysis.}{22}{section*.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Simulated vs.\ real evaluation.}{22}{section*.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Per-component timing.}{22}{section*.12}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {6}Results and Analysis}{23}{chapter.6}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\@writefile{toc}{\contentsline {section}{\numberline {6.1}Experiment 1: Segmentation Quality Against Ground Truth}{23}{section.6.1}\protected@file@percent }
+\newlabel{sec:results-exp1}{{6.1}{23}{Experiment 1: Segmentation Quality Against Ground Truth}{section.6.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.1}{\ignorespaces Segmentation quality against manually annotated ground truth. $\mathcal  {J}$: region Jaccard, $\mathcal  {F}$: boundary F-measure, $\mathcal  {J\&F}$: mean of both. Bootstrap 95\% CIs in brackets.}}{23}{table.caption.13}\protected@file@percent }
+\newlabel{tab:gt_evaluation}{{6.1}{23}{Segmentation quality against manually annotated ground truth. $\mathcal {J}$: region Jaccard, $\mathcal {F}$: boundary F-measure, $\mathcal {J\&F}$: mean of both. Bootstrap 95\% CIs in brackets}{table.caption.13}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6.1}{\ignorespaces $\mathcal  {J\&F}$ against ground truth across three conditions: automatic baseline (all masks, unfiltered), voice-filtered (auto + voice-guided mask selection), and HITL point-prompted. Error bars show bootstrap 95\% CI.}}{24}{figure.caption.14}\protected@file@percent }
+\newlabel{fig:gt_jf_comparison}{{6.1}{24}{$\mathcal {J\&F}$ against ground truth across three conditions: automatic baseline (all masks, unfiltered), voice-filtered (auto + voice-guided mask selection), and HITL point-prompted. Error bars show bootstrap 95\% CI}{figure.caption.14}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.2}{\ignorespaces HITL click-based correction evaluation (Experiment~1). ``All frames'' includes 3 auto-derived ground truth frames where $\mathcal  {J\!\&\!F}_\text  {auto} > 0.95$; ``Clean'' excludes these to prevent circular evaluation.}}{24}{table.caption.15}\protected@file@percent }
+\newlabel{tab:hitl_summary}{{6.2}{24}{HITL click-based correction evaluation (Experiment~1). ``All frames'' includes 3 auto-derived ground truth frames where $\mathcal {J\!\&\!F}_\text {auto} > 0.95$; ``Clean'' excludes these to prevent circular evaluation}{table.caption.15}{}}
+\@writefile{toc}{\contentsline {paragraph}{Empty-frame metric caveat.}{25}{section*.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1.1}\emph  {E.~coli} vs.\ Control Breakdown}{25}{subsection.6.1.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6.3}{\ignorespaces Segmentation performance on \emph  {E.~coli} vs.\ control (unstained) videos. The 11 \emph  {E.~coli} videos are from the primary lifetime-fluorescence dataset; the 2 external confocal \emph  {E.~coli} videos are excluded (reported separately in Table~\ref {tab:cross_domain}).}}{25}{table.caption.17}\protected@file@percent }
+\newlabel{tab:ecoli_vs_control}{{6.3}{25}{Segmentation performance on \emph {E.~coli} vs.\ control (unstained) videos. The 11 \emph {E.~coli} videos are from the primary lifetime-fluorescence dataset; the 2 external confocal \emph {E.~coli} videos are excluded (reported separately in Table~\ref {tab:cross_domain})}{table.caption.17}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6.2}{\ignorespaces IoU distribution for \emph  {E.~coli} vs.\ control videos.}}{25}{figure.caption.18}\protected@file@percent }
+\newlabel{fig:stained_vs_control}{{6.2}{25}{IoU distribution for \emph {E.~coli} vs.\ control videos}{figure.caption.18}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1.2}Statistical Significance}{25}{subsection.6.1.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1.3}Failure Analysis}{25}{subsection.6.1.3}\protected@file@percent }
+\newlabel{sec:failure-analysis}{{6.1.3}{25}{Failure Analysis}{subsection.6.1.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.4}{\ignorespaces Statistical analysis: bootstrap 95\% confidence intervals and hypothesis tests ($\alpha =0.05$).}}{26}{table.caption.19}\protected@file@percent }
+\newlabel{tab:statistical_tests}{{6.4}{26}{Statistical analysis: bootstrap 95\% confidence intervals and hypothesis tests ($\alpha =0.05$)}{table.caption.19}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6.3}{\ignorespaces Pearson correlation matrix between image features (brightness, contrast, edge density) and segmentation metrics.}}{26}{figure.caption.20}\protected@file@percent }
+\newlabel{fig:correlation_matrix}{{6.3}{26}{Pearson correlation matrix between image features (brightness, contrast, edge density) and segmentation metrics}{figure.caption.20}{}}
+\@writefile{toc}{\contentsline {paragraph}{Implications.}{27}{section*.21}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Correlation analysis.}{27}{section*.22}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1.4}Qualitative Comparison}{27}{subsection.6.1.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6.4}{\ignorespaces Success case (ecoli2, frame~20). Higher-contrast external data: expert clicks guide MicroSAM to accurate boundaries ($\mathcal  {J\&F} = 0.667$).}}{27}{figure.caption.23}\protected@file@percent }
+\newlabel{fig:qual_success}{{6.4}{27}{Success case (ecoli2, frame~20). Higher-contrast external data: expert clicks guide MicroSAM to accurate boundaries ($\mathcal {J\&F} = 0.667$)}{figure.caption.23}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.2}Experiment 2: Voice Contribution to Accuracy}{27}{section.6.2}\protected@file@percent }
+\newlabel{sec:results-exp2}{{6.2}{27}{Experiment 2: Voice Contribution to Accuracy}{section.6.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.1}Click-Only vs.\ Click+Voice}{27}{subsection.6.2.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6.5}{\ignorespaces Failure case (lifetime-fluorescence, EoT frame~1). A single expert click causes MicroSAM to flood-fill most of the frame due to near-zero contrast.}}{28}{figure.caption.24}\protected@file@percent }
+\newlabel{fig:qual_failure}{{6.5}{28}{Failure case (lifetime-fluorescence, EoT frame~1). A single expert click causes MicroSAM to flood-fill most of the frame due to near-zero contrast}{figure.caption.24}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.5}{\ignorespaces Voice-only and click-only HITL evaluated separately against ground truth. Voice and click sessions were collected independently; no concurrent sessions were recorded. ``Clean'' excludes auto-derived GT frames ($\mathcal  {J\!\&\!F}_\text  {auto} > 0.95$).}}{28}{table.caption.25}\protected@file@percent }
+\newlabel{tab:click_vs_voice}{{6.5}{28}{Voice-only and click-only HITL evaluated separately against ground truth. Voice and click sessions were collected independently; no concurrent sessions were recorded. ``Clean'' excludes auto-derived GT frames ($\mathcal {J\!\&\!F}_\text {auto} > 0.95$)}{table.caption.25}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.2}Voice Pipeline Validation}{29}{subsection.6.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.3}Voice Correction Evaluation}{29}{subsection.6.2.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6.6}{\ignorespaces Voice correction evaluation. Each correction command is applied to the automatic mask on all 83 GT frames. All correction types degrade mean $\mathcal  {J\!\&\!F}$; voice corrections are not effective on this data.}}{29}{table.caption.26}\protected@file@percent }
+\newlabel{tab:voice_correction_eval}{{6.6}{29}{Voice correction evaluation. Each correction command is applied to the automatic mask on all 83 GT frames. All correction types degrade mean $\mathcal {J\!\&\!F}$; voice corrections are not effective on this data}{table.caption.26}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.3}Experiment 3: Temporal Propagation}{29}{section.6.3}\protected@file@percent }
+\newlabel{sec:results-exp3}{{6.3}{29}{Experiment 3: Temporal Propagation}{section.6.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.4}Experiment 4: Voice Filtering Comparison}{29}{section.6.4}\protected@file@percent }
+\newlabel{sec:results-exp4}{{6.4}{29}{Experiment 4: Voice Filtering Comparison}{section.6.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.7}{\ignorespaces Temporal consistency ($\overline  {\text  {TC}}$) of mask propagation. Higher values indicate smoother segmentation across consecutive frames.}}{30}{table.caption.27}\protected@file@percent }
+\newlabel{tab:temporal_consistency}{{6.7}{30}{Temporal consistency ($\overline {\text {TC}}$) of mask propagation. Higher values indicate smoother segmentation across consecutive frames}{table.caption.27}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6.6}{\ignorespaces Cross-mode IoU per video, coloured by video type.}}{30}{figure.caption.28}\protected@file@percent }
+\newlabel{fig:iou_by_video}{{6.6}{30}{Cross-mode IoU per video, coloured by video type}{figure.caption.28}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.8}{\ignorespaces Component ablation study. Each condition is evaluated against model-free ground truth across all annotated frames.}}{31}{table.caption.29}\protected@file@percent }
+\newlabel{tab:ablation}{{6.8}{31}{Component ablation study. Each condition is evaluated against model-free ground truth across all annotated frames}{table.caption.29}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.5}Experiment 5: Cross-Domain Validation}{31}{section.6.5}\protected@file@percent }
+\newlabel{sec:results-exp5}{{6.5}{31}{Experiment 5: Cross-Domain Validation}{section.6.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.9}{\ignorespaces Cross-domain comparison: pipeline performance on external higher-contrast \emph  {E.~coli} data versus low-contrast lifetime-fluorescence data. LIVECell validation on 20 synthetic phase-contrast images included for reference.}}{31}{table.caption.30}\protected@file@percent }
+\newlabel{tab:cross_domain}{{6.9}{31}{Cross-domain comparison: pipeline performance on external higher-contrast \emph {E.~coli} data versus low-contrast lifetime-fluorescence data. LIVECell validation on 20 synthetic phase-contrast images included for reference}{table.caption.30}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.6}Experiment 6: Prosodic Active-Learning Evaluation}{31}{section.6.6}\protected@file@percent }
+\newlabel{sec:results-exp6}{{6.6}{31}{Experiment 6: Prosodic Active-Learning Evaluation}{section.6.6}{}}
+\citation{brennan1995feeling}
+\@writefile{lot}{\contentsline {table}{\numberline {6.10}{\ignorespaces Prosodic active-learning evaluation: text-based confidence proxy (computed from transcription specificity, hedging, and directness) vs.\ segmentation quality. Higher-confidence annotations correspond to higher-quality frames.}}{32}{table.caption.31}\protected@file@percent }
+\newlabel{tab:prosodic_al}{{6.10}{32}{Prosodic active-learning evaluation: text-based confidence proxy (computed from transcription specificity, hedging, and directness) vs.\ segmentation quality. Higher-confidence annotations correspond to higher-quality frames}{table.caption.31}{}}
+\@writefile{toc}{\contentsline {paragraph}{Power analysis and interpretation.}{32}{section*.32}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Limitations of the lexical proxy.}{32}{section*.33}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.7}Experiment 7: Interaction Efficiency}{32}{section.6.7}\protected@file@percent }
+\newlabel{sec:results-exp7}{{6.7}{32}{Experiment 7: Interaction Efficiency}{section.6.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.11}{\ignorespaces Interaction efficiency: self-timed voice vs.\ text annotation comparison. Voice achieves 11.2$\times $ speedup over text input (Mann-Whitney $U$, $p = 0.0040$).}}{32}{table.caption.34}\protected@file@percent }
+\newlabel{tab:interaction_efficiency}{{6.11}{32}{Interaction efficiency: self-timed voice vs.\ text annotation comparison. Voice achieves 11.2$\times $ speedup over text input (Mann-Whitney $U$, $p = 0.0040$)}{table.caption.34}{}}
+\citation{archit2024segment}
+\citation{zhuang2021comprehensive}
+\@writefile{toc}{\contentsline {section}{\numberline {6.8}Experiment 8: Contrast-Adaptive Routing}{33}{section.6.8}\protected@file@percent }
+\newlabel{sec:results-exp8}{{6.8}{33}{Experiment 8: Contrast-Adaptive Routing}{section.6.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.12}{\ignorespaces Contrast-adaptive routing: per-frame strategy selection based on image contrast. Oracle selects the best strategy per frame; threshold-based routing uses a single contrast cutoff.}}{33}{table.caption.35}\protected@file@percent }
+\newlabel{tab:contrast_routing}{{6.12}{33}{Contrast-adaptive routing: per-frame strategy selection based on image contrast. Oracle selects the best strategy per frame; threshold-based routing uses a single contrast cutoff}{table.caption.35}{}}
+\@writefile{toc}{\contentsline {paragraph}{Practical implications.}{33}{section*.36}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.9}Experiment 9: HITL Fine-Tuning Feedback Loop}{33}{section.6.9}\protected@file@percent }
+\newlabel{sec:results-exp9}{{6.9}{33}{Experiment 9: HITL Fine-Tuning Feedback Loop}{section.6.9}{}}
+\citation{zhang2023customized}
+\@writefile{lot}{\contentsline {table}{\numberline {6.13}{\ignorespaces Point-prompted IoU on 40 non-empty ground truth frames: pre-trained MicroSAM \texttt  {vit\_b\_lm} vs.\ fine-tuned on 67 HITL-corrected masks (25 epochs, early stopping patience 10, best checkpoint selected by validation metric). The GT mask centroid serves as the single foreground click prompt.}}{34}{table.caption.37}\protected@file@percent }
+\newlabel{tab:finetune}{{6.13}{34}{Point-prompted IoU on 40 non-empty ground truth frames: pre-trained MicroSAM \texttt {vit\_b\_lm} vs.\ fine-tuned on 67 HITL-corrected masks (25 epochs, early stopping patience 10, best checkpoint selected by validation metric). The GT mask centroid serves as the single foreground click prompt}{table.caption.37}{}}
+\@writefile{toc}{\contentsline {paragraph}{What a positive result would require.}{34}{section*.38}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.10}Methodological Validation}{34}{section.6.10}\protected@file@percent }
+\newlabel{sec:results-methodology}{{6.10}{34}{Methodological Validation}{section.6.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.10.1}Intra-Rater Reliability}{34}{subsection.6.10.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{HITL pipeline reliability.}{34}{section*.40}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Ground truth annotation reliability.}{34}{section*.41}\protected@file@percent }
+\citation{benenson2019large}
+\citation{zhang2024biomedclip}
+\@writefile{lot}{\contentsline {table}{\numberline {6.14}{\ignorespaces Intra-rater reliability: pairwise IoU agreement across 3 independent HITL segmentation runs on the same frames, capturing combined human click-placement and model segmentation variability.}}{35}{table.caption.39}\protected@file@percent }
+\newlabel{tab:intra_rater}{{6.14}{35}{Intra-rater reliability: pairwise IoU agreement across 3 independent HITL segmentation runs on the same frames, capturing combined human click-placement and model segmentation variability}{table.caption.39}{}}
+\@writefile{toc}{\contentsline {paragraph}{Impact on results.}{35}{section*.42}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.10.2}Per-Component Timing}{35}{subsection.6.10.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6.15}{\ignorespaces Per-component latency across all videos (mean $\pm $ std in seconds). Prompt extraction is averaged over 100 calls.}}{35}{table.caption.43}\protected@file@percent }
+\newlabel{tab:timing}{{6.15}{35}{Per-component latency across all videos (mean $\pm $ std in seconds). Prompt extraction is averaged over 100 calls}{table.caption.43}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.11}Discussion}{35}{section.6.11}\protected@file@percent }
+\newlabel{sec:discussion}{{6.11}{35}{Discussion}{section.6.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.11.1}Answering the Research Questions}{35}{subsection.6.11.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{RQ1: Does HITL guidance improve segmentation?}{35}{section*.45}\protected@file@percent }
+\citation{shtedritski2023does}
+\@writefile{lof}{\contentsline {figure}{\numberline {6.7}{\ignorespaces Per-component latency breakdown (mean $\pm $ std across all videos).}}{36}{figure.caption.44}\protected@file@percent }
+\newlabel{fig:timing}{{6.7}{36}{Per-component latency breakdown (mean $\pm $ std across all videos)}{figure.caption.44}{}}
+\@writefile{toc}{\contentsline {paragraph}{RQ2: Does voice add value?}{36}{section*.46}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{RQ3: Does temporal propagation maintain quality?}{36}{section*.47}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.11.2}Why Voice Does Not Improve Accuracy}{36}{subsection.6.11.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.11.3}Cross-Domain Validation}{36}{subsection.6.11.3}\protected@file@percent }
+\newlabel{sec:results-livecell}{{6.11.3}{36}{Cross-Domain Validation}{subsection.6.11.3}{}}
+\citation{archit2024segment}
+\citation{edlund2021livecell}
+\citation{kirillov2023segment}
+\citation{wu2022language}
+\citation{seo2020urvos}
+\citation{archit2024segment}
+\citation{dosovitskiy2021image}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.11.4}Comparison with Published Methods}{37}{subsection.6.11.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6.16}{\ignorespaces Published results from the literature. These are reported numbers from original papers on \emph  {their} benchmark datasets, not re-runs on our data. Our lifetime-fluorescence microscopy domain differs substantially from these benchmarks; the table provides context, not direct comparison.}}{37}{table.caption.48}\protected@file@percent }
+\newlabel{tab:published_baselines}{{6.16}{37}{Published results from the literature. These are reported numbers from original papers on \emph {their} benchmark datasets, not re-runs on our data. Our lifetime-fluorescence microscopy domain differs substantially from these benchmarks; the table provides context, not direct comparison}{table.caption.48}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.11.5}The Contrast Floor}{37}{subsection.6.11.5}\protected@file@percent }
+\newlabel{sec:contrast-floor}{{6.11.5}{37}{The Contrast Floor}{subsection.6.11.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.11.6}Qualitative Observations}{38}{subsection.6.11.6}\protected@file@percent }
+\citation{zhang2024biomedclip}
+\@writefile{toc}{\contentsline {chapter}{\numberline {7}Conclusion and Future Work}{39}{chapter.7}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\@writefile{toc}{\contentsline {section}{\numberline {7.1}Summary}{39}{section.7.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7.2}Limitations}{39}{section.7.2}\protected@file@percent }
+\newlabel{sec:limitations}{{7.2}{39}{Limitations}{section.7.2}{}}
+\citation{zhang2024biomedclip}
+\citation{ulman2017objective}
+\citation{bardes2024revisiting}
+\citation{sofroniew2022napari}
+\citation{berg2019ilastik}
+\bibstyle{plainnat}
+\bibdata{mybibfile}
+\@writefile{toc}{\contentsline {section}{\numberline {7.3}Future Work}{40}{section.7.3}\protected@file@percent }
+\newlabel{sec:future}{{7.3}{40}{Future Work}{section.7.3}{}}
+\bibcite{abid2019gradio}{{1}{2019}{{Abid et~al.}}{{Abid, Abdalla, Abid, Khan, Alfozan, and Zou}}}
+\bibcite{archit2024segment}{{2}{2024}{{Archit et~al.}}{{Archit, Pape, Beuttenm{\"u}ller, Meier, Steybe, Gollwitzer, Falk, Isensee, Maier-Hein, and Kainm{\"u}ller}}}
+\bibcite{baevski2020wav2vec}{{3}{2020}{{Baevski et~al.}}{{Baevski, Zhou, Mohamed, and Auli}}}
+\bibcite{bankhead2017qupath}{{4}{2017}{{Bankhead et~al.}}{{Bankhead, Loughrey, Fern{\'a}ndez, Dombrowski, McArt, Dunne, McQuaid, Gray, Murray, Coleman, et~al.}}}
+\bibcite{bardes2024revisiting}{{5}{2024}{{Bardes et~al.}}{{Bardes, Garrido, Ponce, Chen, Rabbat, LeCun, Assran, and Ballas}}}
+\bibcite{allal2025smollm2}{{6}{2025}{{Ben~Allal et~al.}}{{Ben~Allal, Lozhkov, Penedo, Wolf, and von Werra}}}
+\bibcite{benenson2019large}{{7}{2019}{{Benenson et~al.}}{{Benenson, Popov, and Ferrari}}}
+\bibcite{berg2019ilastik}{{8}{2019}{{Berg et~al.}}{{Berg, Kutra, Kroeger, Straehle, Kausler, Haubold, Schiegg, Ales, Beier, Rudy, et~al.}}}
+\bibcite{botach2022end}{{9}{2022}{{Botach et~al.}}{{Botach, Zheltonozhskii, and Baskin}}}
+\bibcite{brennan1995feeling}{{10}{1995}{{Brennan and Williams}}{{}}}
+\@writefile{toc}{\contentsline {chapter}{Bibliography}{41}{chapter*.49}\protected@file@percent }
+\bibcite{budd2021survey}{{11}{2021}{{Budd et~al.}}{{Budd, Robinson, and Kainz}}}
+\bibcite{chen2018encoder}{{12}{2018}{{Chen et~al.}}{{Chen, Zhu, Papandreou, Schroff, and Adam}}}
+\bibcite{cheng2022xmem}{{13}{2022}{{Cheng and Schwing}}{{}}}
+\bibcite{cheng2024deva}{{14}{2024}{{Cheng et~al.}}{{Cheng, Oh, Price, Schwing, and Lee}}}
+\bibcite{cil7322}{{15}{2008{a}}{{Clarke and Silverman}}{{}}}
+\bibcite{cil7323}{{16}{2008{b}}{{Clarke and Silverman}}{{}}}
+\bibcite{deng2009imagenet}{{17}{2009}{{Deng et~al.}}{{Deng, Dong, Socher, Li, Li, and Fei-Fei}}}
+\bibcite{dosovitskiy2021image}{{18}{2021}{{Dosovitskiy et~al.}}{{Dosovitskiy, Beyer, Kolesnikov, Weissenborn, Zhai, Unterthiner, Dehghani, Minderer, Heigold, Gelly, et~al.}}}
+\bibcite{edlund2021livecell}{{19}{2021}{{Edlund et~al.}}{{Edlund, Jackson, Khalid, Beez, Leung, Bai, Molino, Azam, et~al.}}}
+\bibcite{gao2024avsegformer}{{20}{2024}{{Gao et~al.}}{{Gao, Chen, Chen, Wang, and Lu}}}
+\bibcite{he2017mask}{{21}{2017}{{He et~al.}}{{He, Gkioxari, Doll{\'a}r, and Girshick}}}
+\bibcite{hsu2021hubert}{{22}{2021}{{Hsu et~al.}}{{Hsu, Bolte, Tsai, Lakhotia, Salakhutdinov, and Mohamed}}}
+\bibcite{isensee2021nnu}{{23}{2021}{{Isensee et~al.}}{{Isensee, Jaeger, Kohl, Petersen, and Maier-Hein}}}
+\bibcite{keshavan2019combining}{{24}{2019}{{Keshavan et~al.}}{{Keshavan, Yeatman, and Rokem}}}
+\bibcite{kirillov2023segment}{{25}{2023}{{Kirillov et~al.}}{{Kirillov, Mintun, Ravi, Mao, Rolland, Gustafson, Xiao, Whitehead, Berg, Lo, et~al.}}}
+\bibcite{li2022blip}{{26}{2022}{{Li et~al.}}{{Li, Li, Xiong, and Hoi}}}
+\bibcite{lin2014microsoft}{{27}{2014}{{Lin et~al.}}{{Lin, Maire, Belongie, Hays, Perona, Ramanan, Doll{\'a}r, and Zitnick}}}
+\bibcite{liu2023simpleclick}{{28}{2023}{{Liu et~al.}}{{Liu, Xu, Bertasius, and Niethammer}}}
+\bibcite{ma2024segment}{{29}{2024}{{Ma et~al.}}{{Ma, He, Li, Han, You, and Wang}}}
+\bibcite{maninis2018deep}{{30}{2018}{{Maninis et~al.}}{{Maninis, Caelles, Pont-Tuset, and Van~Gool}}}
+\bibcite{oh2019video}{{31}{2019}{{Oh et~al.}}{{Oh, Lee, Xu, and Kim}}}
+\bibcite{paszke2019pytorch}{{32}{2019}{{Paszke et~al.}}{{Paszke, Gross, Massa, Lerer, Bradbury, Chanan, Killeen, Lin, Gimelshein, Antiga, et~al.}}}
+\bibcite{perazzi2016benchmark}{{33}{2016}{{Perazzi et~al.}}{{Perazzi, Pont-Tuset, McWilliams, Van~Gool, Gross, and Sorkine-Hornung}}}
+\bibcite{pont2017davis}{{34}{2017}{{Pont-Tuset et~al.}}{{Pont-Tuset, Perazzi, Caelles, Arbel{\'a}ez, Sorkine-Hornung, and Van~Gool}}}
+\bibcite{radford2021learning}{{35}{2021}{{Radford et~al.}}{{Radford, Kim, Hallacy, Ramesh, Goh, Agarwal, Sastry, Askell, Mishkin, Clark, et~al.}}}
+\bibcite{radford2023robust}{{36}{2023}{{Radford et~al.}}{{Radford, Kim, Xu, Brockman, McLeavey, and Sutskever}}}
+\bibcite{ravanelli2021speechbrain}{{37}{2021}{{Ravanelli et~al.}}{{Ravanelli, Parcollet, Plantinga, Rouhe, Cornell, Lugosch, Subakan, Dawalatabad, Heba, Zhong, et~al.}}}
+\bibcite{ravi2024sam2}{{38}{2024}{{Ravi et~al.}}{{Ravi, Gabeur, Hu, Hu, Ryali, Ma, Khedr, R{\"a}dle, Rolland, Gustafson, et~al.}}}
+\bibcite{ronneberger2015u}{{39}{2015}{{Ronneberger et~al.}}{{Ronneberger, Fischer, and Brox}}}
+\bibcite{rother2004grabcut}{{40}{2004}{{Rother et~al.}}{{Rother, Kolmogorov, and Blake}}}
+\bibcite{ryali2023hiera}{{41}{2023}{{Ryali et~al.}}{{Ryali, Hu, Bolya, Wei, Fan, Huang, Agber, Chandra, and Feichtenhofer}}}
+\bibcite{scherer2003vocal}{{42}{2003}{{Scherer}}{{}}}
+\bibcite{seo2020urvos}{{43}{2020}{{Seo et~al.}}{{Seo, Lee, and Han}}}
+\bibcite{settles2009active}{{44}{2009}{{Settles}}{{}}}
+\bibcite{shtedritski2023does}{{45}{2023}{{Shtedritski et~al.}}{{Shtedritski, Rupprecht, and Vedaldi}}}
+\bibcite{sofiiuk2022reviving}{{46}{2022}{{Sofiiuk et~al.}}{{Sofiiuk, Petrov, and Konushin}}}
+\bibcite{sofroniew2022napari}{{47}{2022}{{Sofroniew et~al.}}{{Sofroniew, Lambert, Evans, Nunez-Iglesias, Bokota, Winston, Pe{\~{n}}a-Castellanos, Tokarski, Boessman, Bragantini, et~al.}}}
+\bibcite{stringer2021cellpose}{{48}{2021}{{Stringer et~al.}}{{Stringer, Wang, Michaelos, and Pachitariu}}}
+\bibcite{tajbakhsh2020embracing}{{49}{2020}{{Tajbakhsh et~al.}}{{Tajbakhsh, Jeyaseelan, Li, Chiang, Wu, and Ding}}}
+\bibcite{ulman2017objective}{{50}{2017}{{Ulman et~al.}}{{Ulman, Ma{\v {s}}ka, Magnusson, Ronneberger, Haubold, Harder, Benesch, Str{\"a}hle, Jald{\'e}n, Hero, et~al.}}}
+\bibcite{wang2020generalizing}{{51}{2020}{{Wang et~al.}}{{Wang, Yao, Kwok, and Ni}}}
+\bibcite{wu2022language}{{52}{2022}{{Wu et~al.}}{{Wu, Jiang, Sun, Yuan, and Luo}}}
+\bibcite{zhang2023customized}{{53}{2023}{{Zhang and Liu}}{{}}}
+\bibcite{zhang2024biomedclip}{{54}{2024}{{Zhang et~al.}}{{Zhang, Xu, Usuyama, Xu, Bagga, Tinn, Preston, Rao, Wei, Valluri, et~al.}}}
+\bibcite{zhou2022audio}{{55}{2022}{{Zhou et~al.}}{{Zhou, Wang, Zhang, Sun, Zhang, Birchfield, Guo, Kong, Wang, and Zhong}}}
+\bibcite{zhuang2021comprehensive}{{56}{2021}{{Zhuang et~al.}}{{Zhuang, Qi, Duan, Xi, Zhu, Zhu, Xiong, and He}}}
+\@writefile{toc}{\contentsline {chapter}{\numberline {A}System Requirements and Installation}{46}{appendix.A}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\@writefile{toc}{\contentsline {section}{\numberline {A.1}Prerequisites}{46}{section.A.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {A.2}Setup Instructions}{46}{section.A.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {B}System Architecture Diagram}{47}{appendix.B}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\@writefile{lof}{\contentsline {figure}{\numberline {B.1}{\ignorespaces System architecture: the expert provides concurrent voice descriptions and spatial clicks. Whisper transcribes speech; the LLM intent parser (with keyword fallback) produces structured prompts that guide MicroSAM's mask filtering; SAM~2 propagates selected masks temporally. Voice corrections apply morphological operations (erode/dilate/shift) directly to the output mask without re-invoking MicroSAM. Dashed arrows indicate optional pathways.}}{48}{figure.caption.50}\protected@file@percent }
+\newlabel{fig:architecture}{{B.1}{48}{System architecture: the expert provides concurrent voice descriptions and spatial clicks. Whisper transcribes speech; the LLM intent parser (with keyword fallback) produces structured prompts that guide MicroSAM's mask filtering; SAM~2 propagates selected masks temporally. Voice corrections apply morphological operations (erode/dilate/shift) directly to the output mask without re-invoking MicroSAM. Dashed arrows indicate optional pathways}{figure.caption.50}{}}
+\@writefile{toc}{\contentsline {chapter}{\numberline {C}Representative Sample Frames}{49}{appendix.C}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\newlabel{app:sample-frames}{{C}{49}{Representative Sample Frames}{appendix.C}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {C.1}{\ignorespaces Representative frame from an \emph  {E.~coli} video. Bacteria appear as faint bright regions against a noisy dark background. The low contrast explains why automatic segmentation produces near-zero quality without human spatial guidance.}}{50}{figure.caption.51}\protected@file@percent }
+\newlabel{fig:sample-stained}{{C.1}{50}{Representative frame from an \emph {E.~coli} video. Bacteria appear as faint bright regions against a noisy dark background. The low contrast explains why automatic segmentation produces near-zero quality without human spatial guidance}{figure.caption.51}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {C.2}{\ignorespaces Representative frame from an unstained control video. No fluorescent signal is present; any detected masks are false positives (staining artefacts, debris, or noise).}}{51}{figure.caption.52}\protected@file@percent }
+\newlabel{fig:sample-control}{{C.2}{51}{Representative frame from an unstained control video. No fluorescent signal is present; any detected masks are false positives (staining artefacts, debris, or noise)}{figure.caption.52}{}}
+\gdef \@abspage@last{58}

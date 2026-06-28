@@ -1,0 +1,16 @@
+{
+  "video_name": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR",
+  "frame_idx": 99,
+  "mode": "click",
+  "clicks": [
+    {
+      "x": 73,
+      "y": 68,
+      "label": 1,
+      "t": 1775428122.300072
+    }
+  ],
+  "transcription": "",
+  "extracted_prompts": [],
+  "timestamp": 1775428127.081841
+}

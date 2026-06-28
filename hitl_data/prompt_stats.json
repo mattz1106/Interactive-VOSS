@@ -1,0 +1,27 @@
+{
+  "ecoli": {
+    "count": 31,
+    "total_detections": 54,
+    "total_masks": 54
+  },
+  "bacteria": {
+    "count": 10,
+    "total_detections": 27,
+    "total_masks": 27
+  },
+  "cluster": {
+    "count": 7,
+    "total_detections": 19,
+    "total_masks": 19
+  },
+  "ikolai": {
+    "count": 1,
+    "total_detections": 3,
+    "total_masks": 3
+  },
+  "cell": {
+    "count": 3,
+    "total_detections": 7,
+    "total_masks": 7
+  }
+}

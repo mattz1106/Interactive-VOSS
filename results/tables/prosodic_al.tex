@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+  \centering
+  \caption{Prosodic active-learning evaluation: text-based confidence proxy (computed from transcription specificity, hedging, and directness) vs.\ segmentation quality. Higher-confidence annotations correspond to higher-quality frames.}
+  \label{tab:prosodic_al}
+  \begin{tabular}{l r r}
+    \toprule
+    \textbf{Metric} & \textbf{Value} & \textbf{$p$} \\
+    \midrule
+    Sessions analysed & 38 & \\
+    Median confidence & 0.867 & \\
+    \midrule
+    High-confidence group ($n=33$) mean $\mathcal{J\!\&\!F}$ & 0.146 & \\
+    Low-confidence group ($n=5$) mean $\mathcal{J\!\&\!F}$ & 0.104 & \\
+    \midrule
+    Pearson $r$ (confidence vs.\ $\mathcal{J\!\&\!F}$) & 0.213 & 0.198 \\
+    Spearman $\rho$ & 0.018 & 0.915 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

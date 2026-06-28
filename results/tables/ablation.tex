@@ -1,0 +1,14 @@
+\begin{table}[htbp]
+  \centering
+  \caption{Component ablation study. Each condition is evaluated against model-free ground truth across all annotated frames.}
+  \label{tab:ablation}
+  \begin{tabular}{l r r r}
+    \toprule
+    Configuration & Frames & $\mathcal{J\!\&\!F}$ Mean & Std \\
+    \midrule
+    Full Auto Pipeline & 83 & 0.127 & 0.275 \\
+    Without MicroSAM (SAM~2 only) & 83 & 0.187 & 0.242 \\
+    Auto + Voice Filtering & 83 & 0.113 & 0.266 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

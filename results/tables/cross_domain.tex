@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+  \centering
+  \caption{Cross-domain comparison: pipeline performance on external higher-contrast \emph{E.~coli} data versus low-contrast lifetime-fluorescence data. LIVECell validation on 20 synthetic phase-contrast images included for reference.}
+  \label{tab:cross_domain}
+  \begin{tabular}{l r r r}
+    \toprule
+    \textbf{Domain} & \textbf{$n$} & \textbf{Condition} & \textbf{$\mathcal{J\!\&\!F}$} \\
+    \midrule
+    External \emph{E.~coli} & 10 & Auto baseline & 0.590 \\
+    & 3 & HITL click (best) & 0.667 \\
+    & 3 & Voice-filtered & 0.748 \\
+    \midrule
+    Lifetime-fluorescence & 73 & Auto baseline & 0.077 \\
+    & 32 & HITL click (mean) & 0.243 \\
+    & 35 & Voice-filtered & 0.076 \\
+    \midrule
+    LIVECell (phase-contrast) & 20 & Auto baseline & 0.961 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

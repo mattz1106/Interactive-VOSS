@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+  \centering
+  \caption{Contrast-adaptive routing: per-frame strategy selection based on image contrast. Oracle selects the best strategy per frame; threshold-based routing uses a single contrast cutoff.}
+  \label{tab:contrast_routing}
+  \begin{tabular}{l r r}
+    \toprule
+    \textbf{Strategy} & \textbf{Mean $\mathcal{J\!\&\!F}$} & \textbf{$\Delta$ vs.\ auto} \\
+    \midrule
+    All automatic & 0.151 & --- \\
+    All HITL (best click) & 0.261 & +0.110 \\
+    Contrast threshold ($t = 17$) & 0.272 & +0.121 \\
+    Oracle (per-frame best) & 0.363 & +0.212 \\
+    \midrule
+    \multicolumn{3}{l}{Pearson $r$(contrast, $\Delta$) = -0.037 ($p = 0.832$); $n = 35$ frames; HITL wins on 18/35} \\
+    \bottomrule
+  \end{tabular}
+\end{table}

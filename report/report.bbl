@@ -1,0 +1,425 @@
+\begin{thebibliography}{56}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Abid et~al.(2019)Abid, Abdalla, Abid, Khan, Alfozan, and
+  Zou]{abid2019gradio}
+Abubakar Abid, Ali Abdalla, Ali Abid, Dawood Khan, Abdulrahman Alfozan, and
+  James Zou.
+\newblock Gradio: Hassle-free sharing and testing of {ML} models in the wild.
+\newblock In \emph{ICML Workshop on Human in the Loop Learning}, 2019.
+
+\bibitem[Archit et~al.(2024)Archit, Pape, Beuttenm{\"u}ller, Meier, Steybe,
+  Gollwitzer, Falk, Isensee, Maier-Hein, and Kainm{\"u}ller]{archit2024segment}
+Anwai Archit, Constantin Pape, Luca Beuttenm{\"u}ller, Martin Meier, Deborah
+  Steybe, Benjamin Gollwitzer, Thorsten Falk, Fabian Isensee, Klaus~H
+  Maier-Hein, and Dagmar Kainm{\"u}ller.
+\newblock Segment anything for microscopy.
+\newblock \emph{Nature Methods}, 21:\penalty0 1103--1113, 2024.
+
+\bibitem[Baevski et~al.(2020)Baevski, Zhou, Mohamed, and
+  Auli]{baevski2020wav2vec}
+Alexei Baevski, Yuhao Zhou, Abdelrahman Mohamed, and Michael Auli.
+\newblock wav2vec 2.0: A framework for self-supervised learning of speech
+  representations.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~33, pages 12449--12460, 2020.
+
+\bibitem[Bankhead et~al.(2017)Bankhead, Loughrey, Fern{\'a}ndez, Dombrowski,
+  McArt, Dunne, McQuaid, Gray, Murray, Coleman, et~al.]{bankhead2017qupath}
+Peter Bankhead, Maurice~B Loughrey, Jos{\'e}~A Fern{\'a}ndez, Yvonne
+  Dombrowski, Darragh~G McArt, Philip~D Dunne, Stephen McQuaid, Ronan~T Gray,
+  Liam~J Murray, Helen~G Coleman, et~al.
+\newblock {QuPath}: Open source software for digital pathology image analysis.
+\newblock \emph{Scientific Reports}, 7\penalty0 (1):\penalty0 16878, 2017.
+
+\bibitem[Bardes et~al.(2024)Bardes, Garrido, Ponce, Chen, Rabbat, LeCun,
+  Assran, and Ballas]{bardes2024revisiting}
+Adrien Bardes, Quentin Garrido, Jean Ponce, Xinlei Chen, Michael Rabbat, Yann
+  LeCun, Mahmoud Assran, and Nicolas Ballas.
+\newblock {V-JEPA} 2: Self-supervised video models enable understanding,
+  generation, and planning.
+\newblock \emph{arXiv preprint arXiv:2412.04860}, 2024.
+
+\bibitem[Ben~Allal et~al.(2025)Ben~Allal, Lozhkov, Penedo, Wolf, and von
+  Werra]{allal2025smollm2}
+Loubna Ben~Allal, Anton Lozhkov, Guilherme Penedo, Thomas Wolf, and Leandro von
+  Werra.
+\newblock Smollm2 -- with great data, comes great performance.
+\newblock \emph{arXiv preprint arXiv:2502.02737}, 2025.
+
+\bibitem[Benenson et~al.(2019)Benenson, Popov, and Ferrari]{benenson2019large}
+Rodrigo Benenson, Stefan Popov, and Vittorio Ferrari.
+\newblock Large-scale interactive object segmentation with human annotators.
+\newblock \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition}, pages 11700--11709, 2019.
+
+\bibitem[Berg et~al.(2019)Berg, Kutra, Kroeger, Straehle, Kausler, Haubold,
+  Schiegg, Ales, Beier, Rudy, et~al.]{berg2019ilastik}
+Stuart Berg, Dominik Kutra, Tobias Kroeger, Christoph~N Straehle, Bernhard~X
+  Kausler, Carsten Haubold, Martin Schiegg, Janez Ales, Thorsten Beier, Markus
+  Rudy, et~al.
+\newblock ilastik: interactive machine learning for (bio)image analysis.
+\newblock \emph{Nature Methods}, 16\penalty0 (12):\penalty0 1226--1232, 2019.
+
+\bibitem[Botach et~al.(2022)Botach, Zheltonozhskii, and Baskin]{botach2022end}
+Adam Botach, Evgenii Zheltonozhskii, and Chaim Baskin.
+\newblock End-to-end referring video object segmentation with multimodal
+  transformers.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition}, pages 4985--4995, 2022.
+
+\bibitem[Brennan and Williams(1995)]{brennan1995feeling}
+Susan~E Brennan and Maurice Williams.
+\newblock Feeling of another's knowing: Prosody and filled pauses as cues to
+  listeners about the metacognitive states of speakers.
+\newblock \emph{Journal of Memory and Language}, 34\penalty0 (3):\penalty0
+  383--398, 1995.
+
+\bibitem[Budd et~al.(2021)Budd, Robinson, and Kainz]{budd2021survey}
+Samuel Budd, Emma~C Robinson, and Bernhard Kainz.
+\newblock A survey on active learning and human-in-the-loop machine learning
+  for medical image analysis.
+\newblock \emph{Medical Image Analysis}, 71:\penalty0 102062, 2021.
+
+\bibitem[Chen et~al.(2018)Chen, Zhu, Papandreou, Schroff, and
+  Adam]{chen2018encoder}
+Liang-Chieh Chen, Yukun Zhu, George Papandreou, Florian Schroff, and Hartmut
+  Adam.
+\newblock Encoder-decoder with atrous separable convolution for semantic image
+  segmentation.
+\newblock In \emph{European Conference on Computer Vision}, pages 801--818.
+  Springer, 2018.
+
+\bibitem[Cheng and Schwing(2022)]{cheng2022xmem}
+Ho~Kei Cheng and Alexander~G Schwing.
+\newblock {XMem}: Long-term video object segmentation with an atkinson-shiffrin
+  memory model.
+\newblock In \emph{European Conference on Computer Vision}, pages 640--658.
+  Springer, 2022.
+
+\bibitem[Cheng et~al.(2024)Cheng, Oh, Price, Schwing, and Lee]{cheng2024deva}
+Ho~Kei Cheng, Seoung~Wug Oh, Brian Price, Alexander~G Schwing, and Joon-Young
+  Lee.
+\newblock Tracking anything with decoupled video segmentation.
+\newblock In \emph{Proceedings of the IEEE/CVF International Conference on
+  Computer Vision}, pages 1316--1326, 2024.
+
+\bibitem[Clarke and Silverman(2008{\natexlab{a}})]{cil7322}
+Margaret Clarke and Philip Silverman.
+\newblock {CIL}:7322, {F}-pilus retraction in \textit{{E}.~coli}.
+\newblock Cell Image Library, 2008{\natexlab{a}}.
+\newblock URL \url{https://www.cellimagelibrary.org/images/7322}.
+\newblock PMID:19004777.
+
+\bibitem[Clarke and Silverman(2008{\natexlab{b}})]{cil7323}
+Margaret Clarke and Philip Silverman.
+\newblock {CIL}:7323, {F}-pilus retraction in \textit{{E}.~coli}.
+\newblock Cell Image Library, 2008{\natexlab{b}}.
+\newblock URL \url{https://www.cellimagelibrary.org/images/7323}.
+\newblock PMID:19004777.
+
+\bibitem[Deng et~al.(2009)Deng, Dong, Socher, Li, Li, and
+  Fei-Fei]{deng2009imagenet}
+Jia Deng, Wei Dong, Richard Socher, Li-Jia Li, Kai Li, and Li~Fei-Fei.
+\newblock {ImageNet}: A large-scale hierarchical image database.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition}, pages 248--255, 2009.
+
+\bibitem[Dosovitskiy et~al.(2021)Dosovitskiy, Beyer, Kolesnikov, Weissenborn,
+  Zhai, Unterthiner, Dehghani, Minderer, Heigold, Gelly,
+  et~al.]{dosovitskiy2021image}
+Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn,
+  Xiaohua Zhai, Thomas Unterthiner, Mostafa Dehghani, Matthias Minderer, Georg
+  Heigold, Sylvain Gelly, et~al.
+\newblock An image is worth 16x16 words: Transformers for image recognition at
+  scale.
+\newblock In \emph{International Conference on Learning Representations}, 2021.
+
+\bibitem[Edlund et~al.(2021)Edlund, Jackson, Khalid, Beez, Leung, Bai, Molino,
+  Azam, et~al.]{edlund2021livecell}
+Christoffer Edlund, Timothy~R Jackson, Nabeel Khalid, Nicola Beez, Nelson
+  Leung, Jianxu Bai, Andrea Molino, Asif Azam, et~al.
+\newblock {LIVECell}---a large-scale dataset for label-free live cell
+  segmentation.
+\newblock \emph{Nature Methods}, 18\penalty0 (9):\penalty0 1038--1045, 2021.
+
+\bibitem[Gao et~al.(2024)Gao, Chen, Chen, Wang, and Lu]{gao2024avsegformer}
+Shengyi Gao, Zhe Chen, Guo Chen, Wenhai Wang, and Tong Lu.
+\newblock {AVSegFormer}: Audio-visual segmentation with transformer.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence}, volume~38, pages 1708--1716, 2024.
+
+\bibitem[He et~al.(2017)He, Gkioxari, Doll{\'a}r, and Girshick]{he2017mask}
+Kaiming He, Georgia Gkioxari, Piotr Doll{\'a}r, and Ross Girshick.
+\newblock Mask {R-CNN}.
+\newblock In \emph{Proceedings of the IEEE International Conference on Computer
+  Vision}, pages 2961--2969, 2017.
+
+\bibitem[Hsu et~al.(2021)Hsu, Bolte, Tsai, Lakhotia, Salakhutdinov, and
+  Mohamed]{hsu2021hubert}
+Wei-Ning Hsu, Benjamin Bolte, Yao-Hung~Hubert Tsai, Kushal Lakhotia, Ruslan
+  Salakhutdinov, and Abdelrahman Mohamed.
+\newblock {HuBERT}: Self-supervised speech representation learning by masked
+  prediction of hidden units.
+\newblock \emph{IEEE/ACM Transactions on Audio, Speech, and Language
+  Processing}, 29:\penalty0 3451--3460, 2021.
+
+\bibitem[Isensee et~al.(2021)Isensee, Jaeger, Kohl, Petersen, and
+  Maier-Hein]{isensee2021nnu}
+Fabian Isensee, Paul~F Jaeger, Simon~AA Kohl, Jens Petersen, and Klaus~H
+  Maier-Hein.
+\newblock {nnU-Net}: a self-configuring method for deep learning-based
+  biomedical image segmentation.
+\newblock \emph{Nature Methods}, 18\penalty0 (2):\penalty0 203--211, 2021.
+
+\bibitem[Keshavan et~al.(2019)Keshavan, Yeatman, and
+  Rokem]{keshavan2019combining}
+Anisha Keshavan, Jason~D Yeatman, and Ariel Rokem.
+\newblock Combining citizen science and deep learning to amplify expertise in
+  neuroimaging.
+\newblock In \emph{Frontiers in Neuroinformatics}, volume~13, page~29.
+  Frontiers, 2019.
+
+\bibitem[Kirillov et~al.(2023)Kirillov, Mintun, Ravi, Mao, Rolland, Gustafson,
+  Xiao, Whitehead, Berg, Lo, et~al.]{kirillov2023segment}
+Alexander Kirillov, Eric Mintun, Nikhila Ravi, Hanzi Mao, Chloe Rolland, Laura
+  Gustafson, Tete Xiao, Spencer Whitehead, Alexander~C Berg, Wan-Yen Lo, et~al.
+\newblock Segment anything.
+\newblock \emph{arXiv preprint arXiv:2304.02643}, 2023.
+
+\bibitem[Li et~al.(2022)Li, Li, Xiong, and Hoi]{li2022blip}
+Junnan Li, Dongxu Li, Caiming Xiong, and Steven Hoi.
+\newblock {BLIP}: Bootstrapping language-image pre-training for unified
+  vision-language understanding and generation.
+\newblock In \emph{International Conference on Machine Learning}, pages
+  12888--12900. PMLR, 2022.
+
+\bibitem[Lin et~al.(2014)Lin, Maire, Belongie, Hays, Perona, Ramanan,
+  Doll{\'a}r, and Zitnick]{lin2014microsoft}
+Tsung-Yi Lin, Michael Maire, Serge Belongie, James Hays, Pietro Perona, Deva
+  Ramanan, Piotr Doll{\'a}r, and C~Lawrence Zitnick.
+\newblock {Microsoft COCO}: Common objects in context.
+\newblock In \emph{European Conference on Computer Vision}, pages 740--755.
+  Springer, 2014.
+
+\bibitem[Liu et~al.(2023)Liu, Xu, Bertasius, and
+  Niethammer]{liu2023simpleclick}
+Qin Liu, Zhenlin Xu, Gedas Bertasius, and Marc Niethammer.
+\newblock {SimpleClick}: Interactive image segmentation with simple vision
+  transformers.
+\newblock In \emph{Proceedings of the IEEE/CVF International Conference on
+  Computer Vision}, pages 22290--22300, 2023.
+
+\bibitem[Ma et~al.(2024)Ma, He, Li, Han, You, and Wang]{ma2024segment}
+Jun Ma, Yuting He, Feifei Li, Lin Han, Chenyu You, and Bo~Wang.
+\newblock Segment anything in medical images.
+\newblock \emph{Nature Communications}, 15\penalty0 (1):\penalty0 654, 2024.
+
+\bibitem[Maninis et~al.(2018)Maninis, Caelles, Pont-Tuset, and
+  Van~Gool]{maninis2018deep}
+Kevis-Kokitsi Maninis, Sergi Caelles, Jordi Pont-Tuset, and Luc Van~Gool.
+\newblock Deep extreme cut: From extreme points to object segmentation.
+\newblock In \emph{Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition}, pages 616--625, 2018.
+
+\bibitem[Oh et~al.(2019)Oh, Lee, Xu, and Kim]{oh2019video}
+Seoung~Wug Oh, Joon-Young Lee, Ning Xu, and Seon~Joo Kim.
+\newblock Video object segmentation using space-time memory networks.
+\newblock In \emph{Proceedings of the IEEE/CVF International Conference on
+  Computer Vision}, pages 9226--9235, 2019.
+
+\bibitem[Paszke et~al.(2019)Paszke, Gross, Massa, Lerer, Bradbury, Chanan,
+  Killeen, Lin, Gimelshein, Antiga, et~al.]{paszke2019pytorch}
+Adam Paszke, Sam Gross, Francisco Massa, Adam Lerer, James Bradbury, Gregory
+  Chanan, Trevor Killeen, Zeming Lin, Natalia Gimelshein, Luca Antiga, et~al.
+\newblock {PyTorch}: An imperative style, high-performance deep learning
+  library.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~32, pages 8026--8037, 2019.
+
+\bibitem[Perazzi et~al.(2016)Perazzi, Pont-Tuset, McWilliams, Van~Gool, Gross,
+  and Sorkine-Hornung]{perazzi2016benchmark}
+Federico Perazzi, Jordi Pont-Tuset, Brian McWilliams, Luc Van~Gool, Markus
+  Gross, and Alexander Sorkine-Hornung.
+\newblock A benchmark dataset and evaluation methodology for video object
+  segmentation.
+\newblock In \emph{Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition}, pages 724--732, 2016.
+
+\bibitem[Pont-Tuset et~al.(2017)Pont-Tuset, Perazzi, Caelles, Arbel{\'a}ez,
+  Sorkine-Hornung, and Van~Gool]{pont2017davis}
+Jordi Pont-Tuset, Federico Perazzi, Sergi Caelles, Pablo Arbel{\'a}ez,
+  Alexander Sorkine-Hornung, and Luc Van~Gool.
+\newblock The 2017 {DAVIS} challenge on video object segmentation.
+\newblock \emph{arXiv preprint arXiv:1704.00675}, 2017.
+
+\bibitem[Radford et~al.(2021)Radford, Kim, Hallacy, Ramesh, Goh, Agarwal,
+  Sastry, Askell, Mishkin, Clark, et~al.]{radford2021learning}
+Alec Radford, Jong~Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh,
+  Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark,
+  et~al.
+\newblock Learning transferable visual models from natural language
+  supervision.
+\newblock In \emph{International Conference on Machine Learning}, pages
+  8748--8763. PMLR, 2021.
+
+\bibitem[Radford et~al.(2023)Radford, Kim, Xu, Brockman, McLeavey, and
+  Sutskever]{radford2023robust}
+Alec Radford, Jong~Wook Kim, Tao Xu, Greg Brockman, Christine McLeavey, and
+  Ilya Sutskever.
+\newblock Robust speech recognition via large-scale weak supervision.
+\newblock In \emph{International Conference on Machine Learning}, pages
+  28492--28518. PMLR, 2023.
+
+\bibitem[Ravanelli et~al.(2021)Ravanelli, Parcollet, Plantinga, Rouhe, Cornell,
+  Lugosch, Subakan, Dawalatabad, Heba, Zhong, et~al.]{ravanelli2021speechbrain}
+Mirco Ravanelli, Titouan Parcollet, Peter Plantinga, Aku Rouhe, Samuele
+  Cornell, Loren Lugosch, Cem Subakan, Nauman Dawalatabad, Abdelwahab Heba,
+  Jianyuan Zhong, et~al.
+\newblock {SpeechBrain}: A general-purpose speech toolkit.
+\newblock In \emph{Proceedings of Interspeech}, 2021.
+
+\bibitem[Ravi et~al.(2024)Ravi, Gabeur, Hu, Hu, Ryali, Ma, Khedr, R{\"a}dle,
+  Rolland, Gustafson, et~al.]{ravi2024sam2}
+Nikhila Ravi, Valentin Gabeur, Yuan-Ting Hu, Ronghang Hu, Chaitanya Ryali,
+  Tengyu Ma, Haitham Khedr, Roman R{\"a}dle, Chloe Rolland, Laura Gustafson,
+  et~al.
+\newblock {SAM} 2: Segment anything in images and videos.
+\newblock \emph{arXiv preprint arXiv:2408.00714}, 2024.
+
+\bibitem[Ronneberger et~al.(2015)Ronneberger, Fischer, and
+  Brox]{ronneberger2015u}
+Olaf Ronneberger, Philipp Fischer, and Thomas Brox.
+\newblock U-net: Convolutional networks for biomedical image segmentation.
+\newblock In \emph{International Conference on Medical Image Computing and
+  Computer-Assisted Intervention}, pages 234--241. Springer, 2015.
+
+\bibitem[Rother et~al.(2004)Rother, Kolmogorov, and Blake]{rother2004grabcut}
+Carsten Rother, Vladimir Kolmogorov, and Andrew Blake.
+\newblock {GrabCut}: Interactive foreground extraction using iterated graph
+  cuts.
+\newblock \emph{ACM Transactions on Graphics}, 23\penalty0 (3):\penalty0
+  309--314, 2004.
+
+\bibitem[Ryali et~al.(2023)Ryali, Hu, Bolya, Wei, Fan, Huang, Agber, Chandra,
+  and Feichtenhofer]{ryali2023hiera}
+Chaitanya Ryali, Yuan-Ting Hu, Daniel Bolya, Chen Wei, Haoqi Fan, Po-Yao Huang,
+  Vaibhav Agber, Arkabandhu Chandra, and Christoph Feichtenhofer.
+\newblock Hiera: A hierarchical vision transformer without the
+  bells-and-whistles.
+\newblock In \emph{International Conference on Machine Learning}, pages
+  29441--29454. PMLR, 2023.
+
+\bibitem[Scherer(2003)]{scherer2003vocal}
+Klaus~R Scherer.
+\newblock Vocal communication of emotion: A review of research paradigms.
+\newblock \emph{Speech Communication}, 40\penalty0 (1--2):\penalty0 227--256,
+  2003.
+
+\bibitem[Seo et~al.(2020)Seo, Lee, and Han]{seo2020urvos}
+Seonguk Seo, Joon-Young Lee, and Bohyung Han.
+\newblock {URVOS}: Unified referring video object segmentation network with a
+  large-scale benchmark.
+\newblock In \emph{European Conference on Computer Vision}, pages 208--223.
+  Springer, 2020.
+
+\bibitem[Settles(2009)]{settles2009active}
+Burr Settles.
+\newblock Active learning literature survey.
+\newblock \emph{Computer Sciences Technical Report 1648, University of
+  Wisconsin--Madison}, 2009.
+
+\bibitem[Shtedritski et~al.(2023)Shtedritski, Rupprecht, and
+  Vedaldi]{shtedritski2023does}
+Alexander Shtedritski, Christian Rupprecht, and Andrea Vedaldi.
+\newblock What does {CLIP} know about a red circle? {Visual} prompt engineering
+  for {VLMs}.
+\newblock In \emph{Proceedings of the IEEE/CVF International Conference on
+  Computer Vision}, pages 11987--11997, 2023.
+
+\bibitem[Sofiiuk et~al.(2022)Sofiiuk, Petrov, and
+  Konushin]{sofiiuk2022reviving}
+Konstantin Sofiiuk, Ilya~A Petrov, and Anton Konushin.
+\newblock Reviving iterative training with mask guidance for interactive
+  segmentation.
+\newblock In \emph{Proceedings of the IEEE International Conference on Image
+  Processing}, pages 3141--3145, 2022.
+
+\bibitem[Sofroniew et~al.(2022)Sofroniew, Lambert, Evans, Nunez-Iglesias,
+  Bokota, Winston, Pe{\~{n}}a-Castellanos, Tokarski, Boessman, Bragantini,
+  et~al.]{sofroniew2022napari}
+Nicholas Sofroniew, Talley Lambert, Kira Evans, Juan Nunez-Iglesias, Grzegorz
+  Bokota, Philip Winston, Gonzalo Pe{\~{n}}a-Castellanos, Kevin Tokarski,
+  Matthias Boessman, Jord{\~{a}}o Bragantini, et~al.
+\newblock napari: a multi-dimensional image viewer for {Python}.
+\newblock \emph{Zenodo}, 2022.
+\newblock \doi{10.5281/zenodo.3555620}.
+
+\bibitem[Stringer et~al.(2021)Stringer, Wang, Michaelos, and
+  Pachitariu]{stringer2021cellpose}
+Carsen Stringer, Tim Wang, Michalis Michaelos, and Marius Pachitariu.
+\newblock Cellpose: a generalist algorithm for cellular segmentation.
+\newblock \emph{Nature Methods}, 18\penalty0 (1):\penalty0 100--106, 2021.
+
+\bibitem[Tajbakhsh et~al.(2020)Tajbakhsh, Jeyaseelan, Li, Chiang, Wu, and
+  Ding]{tajbakhsh2020embracing}
+Nima Tajbakhsh, Laura Jeyaseelan, Qian Li, Jeffrey~N Chiang, Zhihao Wu, and
+  Xiaowei Ding.
+\newblock Embracing imperfect datasets: A review of deep learning solutions for
+  medical image segmentation.
+\newblock \emph{Medical Image Analysis}, 63:\penalty0 101693, 2020.
+
+\bibitem[Ulman et~al.(2017)Ulman, Ma{\v{s}}ka, Magnusson, Ronneberger, Haubold,
+  Harder, Benesch, Str{\"a}hle, Jald{\'e}n, Hero, et~al.]{ulman2017objective}
+Vladim{\'i}r Ulman, Martin Ma{\v{s}}ka, Klas~EG Magnusson, Olaf Ronneberger,
+  Carsten Haubold, Nathalie Harder, Pavel Benesch, Uwe Str{\"a}hle, Joakim
+  Jald{\'e}n, Alfred~O Hero, et~al.
+\newblock An objective comparison of cell-tracking algorithms.
+\newblock \emph{Nature Methods}, 14\penalty0 (12):\penalty0 1141--1152, 2017.
+
+\bibitem[Wang et~al.(2020)Wang, Yao, Kwok, and Ni]{wang2020generalizing}
+Yaqing Wang, Quanming Yao, James~T Kwok, and Lionel~M Ni.
+\newblock Generalizing from a few examples: A survey on few-shot learning.
+\newblock \emph{ACM Computing Surveys}, 53\penalty0 (3):\penalty0 1--34, 2020.
+
+\bibitem[Wu et~al.(2022)Wu, Jiang, Sun, Yuan, and Luo]{wu2022language}
+Jiannan Wu, Yi~Jiang, Peize Sun, Zehuan Yuan, and Ping Luo.
+\newblock Language as queries for referring video object segmentation.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition}, pages 4974--4984, 2022.
+
+\bibitem[Zhang and Liu(2023)]{zhang2023customized}
+Kaidong Zhang and Dong Liu.
+\newblock Customized segment anything model for medical image segmentation.
+\newblock \emph{arXiv preprint arXiv:2304.13785}, 2023.
+
+\bibitem[Zhang et~al.(2024)Zhang, Xu, Usuyama, Xu, Bagga, Tinn, Preston, Rao,
+  Wei, Valluri, et~al.]{zhang2024biomedclip}
+Sheng Zhang, Yanbo Xu, Naoto Usuyama, Hanwen Xu, Jaspreet Bagga, Robert Tinn,
+  Sam Preston, Rajesh Rao, Mu~Wei, Naveen Valluri, et~al.
+\newblock {BiomedCLIP}: a multimodal biomedical foundation model pretrained
+  from fifteen million scientific image-text pairs.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition}, pages 1--6, 2024.
+
+\bibitem[Zhou et~al.(2022)Zhou, Wang, Zhang, Sun, Zhang, Birchfield, Guo, Kong,
+  Wang, and Zhong]{zhou2022audio}
+Jinxing Zhou, Jianyuan Wang, Jiayi Zhang, Weixuan Sun, Jing Zhang, Stan
+  Birchfield, Dan Guo, Lingpeng Kong, Meng Wang, and Yiran Zhong.
+\newblock Audio-visual segmentation.
+\newblock In \emph{European Conference on Computer Vision}, pages 386--403.
+  Springer, 2022.
+
+\bibitem[Zhuang et~al.(2021)Zhuang, Qi, Duan, Xi, Zhu, Zhu, Xiong, and
+  He]{zhuang2021comprehensive}
+Fuzhen Zhuang, Zhiyuan Qi, Keyu Duan, Dongbo Xi, Yongchun Zhu, Hengshu Zhu, Hui
+  Xiong, and Qing He.
+\newblock A comprehensive survey on transfer learning.
+\newblock \emph{Proceedings of the IEEE}, 109\penalty0 (1):\penalty0 43--76,
+  2021.
+
+\end{thebibliography}

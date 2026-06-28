@@ -1,0 +1,28 @@
+{
+  "video_name": "ecoli2",
+  "frame_idx": 20,
+  "mode": "click",
+  "clicks": [
+    {
+      "x": 38,
+      "y": 42,
+      "label": 1,
+      "t": 1775426818.6445777
+    },
+    {
+      "x": 37,
+      "y": 44,
+      "label": 1,
+      "t": 1775426819.7560213
+    },
+    {
+      "x": 36,
+      "y": 47,
+      "label": 1,
+      "t": 1775426820.8418999
+    }
+  ],
+  "transcription": "",
+  "extracted_prompts": [],
+  "timestamp": 1775426849.1255083
+}

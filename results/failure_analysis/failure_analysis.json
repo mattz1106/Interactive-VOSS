@@ -1,0 +1,154 @@
+{
+  "worst_10": [
+    {
+      "video": "ecoli1.mp4",
+      "frame": 69,
+      "J&F": 0.0,
+      "brightness": 38.85741379310345,
+      "contrast": 5.006221667135746,
+      "edge_density": 0.01163793103448276,
+      "gt_area_frac": 0.04224137931034483,
+      "auto_area_frac": 0.0,
+      "n_auto_masks": 0,
+      "failure_modes": [
+        "low_brightness",
+        "low_contrast",
+        "featureless",
+        "no_detections"
+      ]
+    },
+    {
+      "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_06_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+      "frame": 3,
+      "J&F": 0.0,
+      "brightness": 20.40838623046875,
+      "contrast": 19.748718201167065,
+      "edge_density": 0.03814697265625,
+      "gt_area_frac": 0.0,
+      "auto_area_frac": 0.0247802734375,
+      "n_auto_masks": 6,
+      "failure_modes": [
+        "low_brightness",
+        "featureless"
+      ]
+    },
+    {
+      "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_06_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+      "frame": 66,
+      "J&F": 0.0,
+      "brightness": 35.10601806640625,
+      "contrast": 36.8544259065321,
+      "edge_density": 0.0770263671875,
+      "gt_area_frac": 0.0,
+      "auto_area_frac": 0.00604248046875,
+      "n_auto_masks": 3,
+      "failure_modes": [
+        "low_brightness"
+      ]
+    },
+    {
+      "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_06_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+      "frame": 99,
+      "J&F": 0.0,
+      "brightness": 35.572998046875,
+      "contrast": 32.33635435367931,
+      "edge_density": 0.09228515625,
+      "gt_area_frac": 0.0,
+      "auto_area_frac": 0.029541015625,
+      "n_auto_masks": 6,
+      "failure_modes": [
+        "low_brightness"
+      ]
+    },
+    {
+      "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+      "frame": 33,
+      "J&F": 0.0,
+      "brightness": 34.4130859375,
+      "contrast": 27.367469884148996,
+      "edge_density": 0.1102294921875,
+      "gt_area_frac": 0.0,
+      "auto_area_frac": 0.0205078125,
+      "n_auto_masks": 8,
+      "failure_modes": [
+        "low_brightness"
+      ]
+    },
+    {
+      "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_17_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+      "frame": 66,
+      "J&F": 0.0,
+      "brightness": 35.9658203125,
+      "contrast": 27.14069118283053,
+      "edge_density": 0.12164306640625,
+      "gt_area_frac": 0.0,
+      "auto_area_frac": 0.002685546875,
+      "n_auto_masks": 2,
+      "failure_modes": [
+        "low_brightness"
+      ]
+    },
+    {
+      "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+      "frame": 33,
+      "J&F": 0.0,
+      "brightness": 27.693115234375,
+      "contrast": 23.314540721303405,
+      "edge_density": 0.0633544921875,
+      "gt_area_frac": 0.0,
+      "auto_area_frac": 0.10430908203125,
+      "n_auto_masks": 17,
+      "failure_modes": [
+        "low_brightness"
+      ]
+    },
+    {
+      "video": "EoT - 2023_sdeg_0409213_RUL_B2A_14_07_53_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+      "frame": 66,
+      "J&F": 0.0,
+      "brightness": 18.78662109375,
+      "contrast": 18.772993757993955,
+      "edge_density": 0.01495361328125,
+      "gt_area_frac": 0.0,
+      "auto_area_frac": 0.03338623046875,
+      "n_auto_masks": 4,
+      "failure_modes": [
+        "low_brightness",
+        "featureless"
+      ]
+    },
+    {
+      "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_45_14_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+      "frame": 33,
+      "J&F": 0.0,
+      "brightness": 40.7755126953125,
+      "contrast": 31.39543923045944,
+      "edge_density": 0.0904541015625,
+      "gt_area_frac": 0.0,
+      "auto_area_frac": 0.04437255859375,
+      "n_auto_masks": 12,
+      "failure_modes": [
+        "low_brightness"
+      ]
+    },
+    {
+      "video": "EoT - 2023_sdeg_0409213_RUL_B2a_14_45_14_20230904_11_10_18_SDEG_040923_EoT_Lifetime_RightFrameABGR.avi",
+      "frame": 66,
+      "J&F": 0.0,
+      "brightness": 35.41705322265625,
+      "contrast": 30.885117106776782,
+      "edge_density": 0.06072998046875,
+      "gt_area_frac": 0.0,
+      "auto_area_frac": 0.008056640625,
+      "n_auto_masks": 5,
+      "failure_modes": [
+        "low_brightness"
+      ]
+    }
+  ],
+  "correlations": {
+    "brightness": 0.08,
+    "contrast": -0.383,
+    "edge_density": -0.104
+  }
+}

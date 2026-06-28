@@ -1,0 +1,12 @@
+{
+  "video_name": "EoT - 2023_SDEG_050923_LUL_23C_15_40_39_20230905_11_40_21_SDEG_050923_Lifetime_RightFrameABGR",
+  "frame_idx": 4,
+  "mode": "voice",
+  "clicks": [],
+  "transcription": "Ecoli in upper right.",
+  "extracted_prompts": [
+    "ecoli"
+  ],
+  "llm_action": "",
+  "timestamp": 1775432198.6956663
+}

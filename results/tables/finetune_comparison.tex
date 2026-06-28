@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\caption{Point-prompted IoU on 40 non-empty ground truth frames: pre-trained MicroSAM \texttt{vit\_b\_lm} vs.\ fine-tuned on 67 HITL-corrected masks (25 epochs, early stopping patience 10, best checkpoint selected by validation metric). The GT mask centroid serves as the single foreground click prompt.}
+\label{tab:finetune}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Model} & \textbf{Mean IoU} & \textbf{Std} \\
+\midrule
+Pre-trained (vit\_b\_lm) & 0.202 & 0.187 \\
+Fine-tuned (HITL masks)  & 0.199 & 0.215 \\
+\midrule
+$\Delta$ & $-0.003$ & \\
+Frames improved / degraded / tied & \multicolumn{2}{c}{18 / 17 / 5} \\
+\bottomrule
+\end{tabular}
+\end{table}
